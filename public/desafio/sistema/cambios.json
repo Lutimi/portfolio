@@ -1,8 +1,20 @@
 {
   "nombre": "Banca móvil · Log de cambios",
-  "version": "2.9",
+  "version": "3.0",
   "actualizado": "2026-12-19",
   "entradas": [
+    {
+      "version": "3.0",
+      "fecha": "2026-12-19",
+      "tipo": "Recorrido y video",
+      "titulo": "El permiso para consultar y la decisión de pagar",
+      "antes": "En el video se veía el monto, pero faltaba mostrar qué autorizaba Carlos. La presentación y los capítulos usaban voces distintas.",
+      "ahora": "Mostré el mismo número en el pago anterior y en la solicitud de permiso. Separé esa consulta de la confirmación del pago. Unifiqué la narración de las 12 láminas y los 19 capítulos y aclaré cómo distinguir pagos de clientes únicos.",
+      "prueba": "La revisión del guion y la comprobación de audio y subtítulos son controles internos. Queda probar con participantes si distinguen consultar el recibo de autorizar el pago.",
+      "enlace": "#presentacion",
+      "accion": "Ver la presentación",
+      "requiereCodigo": true
+    },
     {
       "version": "2.9",
       "fecha": "2026-12-19",

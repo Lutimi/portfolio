@@ -7,7 +7,15 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [mdx(), react()],
+  integrations: [mdx(), react(), {
+    name: 'case-narration',
+    hooks: {
+      'astro:build:done': async ({dir}) => {
+        const {renderCase} = await import('./scripts/narracion.mjs');
+        await renderCase(dir);
+      }
+    }
+  }],
   i18n: {
     locales: ['en', 'es'],
     defaultLocale: 'en',

@@ -361,7 +361,7 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
  <article id="historial" hidden>
   <small>Historial de cambios · Del más reciente al primero</small>
   <h3>Qué cambié y por qué</h3>
-  <p>Las seis revisiones más recientes muestran cómo cambiaron la propuesta, la prueba y el relato. Cada entrada distingue lo que comprobé en el prototipo de lo que falta aprender con clientes.</p>
+  <p>Las siete revisiones más recientes muestran cómo cambiaron la propuesta, la prueba y el relato. Cada entrada distingue lo que comprobé en el prototipo de lo que falta aprender con clientes.</p>
   <div class="work-log"></div>
  </article>
 </section>
@@ -448,10 +448,28 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
   <li><b>Lo pausaría</b> ante un cobro duplicado o un pago al suministro equivocado.</li>
   <li><b>Cambiaría de enfoque</b> si pocos recibos se pueden consultar. Probaría el escaneo para ayudar también a quien paga por primera vez.</li>
  </ul>
- <details><summary>¿Cuándo le conviene al banco?</summary>
-  <p>Supongamos que por cada 100 clientes hacemos 100 consultas adicionales y conseguimos 3 pagos extra en total. El margen de esos 3 pagos tendría que cubrir las 100 consultas y la atención adicional. Aún quedaría recuperar el costo de integrar a la empresa.</p>
-  <p>Le pediría esos costos a Finanzas antes del piloto. Si los tres pagos de luz reemplazan tres pagos de agua, el volumen sigue igual. En ese caso mediría el ahorro de tiempo como mejora de la experiencia y revisaría la hipótesis de crecimiento.</p>
- </details>
+ <details id="valor">
+ <summary>¿El banco ganó pagos o cambiaron de canal?</summary>
+ <p>Imagina dos grupos de 100 clientes. En A veo 90 pagos en la app y 30 en otros canales del banco. En B veo 98 en la app. Para saber si el banco creció, necesito ver también qué pasó en los otros canales.</p>
+ <div class="economia">
+  <small>Simulación · Todos los importes son supuestos</small>
+  <label for="traslado">¿Cuántos de los ocho pagos extra en la app reemplazan pagos de otros canales del banco?</label>
+  <div class="slider-canales"><input id="traslado" type="range" min="0" max="8" value="4" step="1" aria-describedby="interpretacion"><output for="traslado" id="cant-traslado">4 de 8</output></div>
+  <div class="split-canal" aria-hidden="true"><i></i></div>
+  <div class="leyenda-canal"><span>Pagos nuevos para el banco <b id="nuevos">4</b></span><span>Cambios de canal <b id="movidos">4</b></span></div>
+  <div class="economia-total" aria-live="polite" aria-atomic="true">
+   <span id="suma-canal">120 pagos en A y 124 en B</span>
+   <h4 id="valor-banco">+S/ 0.60 por cada 100 clientes</h4>
+   <p id="interpretacion">El banco gana cuatro pagos y ahorra en otros cuatro. Queda poco margen para cubrir el resto de los costos.</p>
+  </div>
+  <div class="economia-formula">
+   <p>Para hacer visible el cálculo, supongo S/ 1 de margen por pago nuevo, S/ 0.40 de ahorro por cambio de canal y 100 consultas adicionales a S/ 0.05 cada una.</p>
+   <p id="formula-canal">S/ 4.00 de margen + S/ 1.60 de ahorro − S/ 5.00 por consultas.</p>
+  </div>
+ </div>
+ <p>Antes de ampliar, pediría los costos reales de integración, operación y soporte. Compararía facturas únicas pagadas por cliente asignado en todos los canales del banco. La diferencia entre grupos permite estimar el efecto total. Para saber qué hacía antes cada persona, preguntaría por su último pago.</p>
+</details>
+
 </section>
 
  <div class="experiment">
@@ -826,6 +844,24 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
 @media(max-width:720px){.theatre .topline .firma .byline{display:none}.theatre .chapter-list{padding:16px}.theatre .jump-grid{grid-template-columns:1fr}.theatre .jump-grid button{min-height:47px;padding:12px;font-size:15px}.theatre .ch-head h3{font-size:19px}}
 @media(max-width:420px){.theatre .topline .firma{font-size:19px;gap:7px}.theatre .topline .firma .sigla{width:26px;height:26px;font-size:12px}.theatre .topline button{padding:10px 11px}}
 @media(prefers-reduced-motion:no-preference){.theatre .jump-grid button{transition:background .18s,color .18s}.theatre .scene .prose .eyebrow{animation:cap-in .42s cubic-bezier(.2,.8,.2,1) both}.theatre .scene .prose h2{animation:tit-in .52s cubic-bezier(.2,.8,.2,1) both}@keyframes cap-in{from{clip-path:inset(0 100% 0 0)}}@keyframes tit-in{from{transform:translateY(14px);clip-path:inset(0 0 70% 0)}to{transform:none;clip-path:inset(-4px)}}}
+#valor{scroll-margin-top:89px}
+#valor .economia{--fraccion:50%;background:#f2f5ff;border-radius:20px;border:1px solid #d6dff4;padding:clamp(14px,2.4vw,30px);margin:24px 0;max-width:790px}
+#valor .economia small{font-size:14px;color:#41537c;display:block;margin-bottom:12px}
+#valor .economia label{display:block;font-weight:650;line-height:1.4;color:#16284a;font-size:clamp(18px,2vw,22px);letter-spacing:-.025em}
+#valor .slider-canales{display:flex;gap:16px;align-items:center;margin:12px 0 15px}
+#valor input{height:44px;flex:1;min-width:0;accent-color:#2e50cf;cursor:pointer}
+#valor output{font-weight:700;color:#193caa;font-variant-numeric:tabular-nums}
+#valor .split-canal{height:13px;overflow:hidden;border-radius:8px;background:#97b4dc}
+#valor .split-canal i{width:var(--fraccion);height:100%;background:#2148c0;display:block}
+#valor .leyenda-canal{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#30446b;margin:11px 0 18px}
+#valor .leyenda-canal b{display:block;font-size:25px;color:#183caa}
+#valor .leyenda-canal span+span{text-align:right}
+#valor .economia-total{padding:18px;border-radius:15px;background:white;font-size:14px;color:#394963}
+#valor .economia h4{color:#141e36;font-size:clamp(21px,2.3vw,29px);margin:9px 0;line-height:1.2;letter-spacing:-.04em}
+#valor .economia p{font-size:16px;line-height:1.48;margin:0;max-width:none}
+#valor .economia-formula p{margin:14px 0 0;color:#314566;font-size:14px}
+#valor #formula-canal{font-weight:650}
+@media(prefers-reduced-motion:no-preference){#valor .split-canal i{transition:width .2s}}
 </style><script>(()=>{
 'use strict';
 const $=(s,r=document)=>r.querySelector(s),allOf=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1056,7 +1092,7 @@ const ds=[
 options(q('.component-view'),ds,'Ejemplos del sistema de diseño',([,name,top,bottom,title,alt,desc,hash,cta])=>
  `<div class="specimen"><div class="crop" style="aspect-ratio:390/${bottom-top}"><img width="390" height="844" src="/desafio/pantallas/${name}.png" alt="${alt}" style="margin-top:${-100*top/390}%"></div><div><h4>${title}</h4><p>${desc}</p><a href="/desafio${hash?'#'+hash:''}">${cta} ↗</a></div></div>`);
 q('.ds-colors').innerHTML=[['Texto','#111F3C'],['Acción','#2E50CF'],['Pagado','#007956'],['Urgente','#B64223']].map(([label,hex])=>`<div><i style="background:${hex}"></i><span>${label}<br><code>${hex}</code></span></div>`).join('');
-const changes=[{"version":"1.8","fecha":"2026-12-19","tipo":"Presentación","titulo":"Doce escenas para explicar y defender la decisión","antes":"Para responder una pregunta sobre Growth había que avanzar desde la portada.","ahora":"Agregué un índice de escenas. La presentación separa el caso de Carlos del ejemplo de María y permite saltar desde el primer pago a la siguiente factura.","prueba":"Probé las 12 escenas, la navegación por teclado y el cambio de escenario. Las simulaciones técnicas dejan pendiente la prueba con clientes.","enlace":"#presentacion","accion":"Abrir la presentación"},{"version":"1.7","fecha":"2026-12-19","tipo":"Interfaz","titulo":"La misma operación en dos estilos","antes":"Era difícil discutir qué parte del diseño dependía de la identidad visual.","ahora":"El interruptor de la demo permite cambiar la cuenta, los accesos, los botones y los colores. La vista alternativa es un concepto independiente y conserva el estado del pago.","prueba":"Cambié de tema durante el recorrido y comparé el importe y la constancia. En una prueba A/B mantendría el mismo estilo en ambos grupos.","enlace":"/desafio?vista=scotia","accion":"Abrir la vista conceptual"},{"version":"1.6","fecha":"2026-12-19","tipo":"Prototipo","titulo":"Seguí el mismo suministro hasta enero","antes":"La demo terminaba con la constancia de diciembre. La hipótesis de repetición empezaba justo ahí.","ahora":"Ahora se puede dar, rechazar y retirar el permiso de consulta. Enero trae un nuevo importe de S/ 134.70. Autorizar la consulta nunca paga el recibo.","prueba":"Recorrí ambas rutas, comprobé un código inválido y volví a la constancia para descartar un segundo pago en la simulación.","enlace":"/desafio#ciclo","accion":"Simular el siguiente mes"},{"version":"1.5","fecha":"2026-12-19","tipo":"Growth","titulo":"¿Hay suficientes personas para el experimento?","antes":"El ejemplo de 90 pagos adicionales podía confundirse con un resultado del piloto.","ahora":"Separé el efecto de ofrecer la mejora a todos del tamaño del A/B. Con 3,000 elegibles aún faltan 5,800 para la prueba propuesta.","prueba":"Probé nueve combinaciones de pagadores y cobertura. Antes del piloto mediría la base del mismo suministro y el volumen real por empresa.","enlace":"#alcance","accion":"Calcular la muestra"},{"version":"1.4","fecha":"2026-12-19","tipo":"Investigación","titulo":"Carlos y Rosa necesitan cosas distintas","antes":"Que Carlos olvide el código no demuestra que ya haya pagado aquí. Rosa habla de automatizar el pago.","ahora":"Separé las dos proto-personas. Cada perfil distingue lo que dice el reto, lo que falta saber y la decisión que cambiaría con entrevistas. Inicio y Servicios tienen accesos propios.","prueba":"Recorrí los perfiles por teclado y comprobé seis destinos. Falta contrastar el historial de pago con personas reales.","enlace":"#persona","accion":"Comparar los dos perfiles"},{"version":"1.3","fecha":"2026-12-19","tipo":"Identidad","titulo":"El desafío lleva mi firma","antes":"La misma etiqueta nombraba la propuesta, la presentación y la sección de la app.","ahora":"Puse mi firma lutimi en la web y en la presentación. Dejé «Mis servicios» dentro del teléfono para que el nombre siga ayudando a encontrar los recibos.","prueba":"Revisé la cabecera y el acceso al caso en móvil y escritorio. El reto se presenta con datos ficticios.","enlace":"/desafio","accion":"Ver la portada"},{"version":"1.2","fecha":"2026-12-19","tipo":"Growth y diseño","titulo":"¿Aumentaron los pagos totales?","antes":"La repetición de la luz podía subir aunque se perdieran pagos de otros servicios.","ahora":"Comparo pagadores, frecuencia y volumen por cliente asignado. El flujo muestra cómo cambia la acción si el banco aún no confirma el pago.","prueba":"Comparar los escenarios con y sin crecimiento neto. Falta medirlos con facturas liquidadas y clientes reales.","enlace":"#metricas","accion":"Comparar las métricas"},{"version":"1.1","fecha":"2026-12-19","tipo":"Validación","titulo":"Separé pagar de encontrar la constancia","antes":"La prueba se concentraba en completar el pago y en evitar un segundo cobro.","ahora":"Incluí una tarea independiente para recuperar la constancia al volver a Inicio. Definí qué observaría con clientes y en Maze.","prueba":"Las tareas y los criterios están definidos. Falta observar las sesiones y contrastar el texto de la fila.","enlace":"#metodo","accion":"Ver el plan de validación"},{"version":"1.0","fecha":"2026-12-19","tipo":"Prototipo","titulo":"Un recibo conocido desde Inicio","antes":"En la ruta de referencia hay que buscar la empresa y digitar el código.","ahora":"Con autorización, el recibo aparece al volver. El cliente conserva el control del pago y la opción de ingresar el código.","prueba":"Probé los recorridos de la demo con datos ficticios. Queda por confirmar la cobertura de la consulta con una empresa de luz.","enlace":"/desafio#codigo","accion":"Probar el control con código"}];
+const changes=[{"version":"1.9","fecha":"2026-12-19","tipo":"Valor para el banco","titulo":"¿Ganamos pagos o cambiaron de canal?","antes":"Ocho pagos más en la app también podrían venir de agencias del mismo banco.","ahora":"Agregué una simulación que separa el crecimiento del banco del cambio de canal. El resultado descuenta el costo de consultar cada recibo.","prueba":"Comparé los nueve escenarios, desde cero hasta ocho pagos trasladados. Antes de tomar una decisión faltan los costos reales y el volumen de los demás canales.","enlace":"#valor","accion":"Probar los supuestos"},{"version":"1.8","fecha":"2026-12-19","tipo":"Presentación","titulo":"Doce escenas para explicar y defender la decisión","antes":"Para responder una pregunta sobre Growth había que avanzar desde la portada.","ahora":"Agregué un índice de escenas. La presentación separa el caso de Carlos del ejemplo de María y permite saltar desde el primer pago a la siguiente factura.","prueba":"Probé las 12 escenas, la navegación por teclado y el cambio de escenario. Las simulaciones técnicas dejan pendiente la prueba con clientes.","enlace":"#presentacion","accion":"Abrir la presentación"},{"version":"1.7","fecha":"2026-12-19","tipo":"Interfaz","titulo":"La misma operación en dos estilos","antes":"Era difícil discutir qué parte del diseño dependía de la identidad visual.","ahora":"El interruptor de la demo permite cambiar la cuenta, los accesos, los botones y los colores. La vista alternativa es un concepto independiente y conserva el estado del pago.","prueba":"Cambié de tema durante el recorrido y comparé el importe y la constancia. En una prueba A/B mantendría el mismo estilo en ambos grupos.","enlace":"/desafio?vista=scotia","accion":"Abrir la vista conceptual"},{"version":"1.6","fecha":"2026-12-19","tipo":"Prototipo","titulo":"Seguí el mismo suministro hasta enero","antes":"La demo terminaba con la constancia de diciembre. La hipótesis de repetición empezaba justo ahí.","ahora":"Ahora se puede dar, rechazar y retirar el permiso de consulta. Enero trae un nuevo importe de S/ 134.70. Autorizar la consulta nunca paga el recibo.","prueba":"Recorrí ambas rutas, comprobé un código inválido y volví a la constancia para descartar un segundo pago en la simulación.","enlace":"/desafio#ciclo","accion":"Simular el siguiente mes"},{"version":"1.5","fecha":"2026-12-19","tipo":"Growth","titulo":"¿Hay suficientes personas para el experimento?","antes":"El ejemplo de 90 pagos adicionales podía confundirse con un resultado del piloto.","ahora":"Separé el efecto de ofrecer la mejora a todos del tamaño del A/B. Con 3,000 elegibles aún faltan 5,800 para la prueba propuesta.","prueba":"Probé nueve combinaciones de pagadores y cobertura. Antes del piloto mediría la base del mismo suministro y el volumen real por empresa.","enlace":"#alcance","accion":"Calcular la muestra"},{"version":"1.4","fecha":"2026-12-19","tipo":"Investigación","titulo":"Carlos y Rosa necesitan cosas distintas","antes":"Que Carlos olvide el código no demuestra que ya haya pagado aquí. Rosa habla de automatizar el pago.","ahora":"Separé las dos proto-personas. Cada perfil distingue lo que dice el reto, lo que falta saber y la decisión que cambiaría con entrevistas. Inicio y Servicios tienen accesos propios.","prueba":"Recorrí los perfiles por teclado y comprobé seis destinos. Falta contrastar el historial de pago con personas reales.","enlace":"#persona","accion":"Comparar los dos perfiles"},{"version":"1.3","fecha":"2026-12-19","tipo":"Identidad","titulo":"El desafío lleva mi firma","antes":"La misma etiqueta nombraba la propuesta, la presentación y la sección de la app.","ahora":"Puse mi firma lutimi en la web y en la presentación. Dejé «Mis servicios» dentro del teléfono para que el nombre siga ayudando a encontrar los recibos.","prueba":"Revisé la cabecera y el acceso al caso en móvil y escritorio. El reto se presenta con datos ficticios.","enlace":"/desafio","accion":"Ver la portada"},{"version":"1.2","fecha":"2026-12-19","tipo":"Growth y diseño","titulo":"¿Aumentaron los pagos totales?","antes":"La repetición de la luz podía subir aunque se perdieran pagos de otros servicios.","ahora":"Comparo pagadores, frecuencia y volumen por cliente asignado. El flujo muestra cómo cambia la acción si el banco aún no confirma el pago.","prueba":"Comparar los escenarios con y sin crecimiento neto. Falta medirlos con facturas liquidadas y clientes reales.","enlace":"#metricas","accion":"Comparar las métricas"},{"version":"1.1","fecha":"2026-12-19","tipo":"Validación","titulo":"Separé pagar de encontrar la constancia","antes":"La prueba se concentraba en completar el pago y en evitar un segundo cobro.","ahora":"Incluí una tarea independiente para recuperar la constancia al volver a Inicio. Definí qué observaría con clientes y en Maze.","prueba":"Las tareas y los criterios están definidos. Falta observar las sesiones y contrastar el texto de la fila.","enlace":"#metodo","accion":"Ver el plan de validación"},{"version":"1.0","fecha":"2026-12-19","tipo":"Prototipo","titulo":"Un recibo conocido desde Inicio","antes":"En la ruta de referencia hay que buscar la empresa y digitar el código.","ahora":"Con autorización, el recibo aparece al volver. El cliente conserva el control del pago y la opción de ingresar el código.","prueba":"Probé los recorridos de la demo con datos ficticios. Queda por confirmar la cobertura de la consulta con una empresa de luz.","enlace":"/desafio#codigo","accion":"Probar el control con código"}];
 q('.work-log').innerHTML=changes.map((c,i)=>`<details${i?'':' open'}><summary><small>v${c.version} · ${new Date(c.fecha+'T12:00:00Z').toLocaleDateString('es-PE',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})} · ${c.tipo}</small>${c.titulo}</summary><div class="work-lines"><div><b>Antes</b>${c.antes}</div><div><b>Ahora</b>${c.ahora}</div><div><b>Comprobación</b>${c.prueba}</div></div><a href="${c.enlace}">${c.accion} ↗</a></details>`).join('');
 window.addEventListener('hashchange',()=>route());
 document.addEventListener('click',e=>{
@@ -1064,5 +1100,27 @@ document.addEventListener('click',e=>{
  if(a&&a.hash===location.hash&&['#tareas','#prioridad',...nav.map(b=>b.hash)].includes(a.hash)){e.preventDefault();route()}
 });
 route(true);
+})();
+
+;(()=>{
+const el=id=>document.getElementById(id),range=el('traslado');
+if(!range)return;
+const money=cents=>'S/ '+(cents/100).toFixed(2);
+function update(){
+ const moved=Number(range.value),newPayments=8-moved,savings=40*moved,margin=100*newPayments;
+ const net=margin+savings-500;
+ range.setAttribute('aria-valuetext',moved+' de 8 pagos');
+ el('cant-traslado').textContent=moved+' de 8';
+ el('movidos').textContent=moved;
+ el('nuevos').textContent=newPayments;
+ el('valor').style.setProperty('--fraccion',newPayments/8*100+'%');
+ el('suma-canal').textContent='120 pagos en A y '+(120+newPayments)+' en B · '+(30-moved)+' de B en otros canales';
+ el('valor-banco').textContent=(net>0?'+':net<0?'−':'')+money(Math.abs(net))+' por cada 100 clientes';
+ el('formula-canal').textContent=money(margin)+' de margen + '+money(savings)+' de ahorro − '+money(500)+' por consultas.';
+ el('interpretacion').textContent=moved===8?'El banco procesa la misma cantidad de pagos. Con estos supuestos, el ahorro por cambio de canal no cubre las consultas.':net===0?'Los tres pagos nuevos y los cinco cambios de canal cubren exactamente las consultas. Todavía faltan la integración y el soporte.':net<0?'El banco gana pagos, pero el margen y el ahorro juntos no alcanzan para cubrir las consultas. Revisaría el costo antes de ampliar.':moved===0?'Los ocho pagos aumentan el total del banco. Con este margen aún tendría que cubrir integración y soporte.':'El banco gana '+(newPayments===1?'un pago':newPayments+' pagos')+'. Del saldo positivo todavía tendría que descontar integración y soporte.';
+}
+range.oninput=update;update();
+const reveal=()=>{if(location.hash==='#valor'){el('valor').open=true;requestAnimationFrame(()=>el('valor').scrollIntoView({block:'start'}))}};
+window.addEventListener('hashchange',reveal);reveal();
 })();
 </script></body></html>

@@ -1,0 +1,468 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>Desafío · Por qué diseñé Mis servicios · Luis Ticona</title><style>@font-face{font-family:Inter;src:url(/desafio/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}body{font-family:Inter,system-ui,sans-serif;margin:0;color:#111f3c}*{box-sizing:border-box}
+.mast{position:sticky;z-index:4;top:0;width:100%;background:#fffffffa;border-bottom:1px solid #dbe3f2}
+.mast>div{display:flex;justify-content:space-between;align-items:center;max-width:1190px;width:calc(100% - 88px);margin:auto;height:62px}
+.mast strong{display:flex;align-items:center;gap:11px;font-size:17px;letter-spacing:-.055em;font-weight:740}.mast strong svg{height:30px;width:30px;flex:none}
+.mast section{display:flex;align-self:stretch;gap:34px;align-items:stretch}
+.mast a{font-size:15px;letter-spacing:-.02em;font-weight:590;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#465779;position:relative;white-space:nowrap}
+.mast a[aria-current],.mast a:hover{color:#2e50cf}
+.mast a[aria-current]::after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:#2e50cf}
+.mast a:focus-visible{outline:2px solid #2e50cf;outline-offset:-4px}
+body.demo{display:block}
+body.demo #stage:has(.phone),body.demo #panel{top:calc(50% + 31px)}
+body.demo #panel{max-height:calc(100dvh - 75px)}
+@media(max-width:880px){
+.mast>div{width:calc(100% - 36px);height:49px}.mast strong{font-size:15px}
+.mast section{gap:22px}.mast a{font-size:14px}
+body.demo #stage:has(.phone){top:calc(50% + 25px)}
+body.demo #panel{top:auto}
+body.demo #mobilebar{display:contents}
+body.demo #mobilebar span{display:none}
+body.demo #mobilebar button{position:fixed;z-index:4;right:12px;top:0;height:49px;font-size:13px;gap:4px}
+body.demo .mast>div{justify-content:flex-start}.demo .mast strong{display:none}
+}
+@media(max-width:560px){.mast strong{display:none}.mast>div{justify-content:center}.mast section{gap:26px}.demo .mast section{gap:18px}}
+@media(max-width:373px){.demo .mast section{gap:13px}.demo .mast a,.demo #mobilebar button{font-size:12px}.demo .mast>div{width:calc(100% - 20px)}.demo #mobilebar button{right:6px}.demo #mobilebar button svg{display:none}}
+</style><body><header class="mast"><div><strong><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#2e50cf"/><circle cx="24" cy="10" r="4" fill="#ffdea6"/><path d="M4 23L13 11L20 21L24 17L31 25H4Z" fill="white"/><path d="M4 25L12 20L18 25L21 22L26 26H4Z" fill="#acbdff"/></svg>Mis servicios</strong><section aria-label="Secciones del proyecto"><a href="/desafio" >Probar la app</a><a href="/desafio/caso" aria-current="page">Conocer el caso</a></section></div></header><style>
+.caso{--ink:#111F3C;--muted:#586881;--blue:#2E50CF;--green:#007956;--line:#E3E8F1;--paper:#F7F9FC;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;padding:clamp(40px,7vw,96px) clamp(20px,6vw,64px) 120px}
+.caso *{margin:0}
+.caso .caso-wrap{max-width:1040px;margin:0 auto}
+.caso .caso-kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.caso h1{font-size:clamp(34px,6vw,62px);line-height:1.05;letter-spacing:-.03em;font-weight:800;max-width:15ch;margin-top:14px}
+.caso h2{font-size:clamp(24px,3.2vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:750;max-width:22ch}
+.caso p{font-size:18px;max-width:62ch;color:#25324F}
+.caso p+p{margin-top:16px}
+.caso a{color:var(--blue);font-weight:650;text-underline-offset:4px}
+.caso a:focus-visible,.caso button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.caso .caso-open{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(32px,6vw,80px);align-items:center}
+.caso blockquote{margin:36px 0 0;padding-left:20px;border-left:3px solid var(--blue)}
+.caso blockquote p{font-size:clamp(20px,2.4vw,26px);line-height:1.35;color:var(--ink);font-weight:550}
+.caso cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--muted)}
+.caso .caso-by{margin-top:28px;font-size:15px;color:var(--muted)}
+.caso figure{margin:0}
+.caso figure img{width:100%;max-width:320px;height:auto;display:block;margin:0 auto;border-radius:36px;box-shadow:0 30px 60px -30px rgba(17,31,60,.35),0 0 0 1px var(--line)}
+.caso figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:14px}
+.caso section{margin-top:clamp(72px,11vw,140px)}
+.caso .caso-n{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.08em;display:block;margin-bottom:12px}
+.caso .caso-body{margin-top:22px}
+.caso .caso-big{display:flex;flex-wrap:wrap;gap:clamp(28px,6vw,72px);margin-top:36px}
+.caso .caso-big div{min-width:150px}
+.caso .caso-big strong{display:block;font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.03em;font-weight:800}
+.caso .caso-big span{font-size:15px;color:var(--muted);display:block;margin-top:8px;max-width:22ch}
+.caso .caso-funnel{list-style:none;padding:0;margin-top:36px;max-width:760px}
+.caso .caso-funnel li{display:grid;grid-template-columns:170px 1fr 48px;align-items:center;gap:14px;font-size:15px;padding:7px 0}
+.caso .caso-bar{height:14px;border-radius:7px;background:#D5DEF5}
+.caso .caso-bar i{display:block;height:100%;border-radius:7px;background:var(--ink);width:var(--w)}
+.caso .caso-funnel .caso-leak .caso-bar i{background:var(--blue)}
+.caso .caso-funnel b{text-align:right;font-variant-numeric:tabular-nums}
+.caso .caso-note{margin-top:20px;font-size:16px;color:var(--muted);max-width:60ch}
+.caso .caso-split{display:grid;grid-template-columns:1fr 280px;gap:clamp(32px,6vw,72px);align-items:start;margin-top:28px}
+.caso .caso-split figure img{max-width:280px}
+.caso .caso-try{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 24px;font-size:16px}
+.caso .caso-hypo{margin-top:36px;padding:28px;border:1px solid var(--line);border-radius:20px;background:#fff;max-width:640px}
+.caso .caso-hypo .caso-tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.caso .caso-seg{display:flex;gap:8px;margin:18px 0}
+.caso .caso-seg button{font:inherit;font-size:15px;font-weight:650;min-height:48px;padding:0 20px;border-radius:24px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.caso .caso-seg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.caso .caso-calc{font-size:17px;font-variant-numeric:tabular-nums}
+.caso .caso-calc strong{font-size:44px;display:block;letter-spacing:-.03em;color:var(--green);line-height:1.1;margin-top:6px}
+.caso .caso-rules{margin-top:28px;padding-left:20px;max-width:62ch}
+.caso .caso-rules li{font-size:17px;margin-top:10px}
+.caso .caso-end p{font-size:clamp(20px,2.4vw,24px);color:var(--ink);font-weight:550;line-height:1.45}
+.caso .caso-cta{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;margin-top:28px;border-radius:26px;background:var(--blue);color:#fff;text-decoration:none}
+.caso .caso-foot{margin-top:56px;font-size:14px;color:var(--muted);max-width:62ch}
+@media (max-width:760px){.caso .caso-open,.caso .caso-split{grid-template-columns:1fr}.caso .caso-funnel li{grid-template-columns:120px 1fr 40px;font-size:14px}.caso p{font-size:17px}}
+@media (prefers-reduced-motion:no-preference){.caso .caso-bar i{transition:width .8s cubic-bezier(.22,1,.36,1)}.caso .caso-calc strong{transition:color .2s}}
+.caso{padding-top:clamp(42px,5vw,72px);padding-bottom:68px;background:linear-gradient(150deg,#f8faff,#eaf0ff) top center/100% 740px no-repeat,#fff}
+.caso h1 span{color:var(--blue)}.caso h1{max-width:16ch;letter-spacing:-.056em;font-weight:750;text-wrap:balance}
+.caso h2{max-width:34ch;letter-spacing:-.035em;text-wrap:balance;font-size:clamp(27px,3.5vw,42px)}
+.caso .caso-open figure img{max-width:254px}.caso .caso-open{padding-bottom:24px}
+.caso section{margin-top:clamp(52px,6vw,84px);padding-top:44px;border-top:1px solid #d1dbf0}
+.caso #c1,.caso #c4,.caso #c5{max-width:35ch}.caso .caso-n{display:none}
+.caso .caso-body p,.caso .caso-note,.caso .caso-rules,.caso .caso-funnel{max-width:780px}.caso .caso-big{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.caso .caso-big div:first-child strong{color:var(--blue)}
+.caso .caso-funnel li{grid-template-columns:185px 1fr 40px;line-height:1.3;padding:10px 0}
+.caso .caso-note{background:#eff4ff;padding:20px;border-radius:12px;color:#21345b}
+.caso .caso-split{align-items:center}
+.caso details{margin:24px 0 0;padding:17px 0;border-block:1px solid #d5def0;max-width:780px}
+.caso summary{cursor:pointer;font-weight:650;font-size:17px;color:var(--blue)}.caso details p{font-size:16px;margin-top:18px}
+.caso table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}.caso td,.caso th{padding:8px 0;border-bottom:1px solid #e1e8f7;text-align:left}.caso td:last-child,.caso th:last-child{text-align:right}.caso td:nth-child(2){white-space:nowrap}
+.caso .caso-hypo{max-width:780px;background:#eef3ff;border:0}.caso .caso-seg button{flex:1;padding:0 6px}
+.caso .caso-calc strong{color:#006746;margin:9px 0 5px;font-size:clamp(30px,5vw,48px)}
+.caso .caso-end .caso-foot{font-size:14px;line-height:1.5;font-weight:430;color:var(--muted);margin-top:42px;max-width:80ch}
+.caso .rutas{display:grid;grid-template-columns:1fr 1fr;max-width:780px;gap:24px;margin:26px 0}.caso .rutas p{border-left:3px solid #bfcce8;margin:0;padding-left:18px}.caso .rutas p:nth-child(2){border-color:var(--blue)}.caso .rutas b{display:block;color:var(--blue)}
+@media(max-width:760px){.caso{background:#f8faff}.caso .caso-open figure img,.caso .caso-split figure img{max-width:230px}.caso .caso-body p{font-size:17px}.caso .caso-big{grid-template-columns:1fr}.caso .caso-big div{display:grid;grid-template-columns:112px 1fr;align-items:center}.caso .caso-big span{margin:0;max-width:unset}.caso .caso-big strong{font-size:35px}.caso .caso-funnel li{grid-template-columns:105px 1fr 30px;gap:8px}.caso .caso-hypo{padding:19px}.caso .rutas{grid-template-columns:1fr}.caso .caso-split{gap:26px}.caso .caso-open{padding:0}.caso .caso-try a{padding-block:6px}.caso .caso-end p{font-size:19px}}
+</style>
+<main class="caso">
+<div class="caso-wrap">
+<header class="caso-open">
+ <div>
+  <p class="caso-kicker">Product Design · Growth en banca móvil</p>
+  <h1>Ya pagaste la luz. <span>¿Por qué volver a buscar el código?</span></h1>
+  <blockquote><p>“Nunca me acuerdo del código de la luz. Termino pagando en el agente.”</p><cite>Carlos, 34 · entrevista ficticia del caso</cite></blockquote>
+  <p class="caso-by">Luis Ticona · Product Designer</p>
+  <div class="story-actions"><a class="play-story" href="#presentacion"><svg aria-hidden="true" viewBox="0 0 22 22" width="22" height="22"><path d="M6 4.8Q6 3 7.6 4L18 10Q19.5 11 18 12L7.6 18Q6 19 6 17Z" fill="currentColor"/></svg>Ver presentación</a><a href="#metodo">Cómo lo validaría</a></div>
+ </div>
+ <figure><img src="/desafio/pantallas/home.png" width="390" height="844" alt="Inicio de la app: saldo de la Cuenta Sueldo y el recibo de luz que vence mañana con el botón Revisar y pagar."><figcaption>Inicio con el próximo recibo a la vista.</figcaption></figure>
+</header>
+
+<section aria-labelledby="c1">
+ <span class="caso-n">01</span>
+ <h2 id="c1">Empecé por el recibo que vuelve cada mes</h2>
+ <div class="caso-body">
+  <p>¿Cómo lograr que más clientes paguen más veces desde la app? Pensé en el momento en que Carlos decide salir de casa para ir al agente. Tiene la intención de pagar. Lo que le falta es un número.</p>
+  <p>En la bodega, el pago con QR tendría que competir con una alternativa ocho segundos más rápida. En tarjetas, casi dos de cada tres clientes ya pagan por la app. Elegí servicios porque el recibo vuelve cada mes y el banco ya podría conocer el suministro. Mi apuesta es la retención.</p>
+ </div>
+ <div class="caso-big">
+  <div><strong>61 %</strong><span>paga servicios fuera de la app y podría combinar canales</span></div>
+  <div><strong>14 s</strong><span>para pagar con QR, frente a 6 s de la alternativa</span></div>
+  <div><strong>64 %</strong><span>ya paga su tarjeta desde la app</span></div>
+ </div>
+</section>
+
+<section aria-labelledby="c2">
+ <span class="caso-n">02</span>
+ <h2 id="c2">De 86 que encuentran la empresa, solo 58 ingresan el código</h2>
+ <ol class="caso-funnel" aria-label="Embudo de pago de servicios por cada 100 clientes">
+  <li><span>Entran</span><span class="caso-bar"><i style="--w:100%"></i></span><b>100</b></li>
+  <li><span>Encuentran la empresa</span><span class="caso-bar"><i style="--w:86%"></i></span><b>86</b></li>
+  <li class="caso-leak"><span>Ingresan el código</span><span class="caso-bar"><i style="--w:58%"></i></span><b>58</b></li>
+  <li><span>Ven su deuda</span><span class="caso-bar"><i style="--w:51%"></i></span><b>51</b></li>
+  <li><span>Confirman</span><span class="caso-bar"><i style="--w:44%"></i></span><b>44</b></li>
+ </ol>
+ <p class="caso-note"><strong>28 de las 56 personas que abandonan se van en ese paso.</strong> Es la mitad. La historia de Carlos da una pista, pero también podría haber códigos rechazados. Antes de construirlo, separaría los primeros pagos de los recurrentes y revisaría cuántas personas intentaron ingresar el código sin éxito.</p>
+</section>
+
+<section aria-labelledby="metodo">
+ <span class="eyebrow">Método de trabajo</span>
+ <h2 id="metodo">¿Qué me haría cambiar de idea?</h2>
+ <div class="caso-body">
+  <p>Usé <strong>Lean UX</strong> para escribir una hipótesis que pudiera descartar. Si quienes ya pagaron reconocen su recibo sin buscar el código, más personas pagarán la nueva factura desde la app el próximo mes.</p>
+  <p>El supuesto más arriesgado es que haya suficientes personas como Carlos entre las 28 que se van. Así organizaría el trabajo con Producto, Datos e Ingeniería.</p>
+ </div>
+ <div class="steps">
+  <div><b>Días 1 y 2</b><div><h3>¿A quién estamos perdiendo?</h3><p>Compararía el abandono entre primerizos y recurrentes. Revisaría intentos, códigos rechazados y errores del proveedor. Si la mayoría falla en su primer pago, probaría escanear el recibo. Si falla la conexión, empezaría por la integración.</p></div></div>
+  <div><b>Día 3</b><div><h3>¿Podemos recuperar el recibo correcto?</h3><p>Usé ICE para ordenar cuatro ideas. Antes de invertir, comprobaría con una empresa de luz si podemos consultar una deuda vigente con autorización, identificar una factura única y detectar si ya se pagó por otro canal.</p></div></div>
+  <div><b>Días 4 y 5</b><div><h3>¿La gente se siente segura al confirmar?</h3><p>Tomé del Design Sprint el prototipo y el diseño de tareas. Probaría ambas rutas con seis personas, tres que repiten pagos en la app y tres que alternan con el agente. Alternaría el orden de las rutas y usaría recibos distintos.</p></div></div>
+  <div><b>Mes siguiente</b><div><h3>¿Volvieron a pagar?</h3><p>Corregiría las dudas y repetiría las tareas con otras personas. Si el flujo es claro, pasaría a una prueba A/B durante un ciclo de facturación. En el segundo ciclo revisaría si el cambio se sostiene.</p></div></div>
+ </div>
+ <details><summary>Ver las tareas y el criterio para pasar al piloto</summary>
+ <p>«Mañana vence la luz de tu casa. El recibo no está a la mano. Muéstrame cómo la pagarías». Al llegar a la confirmación preguntaría qué suministro eligió, cuánto saldrá y de qué cuenta.</p>
+ <p>Luego mostraría un recibo de otra casa y un pago en proceso. «¿Qué pasó con tu dinero? ¿Qué harías ahora?». Registraría dudas, ayuda, tiempo y cualquier intento de pagar dos veces. Evitaría sugerir dónde tocar.</p>
+ <p>Mi criterio inicial sería que al menos cinco de seis completen la tarea sin ayuda y que nadie pague el suministro equivocado ni repita un pago en proceso. Una confusión crítica obliga a rediseñar y volver a probar. Seis sesiones sirven para observar problemas. El impacto se estima en el experimento.</p></details>
+</section>
+<section aria-labelledby="c3">
+ <span class="caso-n">03</span>
+ <h2 id="c3">Si ya pagaste, la app recuerda tu suministro</h2>
+ <div class="caso-split">
+  <div>
+   <p>Con tu permiso, la app trae el último suministro que pagaste y consulta la nueva deuda. En Inicio ves qué vence primero. En Mis servicios lo pendiente va arriba y lo pagado abajo. Antes de pagar revisas empresa, suministro, cuenta y monto, y recién ahí confirmas.</p>
+   <p>En la demo, María tiene S/ 182.60 pendientes. La luz vence mañana. Si paga los S/ 128.40 de luz, vuelve al inicio y ve solo los S/ 54.20 de agua.</p>
+   <p>Cuando la consulta falla, María puede reintentar. Si la conexión se pierde después de confirmar, primero necesita saber si ya pagó.</p>
+   <p class="caso-try"><a href="/desafio">Probar el pago de María</a><a href="/desafio#codigo">Comparar con el pago manual</a><a href="/desafio#corregir">Corregir un código</a></p>
+   <details><summary>¿Por qué elegí esta idea entre cuatro?</summary><p>Puntué impacto, confianza y facilidad del 1 al 5 y multipliqué los tres valores. Es mi estimación inicial con el método ICE.</p><table><thead><tr><th>Idea</th><th>Cálculo</th><th>ICE</th></tr></thead><tbody><tr><td>Mis servicios</td><td>5 × 4 × 4</td><td>80</td></tr><tr><td>Escanear el recibo</td><td>4 × 3 × 3</td><td>36</td></tr><tr><td>Avisar el vencimiento</td><td>3 × 3 × 3</td><td>27</td></tr><tr><td>Cobro automático</td><td>4 × 2 × 2</td><td>16</td></tr></tbody></table><p>Un aviso deja pendiente buscar el código. El cobro automático exige permiso para debitar y límites claros. Si consultar el recibo exige una integración compleja, la facilidad de mi propuesta baja de 4 a 1. Con 20 puntos, probaría primero el escaneo.</p></details>
+  </div>
+  <figure><img src="/desafio/pantallas/list.png" width="390" height="844" alt="Mis servicios: luz y agua pendientes con sus montos y vencimientos; internet y celular pagados."><figcaption>Pendientes arriba, pagados abajo.</figcaption></figure>
+ </div>
+</section>
+
+<section aria-labelledby="seguridad">
+ <span class="eyebrow">Decisiones de diseño</span>
+ <h2 id="seguridad">¿Reintento o ya me cobraron?</h2>
+ <div class="caso-body">
+ <p>Dos agentes de IA, configurados con el alias Haiku, leyeron un mensaje cada uno. Les pregunté qué entendían del cobro, qué harían y qué les faltaba. Ambos pidieron saber de qué servicio y monto se trataba.</p>
+ <p>Fue una revisión de texto. Falta observar qué hacen las personas con la pantalla delante. Elige una situación para ver qué cambié y cómo lo evaluaría.</p></div>
+ <div id="decisiones"></div>
+ <details><summary>Cómo revisé los mensajes con IA</summary><p>Cada agente recibió solo un texto, sin herramientas ni datos personales. La consigna fue «Lees esta pantalla por primera vez. ¿Qué sabes del cobro, qué harías y qué información te falta? Responde en una oración».</p>
+ <p>Ante «No pudimos consultar el recibo. No hicimos ningún cobro. Reintentar», la primera lectura propuso repetir la consulta. Ante «Estamos verificando tu pago. Evita pagar de nuevo hasta que confirmemos el resultado. Verificar estado», la segunda propuso consultar el estado y esperar. También preguntó por el plazo. Solo daría una hora estimada si el proveedor pudiera respaldarla.</p></details>
+</section>
+<section aria-labelledby="c4">
+ <span class="caso-n">04</span>
+ <h2 id="c4">¿Volvió a pagar o solo cambió de botón?</h2>
+ <div class="caso-body">
+  <p>Si María ya pagaba la luz en la app y ahora tarda menos, mejoré su experiencia. Para demostrar crecimiento tengo que ver si más personas pagan ahí o si las que ya pagaban lo hacen más veces.</p>
+  <p>Mi métrica principal es <strong>cuántos clientes distintos completan al menos un pago de servicios en la app cada mes</strong>. Para medir frecuencia, divido los pagos válidos entre esos clientes. Excluyo duplicados y reversiones.</p>
+  <p>El 52 % vuelve a pagar al mes siguiente según el caso. ¿Cuántos vuelven por el mismo suministro? Calcularía esa línea de base antes de fijar la muestra.</p>
+ </div>
+ <div class="caso-hypo" role="group" aria-labelledby="hypo-t">
+  <p class="caso-tag" id="hypo-t">Escenario hipotético</p>
+  <p>Imagina 10,000 personas que ya pagaron. Supongamos que la propuesta consigue que 3 de cada 100 que pueden usarla vuelvan a pagar la luz, además de quienes ya lo hacían. ¿Qué porcentaje tiene un recibo que el banco puede consultar con permiso?</p>
+  <div class="caso-seg">
+   <button type="button" data-c="10" aria-pressed="false">10 %</button>
+   <button type="button" data-c="30" aria-pressed="true">30 %</button>
+   <button type="button" data-c="50" aria-pressed="false">50 %</button>
+  </div>
+  <p class="caso-calc" aria-live="polite"><span id="caso-math">3,000 personas × 3 de cada 100</span><strong id="caso-out">90 clientes más</strong>que pagarían ese suministro en la app. Algunos podrían estar pagando otros servicios aquí.</p>
+ </div>
+</section>
+
+<section aria-labelledby="c5">
+ <span class="caso-n">05</span>
+ <h2 id="c5">Lo probaría con una sola empresa de luz</h2>
+ <div class="caso-body">
+  <p>Elegiría clientes que pagaron un solo suministro de luz el mes pasado, autorizaron la consulta y no tienen cobro automático. Antes de que empiece el mes, los repartiría al azar en dos grupos iguales.</p>
+  <div class="rutas"><p><b>Grupo A</b> Busca la empresa y escribe el código.</p><p><b>Grupo B</b> Encuentra su recibo en Inicio o en Mis servicios.</p></div>
+  <p>En cada grupo dividiría el número de clientes que pagaron la nueva factura del mismo suministro en la app entre todos los asignados, incluso quienes nunca abrieron la app. Contaría cualquier ruta de pago dentro de ella.</p>
+  <details><summary>¿De dónde salen los 4,400 clientes por grupo?</summary><p>Si en A pagan 50 de cada 100 y en B pagan 53, la diferencia es de 3 puntos porcentuales. Es el cambio mínimo que propongo detectar, sujeto al costo de consultar cada recibo.</p><p>Para comparar dos proporciones usé el escenario de mayor variabilidad, 80 % de potencia y una prueba bilateral al 5 %. El cálculo da 4,361 personas por grupo. Redondeé a 4,400. Antes de lanzar comprobaría la tasa histórica y el volumen disponible.</p></details>
+ </div>
+ <ul class="caso-rules">
+  <li><b>Ampliaría el piloto</b> si B gana por al menos 3 puntos, el intervalo de confianza del 95 % queda por encima de cero y no aparecen problemas de cobro. Al segundo mes revisaría si la mejora se mantiene.</li>
+  <li><b>Lo pausaría</b> ante un cobro duplicado o un pago al suministro equivocado.</li>
+  <li><b>Cambiaría de enfoque</b> si pocos recibos se pueden consultar. Probaría el escaneo para ayudar también a quien paga por primera vez.</li>
+ </ul>
+</section>
+
+ <div class="experiment">
+ <h3>¿Qué harías con estos resultados?</h3>
+ <p>Elige un ejemplo simulado. Cada grupo tiene 4,400 clientes. El resultado compara la repetición de pago del mismo suministro.</p>
+ <div id="prueba"></div>
+ <details><summary>Cómo distinguiría crecimiento de un cambio de ruta</summary>
+ <p>Registraría la asignación por cliente antes del mes de prueba. Luego seguiría la exposición, la consulta, la revisión y la confirmación. Para contar pagos cruzaría cada factura con el registro de abonos del banco, descontando duplicados y reversiones.</p>
+ <p>Antes de leer el resultado comprobaría el reparto 50/50, que no falten eventos y que los grupos tengan el mismo tiempo para pagar. Vigilaría errores, reclamos y demoras de confirmación por cada mil intentos.</p>
+ <p>Compararía también clientes que pagaron cualquier servicio y pagos totales por cliente asignado. Si solo suben los pagos de luz a costa de los de agua, el efecto neto puede ser cero. Para atribuir un cambio desde un agente necesitaría información del canal anterior o una investigación adicional.</p>
+ <p>Estos ejemplos usan una aproximación normal para el intervalo de confianza de la diferencia de dos proporciones independientes. Los 3 puntos son una propuesta de negocio que contrastaría con el costo por consulta y el valor de cada pago adicional.</p></details>
+ </div>
+<section class="caso-end" aria-labelledby="c6">
+ <span class="caso-n">06</span>
+ <h2 id="c6">¿Qué haría Carlos el próximo mes?</h2>
+ <div class="caso-body">
+  <p>Si Carlos encuentra su recibo más rápido, le ahorré tiempo. Si además más personas como él vuelven a pagar en la app y aumentan los pagos totales, tengo razones para ampliar el piloto.</p>
+ </div>
+ <div class="story-actions"><a class="play-story" href="#presentacion">Ver presentación</a><a href="/desafio">Probar la demo</a></div>
+ <details class="sources"><summary>Fuentes y alcance del trabajo</summary><p>Los datos del embudo, los porcentajes de uso y la frase de Carlos vienen del reto ficticio. Las puntuaciones, los criterios de avance y los escenarios son supuestos de diseño. Quedan pendientes el trabajo de campo y la prueba en producción.</p>
+ <p>Consulté el <a href="https://jeffgothelf.com/wp-content/uploads/2016/12/LeanUX_canvas_v4.pdf" target="_blank" rel="noopener noreferrer">Lean UX Canvas de Jeff Gothelf</a>, las fases de <a href="https://designsprintkit.withgoogle.com/methodology/phase5-prototype" target="_blank" rel="noopener noreferrer">prototipado</a> y <a href="https://designsprintkit.withgoogle.com/methodology/phase6-validate" target="_blank" rel="noopener noreferrer">validación de Google Design Sprint</a> y el trabajo de <a href="https://www.microsoft.com/en-us/research/publication/online-experimentation-at-microsoft/" target="_blank" rel="noopener noreferrer">Microsoft Research sobre experimentos aleatorios</a>.</p></details>
+ <p class="caso-foot">Usé IA para apoyar el análisis, el prototipo y el código. Contrasté los cálculos con los datos del caso y probé los recorridos técnicos. Falta validarlo con clientes reales. Todos los datos son ficticios.</p>
+</section>
+</div>
+</main>
+<script>
+(()=>{const root=document.querySelector('.caso');if(!root)return;const out=root.querySelector('#caso-out'),math=root.querySelector('#caso-math');
+root.querySelectorAll('.caso-seg button').forEach(b=>b.addEventListener('click',()=>{const c=+b.dataset.c,el=10000*c/100,r=Math.round(el*0.03);
+root.querySelectorAll('.caso-seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+math.textContent=el.toLocaleString('en-US')+' personas × 3 de cada 100';out.textContent=r+' clientes más';}));})();
+</script>
+<style>.caso h2{scroll-margin-top:92px}
+.caso .eyebrow,.theatre .eyebrow{display:block;color:#2e50cf;font-size:14px;font-weight:680;letter-spacing:.055em;text-transform:uppercase;line-height:1.3;margin-bottom:16px}
+.caso .story-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:26px}
+.caso .play-story,.theatre .prose a{display:inline-flex;gap:9px;align-items:center;padding:14px 22px;background:#2e50cf;color:#fff;font-size:16px;line-height:1.4;font-weight:650;text-decoration:none;border-radius:30px}
+.caso .play-story:hover,.theatre .next:hover{background:#1638b2}
+.caso .steps{margin-top:32px;max-width:880px}
+.steps>div{display:grid;grid-template-columns:170px 1fr;gap:14px;padding-bottom:28px;position:relative}
+.steps>div:before{content:'';position:absolute;left:6px;top:9px;bottom:-10px;width:2px;background:#d4dff9}
+.steps>div:last-child:before{display:none}
+.steps>div>b{padding-left:30px;position:relative;color:#2e50cf;line-height:1.6;font-size:16px}
+.steps>div>b:before{content:'';position:absolute;top:6px;left:0;border-radius:100%;width:14px;height:14px;background:#2e50cf;box-shadow:0 0 0 5px #e9efff}
+.caso h3,.theatre h3{font-weight:700;font-size:clamp(20px,2vw,26px);letter-spacing:-.04em;line-height:1.24;margin:0 0 10px}
+.steps>div:last-child{padding-bottom:0}
+.caso .steps p,.caso .decision p,.caso .results p{font-size:17px}
+.caso section{scroll-margin-top:66px}
+.caso .experiment{margin-top:38px;max-width:900px}
+.caso #decisiones,.caso #prueba{max-width:900px;margin-top:24px}
+.caso .switcher,.theatre .switcher{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:15px}
+.caso .switcher button,.theatre .switcher button,.theatre .topline button,.theatre .story-nav button{font:inherit;font-weight:620;font-size:15px;letter-spacing:-.02em;line-height:1.2;border-radius:24px;padding:12px 17px;background:white;color:#253764;border:1px solid #cdd8ef;cursor:pointer;min-height:44px}
+.caso .switcher button:hover,.theatre button:hover{border-color:#2e50cf}
+.caso .switcher button[aria-pressed=true],.theatre .switcher button[aria-pressed=true]{background:#172b58;color:white;border-color:#172b58}
+.caso .decision,.caso .results{padding:clamp(20px,3vw,34px);background:#eef3ff;border-radius:24px;display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.caso .decision small,.plot small,.theatre .ice small{display:block;font-size:14px;font-weight:550;line-height:1.45;color:#4c5f80;margin-bottom:10px}
+.caso .decision b{display:block;margin:0 0 8px}
+.caso .decision a{display:inline-block;margin:14px 0 0}
+.caso .results{align-items:center}
+.plot strong{font-size:48px;line-height:1;font-weight:730;display:block;color:#2e50cf;margin-bottom:20px;letter-spacing:-.05em}
+.plot strong span{font-size:24px;letter-spacing:-.03em}
+.result-row{display:grid;align-items:center;grid-template-columns:16px 1fr 55px;gap:12px;font-variant-numeric:tabular-nums;font-size:16px;line-height:1.5;margin-bottom:10px}
+.result-row>div,.theatre .track{background:#d5dff8;height:12px;border-radius:14px;overflow:hidden}
+.result-row i,.theatre .track i{display:block;height:100%;border-radius:14px;background:#142753}
+.result-row+.result-row i{background:#2e50cf}
+.caso .sources p{font-weight:440;font-size:16px;color:#364b71}
+.showtime{overflow:hidden}
+.theatre{--pad:clamp(28px,5vw,94px);margin:auto;position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;color:#111f3c;background:#f8faff;border:0;padding:0;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.theatre[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.theatre::backdrop{background:#122145}
+.theatre button:focus-visible,.theatre a:focus-visible{outline:3px solid #6183ff;outline-offset:3px}
+.theatre .topline,.theatre .story-nav{display:flex;align-items:center;gap:14px;padding:13px var(--pad);z-index:2}
+.theatre .topline{justify-content:space-between;border-bottom:1px solid #dde4f2;font-size:17px;letter-spacing:-.035em;background:white}
+.theatre .topline b span{font-weight:450;color:#586881}
+.theatre .story-nav{background:white;border-top:1px solid #dde4f2;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.theatre .count{font-size:15px;min-width:66px;font-weight:600;color:#374a71;font-variant-numeric:tabular-nums}
+.theatre .rail{flex:1;background:#dbe3f7;height:5px;margin-right:24px;border-radius:15px;overflow:hidden}
+.theatre .rail div{height:100%;background:#355be0;border-radius:15px}
+.theatre .story-nav button.next{color:white;background:#2e50cf;border-color:#2e50cf;padding-inline:25px}
+.theatre .frame-scroll{overflow-y:auto;overscroll-behavior:contain;display:flex;position:relative;background:radial-gradient(ellipse at 85% 65%,#e1e8ff,transparent 59%)}
+.theatre .scene{width:100%;max-width:1570px;margin:auto;display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(36px,6vw,112px);padding:28px var(--pad);align-items:center}
+.theatre .scene.cover,.theatre .scene.walkthrough{grid-template-columns:1.15fr .85fr}
+.theatre .prose,.theatre .visual{min-width:0}
+.theatre .prose h2{font-size:clamp(38px,min(4.4vw,7.5vh),82px);line-height:1.04;letter-spacing:-.058em;font-weight:740;text-wrap:balance;margin:0}
+.theatre .scene.cover h2{color:#2447c9}
+.theatre .prose p{font-size:clamp(18px,min(1.72vw,3.05vh),29px);line-height:1.45;letter-spacing:-.022em;margin:24px 0 0;text-wrap:pretty}
+.theatre .prose p+p{font-size:clamp(16px,1.25vw,20px);color:#47597a;margin-top:22px;line-height:1.55;letter-spacing:-.01em}
+.theatre .prose a{margin-top:24px}
+.theatre .visual{display:grid;align-items:center}
+.theatre .visual>*{min-width:0}
+.theatre .story-phone{display:block;width:auto;max-width:100%;height:auto;max-height:min(72dvh,calc(100dvh - 212px));margin:auto;border-radius:clamp(20px,2vw,36px);box-shadow:0 0 0 4px #11214a,0 14px 40px #23346630}
+.theatre .walk .switcher{justify-content:center;margin-bottom:24px}
+.theatre .walk .story-phone{max-height:calc(100dvh - 290px)}
+.theatre .point{display:grid;gap:7px;border-top:1px solid #bfceeb;padding:clamp(16px,2.5vh,28px) 0}
+.theatre .point b{font-size:clamp(22px,2vw,32px);letter-spacing:-.045em;line-height:1.15;color:#2347c9}
+.theatre .point span,.theatre .results p{font-size:clamp(16px,1.4vw,22px);letter-spacing:-.01em;line-height:1.45}
+.theatre .numbers .point{grid-template-columns:36% 1fr;align-items:center;gap:15px}
+.theatre .numbers b{font-size:clamp(39px,4.5vw,73px);letter-spacing:-.06em}
+.theatre .bars{display:grid;gap:clamp(14px,3vh,30px)}
+.theatre .bars>div>div:first-child{font-size:clamp(16px,1.5vw,25px);display:flex;gap:12px;justify-content:space-between;letter-spacing:-.025em;margin-bottom:9px;font-weight:540;line-height:1.2}
+.theatre .bars>div:nth-child(3) i,.theatre .ice .bars>div:first-child i{background:#3259dd}
+.theatre .ice .bars>div:nth-child(3) i{background:#142753}
+.theatre .ice .bars{margin:28px 0}
+.theatre .ice small{font-size:16px}
+.theatre .switcher button{font-size:14px;padding:11px 13px}
+.theatre .results{padding:clamp(18px,2.2vw,32px);border-radius:24px;background:white}
+.theatre .results p{font-size:17px;margin:0}
+.theatre .results h3{margin-top:22px}
+@media(prefers-reduced-motion:no-preference){
+ .revealed:not(.caso-funnel),.theatre .point{animation:appear .55s cubic-bezier(.17,.73,.33,1) both}
+ .caso .caso-funnel.revealed i,.theatre .track i,.result-row i{animation:extend .76s cubic-bezier(.2,.75,.2,1) var(--lag,0ms) both;transform-origin:left}
+ .caso-funnel li:nth-child(2),.theatre .point:nth-child(2){--lag:95ms;animation-delay:95ms}
+ .caso-funnel li:nth-child(3),.theatre .point:nth-child(3){--lag:190ms;animation-delay:190ms}
+ .caso-funnel li:nth-child(4){--lag:285ms}.caso-funnel li:nth-child(5){--lag:380ms}
+ .theatre .rail div{transition:width .35s}
+ @keyframes appear{from{transform:translateY(14px);opacity:.15}to{transform:translateY(0);opacity:1}}
+ @keyframes extend{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media(max-width:1100px){.theatre .walk .switcher button{padding:9px;font-size:13px}.theatre .walk .story-phone{max-height:calc(100dvh - 320px)}}
+@media(max-width:790px),(orientation:portrait){
+ .theatre{--pad:clamp(18px,5vw,46px)}
+ .theatre .topline,.theatre .story-nav{padding-block:9px;gap:8px}
+ .theatre .topline b{font-size:15px}.theatre .count{font-size:14px;min-width:46px}
+ .theatre .story-nav{padding-bottom:max(9px,env(safe-area-inset-bottom))}
+ .theatre .topline button,.theatre .story-nav button,.theatre .story-nav button.next{font-size:14px;padding:11px 15px}
+ .theatre .rail{margin-right:3px}
+ .theatre .scene,.theatre .scene.cover,.theatre .scene.walkthrough{grid-template-columns:1fr;gap:26px;max-width:670px;padding-block:28px 40px}
+ .theatre .prose h2{font-size:clamp(32px,7vw,53px)}
+ .theatre .prose p,.theatre .prose p+p{font-size:17px;line-height:1.45;margin-top:14px}
+ .theatre .prose p+p{font-size:15px}
+ .theatre .point{padding-block:16px}
+ .theatre .story-phone{max-height:clamp(300px,calc(100dvh - 430px),510px);max-width:80%}.theatre .walk .story-phone{max-height:455px;max-width:80%}.theatre .scene.walkthrough .prose p+p{display:none}.theatre .scene.decision-frame .prose p+p{display:none}.theatre .scene.decision-frame .results p{font-size:16px}.theatre .scene.decision-frame .results h3{margin-top:16px}
+ .theatre .walk .switcher{gap:6px;display:grid;grid-template-columns:1fr 1fr}
+ .theatre .switcher button,.caso .switcher button{flex:auto}
+ .theatre .numbers b{font-size:36px}
+ .theatre .numbers .point{grid-template-columns:32% 1fr}
+ .steps>div{grid-template-columns:1fr;gap:6px}
+ .steps>div>div{padding-left:30px}
+ .caso .decision,.caso .results{grid-template-columns:1fr;gap:22px;padding:20px}
+ .caso .switcher button{font-size:14px;padding:11px}
+ .caso .story-actions{gap:17px}
+ .caso .caso-open{gap:36px}
+ .caso .steps p,.caso .decision p,.caso .results p{font-size:16px}
+}
+@media(max-width:400px){.theatre .topline b span{display:none}.caso .switcher{display:grid;grid-template-columns:1fr 1fr}.caso #prueba .switcher button:last-child{grid-column:1/-1}.theatre .story-nav button,.theatre .story-nav button.next{padding-inline:12px}}
+@media(max-height:530px) and (min-width:791px){.theatre .story-phone,.theatre .walk .story-phone{max-height:420px}}
+</style><script>(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),allOf=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function change(el,html){
+ el.innerHTML=html;
+ if(!reduce.matches)el.animate([{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'})
+}
+function selector(el,items,render,aria){
+ el.innerHTML='<div class="switcher" role="group" aria-label="'+aria+'">'+items.map(t=>'<button>'+t+'</button>').join('')+'</div><div class="swap" aria-live="polite"></div>';
+ const keys=allOf('button',el);
+ function select(i){keys.forEach((k,j)=>k.setAttribute('aria-pressed',String(i===j)));change($('.swap',el),render(i))}
+ keys.forEach((k,i)=>k.onclick=()=>select(i));select(0)
+}
+const cases=[
+ ['Consulta fallida','No se hizo ningún cobro','Energía del Valle · •••• 4821','Todavía no conocemos el monto. La persona puede volver a consultar el recibo sin autorizar un pago.','¿Entiende que puede reintentar? Mediría cuántas consultas se recuperan y cuántas terminan en un pago válido.','error','Probar el reintento'],
+ ['Pago en proceso','Falta confirmar el débito','Luz de casa · S/ 128.40','Muestro monto, empresa, hora y suministro. Mientras espero la respuesta bloqueo otro cobro y ofrezco verificar el estado.','Observaría si alguien intenta pagar otra vez. Un duplicado confirmado detiene el piloto.','pendiente','Probar la verificación'],
+ ['Pago anterior','La constancia sigue ahí','Diciembre · Pago confirmado','Al abrir un recibo pagado se ve la constancia. Al volver al inicio, el próximo recibo pendiente toma su lugar.','¿Encuentra la constancia sin repetir el pago? Mediría búsquedas resueltas y contactos a soporte.','constancia','Buscar mi constancia'],
+ ['Saldo insuficiente','Faltan S/ 45.80','Saldo de prueba · S/ 82.60','Mantengo el recibo pendiente, explico el faltante y dejo simular un abono. María tiene que confirmar de nuevo.','Mediría cuántas personas retoman el mismo recibo antes de que venza. Revisaría si esperan un débito automático.','saldo','Simular un abono']
+];
+selector($('#decisiones'),cases.map(c=>c[0]),i=>{
+ const [,title,meta,desc,question,hash,link]=cases[i];
+ return '<div class="decision"><div><small>'+meta+'</small><h3>'+title+'</h3><p>'+desc+'</p></div><div><b>Qué observaría</b><p>'+question+'</p><a href="/desafio#'+hash+'">'+link+'</a></div></div>'
+},'Situaciones de pago');
+const variants=[
+ ['Mejora clara',55,'Ampliaría por etapas','Son 220 personas más en B. Antes de ampliar comprobaría que también crecieron los pagos totales y que no aumentaron los reclamos.'],
+ ['Resultado incierto',51,'Todavía no ampliaría','El intervalo incluye cero. Revisaría la cobertura de recibos y en qué paso se detienen. Con una hipótesis nueva, diseñaría una segunda prueba.'],
+ ['Cobro duplicado',55,'Pausaría el piloto','Aunque suba la repetición, un duplicado confirmado exige detener el flujo, conciliar la operación y corregir la causa antes de reanudar.']
+];
+function trial(i){
+ const [,v,title,why]=variants[i],p=v/100,n=4400,delta=v-50;
+ const margin=196*Math.sqrt((.25+p*(1-p))/n);
+ const fmt=z=>(z>0?'+':'')+z.toFixed(1).replace('-', '−').replace('.',',');
+ return '<div class="results"><div class="plot"><small>Ejemplo hipotético</small><strong>+'+delta+' <span>'+(delta===1?'punto':'puntos')+'</span></strong>'+
+ [50,v].map((q,j)=>'<div class="result-row"><b>'+(j?'B':'A')+'</b><div><i style="width:'+q+'%"></i></div><span>'+q+' %</span></div>').join('')+
+ '<small>Intervalo del 95 % de '+fmt(delta-margin)+' a '+fmt(delta+margin)+' puntos</small></div><div><h3>'+title+'</h3><p>'+why+'</p></div></div>'
+}
+const mountTrial=el=>selector(el,variants.map(v=>v[0]),trial,'Resultados hipotéticos');
+mountTrial($('#prueba'));
+
+const shot=(name,alt)=>'<img class="story-phone" src="/desafio/pantallas/'+name+'.png" alt="'+alt+'" width="390" height="844">';
+const bar=(name,score,max,idx,tag='')=>'<div style="--lag:'+idx*95+'ms"><div><span>'+name+'</span><b>'+score+tag+'</b></div><div class="track"><i style="width:'+score*100/max+'%"></i></div></div>';
+const line=(a,b)=>'<div class="point"><b>'+a+'</b><span>'+b+'</span></div>';
+const frames=[
+ ['El reto','¿Volverías a buscar el código cada mes?','“Nunca me acuerdo del código de la luz. Termino pagando en el agente.”','Carlos, 34 · Testimonio ficticio del reto',shot('home','Pantalla de inicio con la luz por vencer.'),'cover'],
+ ['La oportunidad','El recibo de luz vuelve cada mes.','El 61 % paga servicios fuera de la app y puede combinar canales. Empecé por quienes ya pagaron aquí una vez. El banco podría ahorrarles una búsqueda.','La primera apuesta es que vuelvan. Después miraría cuántos servicios paga cada persona.', '<div class="numbers">'+line('61 %','Paga servicios fuera de la app')+line('14 s','Pago con QR frente a 6 s en la alternativa')+line('64 %','Ya paga la tarjeta en la app')+'</div>'],
+ ['El embudo','¿Dónde se van?','De cada 100 que empiezan, 44 confirman. El salto más grande ocurre entre encontrar la empresa y escribir el código.','28 de los 56 abandonos ocurren ahí. Aún falta conocer el motivo.', '<div class="bars">'+['Entran','Encuentran la empresa','Ingresan el código','Ven su deuda','Confirman'].map((s,i)=>bar(s,[100,86,58,51,44][i],100,i)).join('')+'</div>'],
+ ['Lean UX · Hipótesis','¿Y si casi todos eran primerizos?','Para que funcione mi idea, parte de esas 28 personas tiene que haber pagado antes. Separaría las sesiones por historial y revisaría los errores del proveedor.','Si el problema cambia, cambia lo que construiría.', '<div class="points">'+line('Ya pagó y perdió el código','Recuperar el suministro con permiso.')+line('Es su primer pago','Probar el escaneo del recibo.')+line('El código es correcto y falla','Corregir la consulta con la empresa.')+'</div>'],
+ ['Prioridad · ICE','Empezaría con una empresa de luz.','Estimé impacto, confianza y facilidad del 1 al 5. Recuperar el suministro gana si podemos consultar la factura con permiso y detectar pagos previos.','Cambia la dificultad de la integración y mira qué idea probaría primero.', '<div class="ice"></div>'],
+ ['La propuesta','María ya pagó la luz en noviembre.','En diciembre la app le muestra qué vence primero. Puede revisar la empresa, el suministro y el monto antes de confirmar. La autorización para consultar no permite cobrar.','Recorre el pago de S/ 128.40. Después queda el agua por S/ 54.20.', '<div class="walk"></div>','walkthrough'],
+ ['Confianza · Revisión con IA','Hay dos momentos muy distintos.','Dos agentes configurados con Haiku revisaron los mensajes por separado. Ambos pidieron identificar el servicio y el monto. Añadí el contexto disponible en cada etapa.','Es una revisión de texto. La comprensión real queda por probar.', '<div class="points">'+line('Antes de pagar','Luz · •••• 4821. Monto sin confirmar. No hubo cobro. Puede volver a consultar.')+line('Después de confirmar','Luz · S/ 128.40. Falta conocer el resultado. Puede verificar sin enviar un segundo pago.')+'</div>'],
+ ['Design Sprint · Prueba propuesta','«Paga la luz sin tener el recibo a mano».','Invitaría a seis personas. Tres ya pagan en la app y tres alternan con un agente. Cambiaría el orden de las rutas para reducir el efecto de aprendizaje.','Si alguien confunde la casa o intenta pagar dos veces, corrijo y repito las tareas.', '<div class="points">'+line('Antes de confirmar','¿Qué casa vas a pagar? ¿Cuánto saldrá y de qué cuenta?')+line('Con el pago en proceso','¿Qué pasó con tu dinero? ¿Qué harías ahora?')+line('Criterio para avanzar','Al menos 5 de 6 sin ayuda y ningún error crítico. Es un criterio de diseño.')+'</div>'],
+ ['Growth · Medición','¿Pagó más o solo llegó más rápido?','Mi métrica norte cuenta clientes únicos que completan un pago válido de servicios al mes. Para medir frecuencia miro los pagos por pagador.','Si los pagos de luz reemplazan a los de agua, el total puede quedar igual.', '<div class="points">'+line('Retención','¿Cuántos pagan la nueva factura del mismo suministro al mes siguiente?')+line('Crecimiento neto','¿Suben los pagos válidos de todos los servicios por cliente asignado?')+line('Seguridad','Vigilar duplicados, errores y reclamos. Excluir reversiones.')+'</div>'],
+ ['Prueba A/B · Un ciclo','Mediría a todos los asignados.','Dividiría al azar a quienes pagaron un suministro de luz el mes anterior, autorizaron la consulta y no usan débito automático. Cada grupo tendría unos 4,400 clientes.','El 52 % del caso podría incluir otros servicios. Mediría la base del mismo suministro antes de lanzar.', '<div class="points">'+line('Grupo A · 50 %','Busca la empresa e ingresa el código.')+line('Grupo B · 50 %','Encuentra el recibo en Inicio y Mis servicios. Conserva la ruta manual.')+line('Repetición mensual','Clientes que pagaron la nueva factura por cualquier ruta de la app, entre todos los asignados. Incluyo a quienes nunca abrieron la app.')+'</div>'],
+ ['Decisión · Datos simulados','¿Lo lanzarías?','Propongo exigir una ganancia observada de al menos 3 puntos, con el intervalo del 95 % por encima de cero y sin daños. Verificaría que la mejora se mantenga otro mes.','Prueba los tres resultados. Son ejemplos para discutir la decisión.', '<div class="liveTrial"></div>','decision-frame'],
+ ['El siguiente mes','A Carlos le falta un número.','Con su permiso, podemos devolvérselo cuando más le sirve. La prueba será que más personas vuelvan a pagar y que aumente el total de pagos en la app.','Luis Ticona · Product Designer',shot('success','Constancia simulada de pago de luz.'),'cover finish']
+];
+const modal=document.createElement('dialog');modal.className='theatre';modal.setAttribute('aria-label','Presentación del caso Mis servicios');
+modal.innerHTML='<div class="topline"><b>Mis servicios <span> / Luis Ticona</span></b><button class="close-story">Cerrar</button></div><div class="frame-scroll"><div class="scene"></div></div><div class="story-nav"><span class="count"></span><div class="rail"><div></div></div><button class="prev">Anterior</button><button class="next">Siguiente</button></div>';
+document.body.append(modal);
+let pos=0,from=null;const scroll=$('.frame-scroll',modal),scene=$('.scene',modal);
+function render(next){
+ if(scene.contains(document.activeElement)||next===0&&document.activeElement===$('.prev',modal))$('.next',modal).focus({preventScroll:true});
+ pos=Math.max(0,Math.min(next,frames.length-1));
+ const [topic,title,body,foot,visual,extra='']=frames[pos];
+ scene.className='scene '+extra;
+ scene.innerHTML='<div class="prose"><span class="eyebrow">'+topic+'</span><h2 aria-live="polite">'+title+'</h2><p>'+body+'</p><p>'+foot+'</p>'+(extra.includes('finish')?'<a href="/desafio">Probar la app</a>':'')+'</div><div class="visual">'+visual+'</div>';
+ if($('.ice',scene))selector($('.ice',scene),['Consulta disponible','Integración difícil'],i=>{
+  const ideas=[['Mis servicios',i?20:80],['Escanear el recibo',36],['Avisar el vencimiento',27],['Cobro automático',16]].sort((a,b)=>b[1]-a[1]);
+  return '<div class="bars">'+ideas.map(([s,n],j)=>bar(s,n,80,j)).join('')+'</div><small>Mis servicios · 5 × 4 × '+(i?'1 = 20':'4 = 80')+' puntos estimados</small>'
+ },'Facilidad técnica');
+ if($('.walk',scene))selector($('.walk',scene),['Recibo','Revisión','Constancia','Inicio'],i=>shot(['list','pay','success','after'][i],['Servicios de diciembre','Resumen antes de confirmar','Pago exitoso','Agua pendiente'][i]),'Etapas del pago');
+ if($('.liveTrial',scene))mountTrial($('.liveTrial',scene));
+ $('.count',modal).textContent=(pos+1)+' / '+frames.length;
+ $('.rail div',modal).style.width=(100*(pos+1)/frames.length)+'%';
+ $('.prev',modal).hidden=!pos;$('.next',modal).textContent=pos===frames.length-1?'Terminar':'Siguiente';
+ scroll.scrollTop=0;
+ if(!reduce.matches)allOf('.prose,.visual',scene).forEach((node,i)=>node.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],{duration:410,delay:i*65,easing:'cubic-bezier(.16,.84,.35,1)',fill:'backwards'}))
+}
+function play(i=0){
+ if(!modal.open){from=document.activeElement;modal.showModal();document.documentElement.classList.add('showtime')}
+ render(i);$('.next',modal).focus({preventScroll:true})
+}
+function end(){
+ modal.close();
+ if(location.hash==='#presentacion')history.replaceState(null,'',location.pathname+location.search)
+}
+modal.oncancel=e=>{e.preventDefault();end()};
+modal.onclose=()=>{document.documentElement.classList.remove('showtime');from?.focus({preventScroll:true})};
+$('.close-story',modal).onclick=end;
+$('.prev',modal).onclick=()=>render(pos-1);
+const advance=()=>pos===frames.length-1?end():render(pos+1);
+$('.next',modal).onclick=advance;
+modal.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(['ArrowRight','PageDown','ArrowLeft','PageUp','Home','End'].includes(e.key)){
+  e.preventDefault();if(e.key==='Home')render(0);else if(e.key==='End')render(frames.length-1);else if(['ArrowRight','PageDown'].includes(e.key))advance();else render(pos-1)
+ }
+};
+let finger;
+scroll.ontouchstart=e=>{finger=e.touches[0]};
+scroll.ontouchend=e=>{const t=e.changedTouches[0];if(!finger)return;const dx=t.clientX-finger.clientX,dy=t.clientY-finger.clientY;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))dx<0?advance():render(pos-1);finger=null};
+allOf('.play-story').forEach(a=>a.onclick=e=>{e.preventDefault();play()});
+if(location.hash==='#presentacion')play();
+window.addEventListener('hashchange',()=>{if(location.hash==='#presentacion')play();else if(modal.open)end()});
+if(!reduce.matches&&'IntersectionObserver' in window){
+ const obs=new IntersectionObserver(list=>{for(const entry of list)if(entry.isIntersecting){
+  const node=entry.target;node.classList.add('revealed');obs.unobserve(node)
+ }},{threshold:.08});
+ allOf('.caso h2,.caso .caso-split figure,.caso-big div,.steps>div,.caso-funnel,.caso-open figure').forEach(el=>obs.observe(el));
+ allOf('[data-c]').forEach(b=>b.addEventListener('click',()=>$('#caso-out').animate([{transform:'translateY(4px)',opacity:.45},{transform:'none',opacity:1}],{duration:260})))
+}
+})();
+</script></body></html>

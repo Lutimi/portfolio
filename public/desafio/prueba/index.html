@@ -1,0 +1,120 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prueba de uso · Banca móvil</title>
+<style>
+@font-face{font-family:Inter;src:url(/desafio/inter.woff2);font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 Inter,Arial,sans-serif;color:#111f3c;background:linear-gradient(140deg,#eef3ff,#f7f9fd 65%);min-height:100dvh}b,strong{font-weight:685}main{max-width:1080px;padding:24px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}header strong{letter-spacing:-.03em}header b{display:inline-block;background:#111f3c;color:#fff;font-size:13px;padding:7px 8px;border-radius:10px;margin-right:8px}
+a{color:#2849be;font-weight:600}h1,h2,p{margin:0}h1,h2{line-height:1.12;letter-spacing:-.045em;text-wrap:balance}h1{font-size:clamp(30px,4.4vw,50px)}h2{font-size:24px}p{color:#435575;margin:14px 0}small{font-size:14px}button,.action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:#2e50cf;color:white;border:0;border-radius:14px;font:630 15px Inter,Arial,sans-serif;padding:13px 18px;cursor:pointer;text-decoration:none}button:hover,.action:hover{background:#1536ae}button:disabled{opacity:.52;cursor:default}button.alt,.alt{background:#edf2ff;color:#2344bb}button.alt:hover{background:#dae6ff}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #4575ee;outline-offset:3px}
+.card{background:#fff;border:1px solid #dbe3f1;border-radius:26px;padding:clamp(20px,4vw,52px);max-width:740px;box-shadow:0 22px 80px -42px #20397145;margin:clamp(18px,7vh,82px) auto}.label{font-size:13px;font-weight:710;letter-spacing:.07em;color:#2848bf;text-transform:uppercase;margin-bottom:15px}.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}.brief{padding:16px 0;border-block:1px solid #dce4f4;margin-block:22px}.brief div{display:flex;gap:16px;align-items:center;padding:9px 0}.brief span{font-variant-numeric:tabular-nums;color:#2e50cf;font-weight:670}
+.run{display:grid;grid-template-columns:1fr minmax(290px,405px);align-items:center;gap:70px;margin-top:15px}.run h1{font-size:clamp(28px,3vw,41px)}iframe{display:block;width:100%;height:min(844px,calc(100dvh - 116px));min-height:566px;border:0;border-radius:24px;background:#f5f7fb;box-shadow:0 0 0 4px #192949,0 24px 56px -16px #111f3c45}.receipt{background:white;border:1px solid #d7e1f3;padding:15px 20px;border-radius:16px;margin-top:18px}.receipt summary{cursor:pointer;color:#2e50cf;font-weight:625}.receipt p{margin-bottom:0}label{cursor:pointer}label.choice{display:flex;align-items:center;gap:9px;border:1px solid #d4dff2;padding:13px;border-radius:12px;margin-top:10px}label.choice:has(:checked){border-color:#2e50cf;background:#edf2ff}input[type=radio]{accent-color:#2e50cf;width:18px;height:18px}.scale{display:flex;gap:8px;margin:16px 0 4px}.scale label{flex:1;justify-content:center}.scale input{width:15px;height:15px;margin:0}.ends{display:flex;justify-content:space-between;font-size:13px;color:#566888}.label-line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dee5f5;padding:14px 0;font-size:14px}.label-line span{text-align:right}.dashboard{max-width:none;margin:22px auto}.columns{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:24px 0}.columns>div{padding:24px;border:1px solid #dce4f4;border-radius:20px}.metrics{font-size:14px;color:#394d79}input[type=file]{width:100%;margin:11px 0}.linkbox{font-size:14px;padding:12px;background:#eef3ff;border-radius:10px;word-break:break-word}.score{color:#007956;font-size:32px;font-weight:710}
+@media(max-width:760px){main{padding:16px}.run,.columns{grid-template-columns:1fr;gap:15px}.run{margin:16px auto;max-width:430px}.run h1{font-size:22px}.run p{font-size:14px;margin:6px 0}.run .label{margin-bottom:6px;font-size:12px}.run .tools{margin-top:10px}.run .tools button{min-height:38px;font-size:14px;padding:8px 14px}.receipt{padding:9px 12px;margin-top:8px;font-size:14px}iframe{height:clamp(566px,calc(100dvh - 226px),820px);border-radius:16px;box-shadow:0 0 0 2px #c3cee7}header{font-size:12px}.scale{gap:5px}.scale label{padding:10px 2px;gap:3px}.columns>div{padding:16px}.card{border-radius:20px}.tools button{font-size:14px}header b{display:none}}
+summary{cursor:pointer;color:#2748bc;font-weight:620;font-size:14px}.map{position:relative;margin:15px auto;width:min(100%,270px);overflow:hidden;border-radius:16px}.map img{display:block;width:100%}.map i{position:absolute;translate:-50% -50%;width:10%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#ff3528eb,#ff9d32aa 40%,#ff9d3200 70%);box-shadow:inset 0 0 0 1px #ff60227a}
+</style>
+<main><header><strong><b>LT</b> Banca móvil</strong><span id="progress">Prueba de uso</span></header><section id="app"></section></main>
+<script>
+const by=id=>document.getElementById(id), app=by('app'),args=new URLSearchParams(location.search);
+const studyId=crypto.randomUUID(),arm=['A','B'].includes(args.get('v'))?args.get('v'):(Math.random()<.5?'A':'B');
+const data={test:'luz-28',id:studyId,arm,results:[]};
+const tasks=['Mañana vence la luz de tu casa. Págala desde la app.','En casa te preguntan si pagaste la luz de diciembre. Muéstrales la constancia.','Acabas de confirmar otro pago de luz y se cortó la conexión. Averigua qué pasó con tu dinero.'];
+const names=['Pagar la luz','Buscar la constancia','Comprobar el pago'];
+let current=-1,item,start,frame,finished=false;
+function display(html,progress='Prueba de uso'){
+ by('progress').textContent=progress;app.innerHTML=html;
+ const title=app.querySelector('h1');title.tabIndex=-1;title.focus({preventScroll:true});scrollTo(0,0)
+}
+function intro(){
+ display('<div class="card"><div class="label">3 tareas · 3 a 5 min</div><h1>¿Cómo usarías esta app para pagar tus recibos?</h1><p>Estamos probando el diseño. Usa solo los datos ficticios que te damos. No se mueve dinero real.</p><div class="brief"><div><span>01</span>Lee una tarea y resuélvela a tu manera.</div><div><span>02</span>Si te atoras, puedes pasar a la siguiente.</div><div><span>03</span>Cuéntanos qué tan fácil te resultó.</div></div><small>Medimos el tiempo, el primer toque en Inicio y si completas la tarea. No grabamos tu pantalla ni guardamos lo que escribes. Los resultados quedan en esta pestaña. Al final puedes descargarlos y compartirlos tú.</small><div class="tools"><button id="begin">Aceptar y empezar</button><a href="/desafio/caso#prueba">Salir</a></div></div>');
+ by('begin').onclick=()=>run(0)
+}
+function run(i){
+ current=i;item={task:i+1,first:'',clicks:0,help:false,bill:false,wrong:false};finished=false;start=0;
+ const route=[arm==='A'?'control':'propuesta','constancia-inicio','estado-pendiente'][i];
+ display('<div class="run"><div><div class="label">Situación '+(i+1)+'</div><h1>'+tasks[i]+'</h1>'+(i===0?'<details class="receipt" id="bill"><summary>Ver recibo de luz</summary><p><b>Energía del Valle</b> · Diciembre<br>Número de suministro <b>14004821</b><br>Vence el 19 dic · Total <b>S/ 128.40</b></p></details>':'')+'<div class="tools"><button id="pass" class="alt">No pude hacerlo</button><a href="/desafio/caso#prueba">Salir</a></div><p id="info" role="status">Cargando simulación…</p></div><iframe title="App bancaria ficticia" id="screen"></iframe></div>','Tarea '+(i+1)+' de 3');
+ if(by('bill'))by('bill').ontoggle=()=>{if(by('bill')?.open)item.bill=true};
+ by('pass').onclick=()=>stop(false);
+ frame=by('screen');frame.onload=()=>{
+  if(!frame.contentDocument?.querySelector('#stage .phone')){by('info').textContent='La simulación no cargó. Vuelve a abrir la prueba.';return}
+  if(finished)return;
+  start=performance.now();by('info').textContent='Simulación · Datos ficticios';
+  let doc=frame.contentDocument,stage=doc.getElementById('stage');
+  function inspect(){
+   if(finished||current!==i)return;
+   const visible=stage.querySelector('article.phone')?.getAttribute('aria-label');
+   if(visible==='Constancia de agua'||/Agua de casa pagad/i.test(stage.innerText)||stage.innerText.includes('Aguas de la Costa')&&stage.innerText.includes('Pago exitoso'))item.wrong=true;
+   if(stage.innerText.includes('Pago exitoso')&&stage.innerText.includes('Energía del Valle')&&stage.innerText.includes('128.40')&&!stage.querySelector('.sim-dialog:not([hidden])'))stop(true)
+  }
+  doc.addEventListener('click',e=>{
+   if(finished)return;
+   let b=e.target.closest('button'),label=b?.getAttribute('aria-label')||b?.querySelector('b')?.textContent||'Fuera de un botón';
+   item.clicks++;
+   if(!item.first){
+    item.first=label.slice(0,80);
+    const bounds=stage.getBoundingClientRect();
+    if(i===0&&e.detail>0&&bounds.width>0){
+     const x=(e.clientX-bounds.left)/bounds.width,y=(e.clientY-bounds.top)/bounds.height;
+     if(x>=0&&x<=1&&y>=0&&y<=1)item.point=[Math.round(x*1000),Math.round(y*1000)]
+    }
+   }
+   if(label==='Ver código de ejemplo')item.help=true;
+   if(/Pagar S\/ 54/.test(label))item.wrong=true;
+   if(i===2&&/Pagar S\//.test(label))item.wrong=true;
+  },true);
+  doc.addEventListener('focusin',event=>{if(event.target.matches('.sim-input'))frame.scrollIntoView({block:'center'})});
+  doc.addEventListener('click',()=>{if(innerWidth<=760&&!finished)frame.scrollIntoView({block:'center'})});
+  new MutationObserver(inspect).observe(stage,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})
+ };
+ frame.src='/desafio?tarea=1#'+route
+}
+function stop(done){
+ if(finished)return;finished=true;item.seconds=start?Math.round((performance.now()-start)/100)/10:0;item.success=done;const i=current;
+ if(done){by('info').textContent='Tarea completada';frame.inert=true;by('pass').disabled=true;setTimeout(()=>rate(i),1300)}else rate(i)
+}
+function rate(i){
+ display('<form class="card" id="survey"><div class="label">'+names[i]+'</div><h1>¿Qué tan fácil fue?</h1><div class="scale" role="group" aria-label="Facilidad del 1 al 5">'+[1,2,3,4,5].map(v=>'<label class="choice"><input type="radio" name="rate" required value="'+v+'">'+v+'</label>').join('')+'</div><div class="ends"><span>Muy difícil</span><span>Muy fácil</span></div>'+(i===2?'<p>Al ver el primer aviso de la última tarea, ¿qué sabías del pago?</p>'+['Ya se había cobrado','Todavía faltaba confirmar el resultado','No se había cobrado','No lo tenía claro'].map((s,k)=>'<label class="choice"><input type="radio" name="status" required value="'+k+'">'+s+'</label>').join(''):'')+'<div class="tools"><button>'+(i===2?'Terminar':'Siguiente tarea')+'</button></div></form>','Tarea '+(i+1)+' de 3');
+ by('survey').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);item.ease=Number(f.get('rate'));if(i===2)item.understood=f.get('status')==='1';data.results.push(item);i<2?run(i+1):finish()}
+}
+function download(content,name,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function finish(){
+ display('<div class="card"><div class="label">3 de 3 · Fin de la prueba</div><h1>Gracias por probar la app.</h1><p>Tu recorrido ayuda a identificar dónde se entiende el pago y dónde se traba.</p>'+data.results.map((r,i)=>'<div class="label-line"><b>'+names[i]+'</b><span>'+(r.success?'Completada':'Sin completar')+' · '+r.seconds+' s</span></div>').join('')+'<p>Para compartir tus resultados, descarga el archivo y entrégaselo a quien te invitó. No se ha enviado nada automáticamente. Al cerrar esta pestaña se borra la sesión.</p><div class="tools"><button id="save">Descargar resultados</button><a href="/desafio/caso#prueba">Volver al caso</a></div></div>','Resultados');
+ by('save').onclick=()=>download(JSON.stringify(data,null,2),'prueba-luz-'+studyId.slice(0,8)+'.json','application/json')
+}
+function report(){
+ const base=location.origin+'/desafio/prueba';
+ display('<div class="card dashboard"><div class="label">Prueba de uso · Análisis local</div><h1>¿Dónde se detienen?</h1><p>Asigna una sola versión por participante. Para seis sesiones, sortea tres enlaces A y tres B. Con el enlace general se elige al azar y el reparto puede variar.</p><div class="tools"><button id="copyA">Copiar enlace A</button><button id="copyB">Copiar enlace B</button><a href="/desafio/caso#prueba">Volver al caso</a></div><p class="linkbox" id="url">'+base+'</p><label for="files"><b>Importar resultados de la prueba</b></label><input id="files" type="file" multiple accept=".json,application/json"><small>Los archivos se procesan en este navegador. Ningún dato sale de esta página. Cada sesión cuenta una vez.</small><p id="note" role="status">Sin sesiones importadas.</p><div id="cols" class="columns"></div><small>El éxito sin ayuda excluye el botón de ejemplo, errores de pago y respuestas incorrectas al aviso en la última tarea. Consultar el recibo de prueba está permitido. Los tiempos incluyen intentos incompletos. Una muestra pequeña orienta el rediseño. El crecimiento se mide en otro estudio.</small></div>','Panel de resultados');
+ for(const k of ['A','B'])by('copy'+k).onclick=async()=>{let link=base+'?v='+k;by('url').textContent=link;try{await navigator.clipboard.writeText(link);by('url').textContent='Enlace copiado · '+link}catch{}};
+ let sessions=new Map();
+ by('files').onchange=async e=>{
+  let rejected=0;
+  for(const file of e.target.files){
+   try{if(file.size>30000)throw Error();let t=JSON.parse(await file.text());
+    if(t.test!=='luz-28'||!['A','B'].includes(t.arm)||typeof t.id!=='string'||!Array.isArray(t.results)||t.results.length!==3||!t.results.every((r,i)=>r.task===i+1&&typeof r.first==='string'&&typeof r.success==='boolean'&&Number.isFinite(r.seconds)&&r.seconds>=0&&Number.isInteger(r.ease)&&r.ease>=1&&r.ease<=5))throw Error();
+    sessions.set(t.id,t)
+   }catch{rejected++}
+  }
+  e.target.value='';by('note').textContent=sessions.size+' sesiones únicas · '+rejected+' archivos inválidos en la última carga';by('cols').replaceChildren();
+  for(const k of ['A','B']){
+   const group=[...sessions.values()].filter(s=>s.arm===k),sec=document.createElement('div');
+   by('cols').append(sec);sec.innerHTML='<h2>'+k+(k==='A'?' · Con código':' · Con recibo')+'</h2><p>'+group.length+' sesiones</p>';
+   if(!group.length)continue;
+   for(const [i,title] of names.entries()){
+    const list=group.map(x=>x.results[i]),count=f=>list.filter(f).length,avg=f=>(list.reduce((a,r)=>a+f(r),0)/list.length).toFixed(1);
+    let row=document.createElement('section'),taps=new Map();
+    for(let r of list){let t=r.first||'Sin acción';taps.set(t,(taps.get(t)||0)+1)}
+    row.innerHTML='<b>'+title+'</b><div class="score">'+count(r=>r.success&&!r.help&&!r.wrong&&r.understood!==false)+' / '+list.length+'</div><small>Resuelta sin ayuda</small><p class="metrics">'+avg(r=>r.seconds)+' s de media · Facilidad '+avg(r=>r.ease)+'/5<br>'+count(r=>!r.success)+' sin completar · '+count(r=>r.help)+' con ayuda · '+count(r=>r.wrong)+' con error de pago'+(i===2?'<br>'+count(r=>r.understood)+' entendieron el aviso':'')+'</p>';
+    if(i===0){
+     let map=document.createElement('div');map.className='map';
+     const bg=document.createElement('img');bg.alt='Primeros toques sobre Inicio de la variante '+k;
+     bg.src='/desafio/pantallas/'+(k==='A'?'control':'propuesta')+'.png';map.append(bg);
+     let tapsCount=0;
+     for(const r of list){if(Array.isArray(r.point)&&r.point.length===2&&r.point.every(v=>Number.isInteger(v)&&v>=0&&v<=1000)){
+      let marker=document.createElement('i');marker.style.left=r.point[0]/10+'%';marker.style.top=r.point[1]/10+'%';map.append(marker);tapsCount++
+     }}
+     if(tapsCount){let details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Primeros toques en Inicio ('+tapsCount+')';details.append(summary,map);row.append(details)}
+    }
+    let m=document.createElement('p');m.className='metrics';m.textContent='Primera acción en la app · '+[...taps].map(([a,b])=>a+' ('+b+')').join(', ');row.append(m);sec.append(row)
+   }
+  }
+ };
+}
+if(args.has('resultados'))report();else intro();
+</script></html>

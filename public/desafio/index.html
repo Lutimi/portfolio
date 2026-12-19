@@ -38,6 +38,10 @@ body.open #backdrop{display:block;position:fixed;z-index:5;inset:0;background:#1
 #panel nav{margin:16px 0}#panel nav button{padding:12px}#panel h1{font-size:44px;margin:12px 0}#reset{margin-top:3px}
 }
 
+body.demo.in-study .mast,body.demo.in-study #mobilebar,body.demo.in-study #panel,body.demo.in-study .cy-launch{display:none!important}
+body.demo.in-study #stage:has(.phone){top:50%!important;left:50%!important}
+body.demo.in-study{background:#f5f7fb}
+
 body{font-family:Inter,system-ui,sans-serif;margin:0;color:#111f3c}*{box-sizing:border-box}
 .mast{position:sticky;z-index:4;top:0;width:100%;background:#fffffffa;border-bottom:1px solid #dbe3f2}
 .mast>div{display:flex;justify-content:space-between;align-items:center;max-width:1190px;width:calc(100% - 88px);margin:auto;height:62px}
@@ -532,7 +536,9 @@ let mode='home';
 const compact=()=>innerWidth<=880;
 function fit(){
  const h=window.visualViewport?.height||innerHeight;
- const scale=Math.min(innerWidth/390,(h-(compact()?50:119))/844,compact()?1.18:1.1);
+ const study=query.has('tarea')&&window.self!==window.top;
+ document.body.classList.toggle('in-study',study);
+ const scale=study?Math.min(innerWidth/390,innerHeight/844):Math.min(innerWidth/390,(h-(compact()?50:119))/844,compact()?1.18:1.1);
  host.style.transform='scale('+scale+')';
  if(!compact()&&document.body.classList.contains('open'))showOptions(false)
 }
@@ -826,7 +832,9 @@ modelFor=function(k){
  if(k==='problem'){
   m.layers.find(v=>v.t==='Energía del Valle').t='Energía del Valle · •••• 4821';
   m.layers.find(v=>v.t==='No hicimos ningún cobro.').t='Monto sin confirmar. No hicimos ningún cobro.';
-  m.layers.find(v=>v.y===308).size=13.5
+  m.layers.find(v=>v.y===308).size=13.5;
+  m.layers.find(v=>v.y===277&&v.k==='t').t='La empresa de luz no respondió.';
+  m.layers.push({k:'t',x:37,y:330,t:'Referencia para soporte · LUZ-01',size:12.5,weight:520,c:'#586881',a:'left',track:0});
  }
  if(k==='home'){
   if(extra.length&&extra[0].recent!==false){

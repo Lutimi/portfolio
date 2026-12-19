@@ -12,7 +12,7 @@ summary{cursor:pointer;color:#2748bc;font-weight:620;font-size:14px}.map{positio
 <script>
 const by=id=>document.getElementById(id), app=by('app'),args=new URLSearchParams(location.search);
 const studyId=crypto.randomUUID(),arm=['A','B'].includes(args.get('v'))?args.get('v'):(Math.random()<.5?'A':'B');
-const data={test:'luz-28',id:studyId,arm,results:[]};
+const data={test:'luz-28',revision:2,id:studyId,arm,results:[]};
 const tasks=['Mañana vence la luz de tu casa. Págala desde la app.','En casa te preguntan si pagaste la luz de diciembre. Muéstrales la constancia.','Acabas de confirmar otro pago de luz y se cortó la conexión. Averigua qué pasó con tu dinero.'];
 const names=['Pagar la luz','Buscar la constancia','Comprobar el pago'];
 let current=-1,item,start,frame,finished=false;
@@ -35,15 +35,23 @@ function run(i){
   if(finished)return;
   start=performance.now();by('info').textContent='Simulación · Datos ficticios';
   let doc=frame.contentDocument,stage=doc.getElementById('stage');
+  let checkedOriginal=false,confirmedBill=false;
   function inspect(){
    if(finished||current!==i)return;
    const visible=stage.querySelector('article.phone')?.getAttribute('aria-label');
    if(visible==='Constancia de agua'||/Agua de casa pagad/i.test(stage.innerText)||stage.innerText.includes('Aguas de la Costa')&&stage.innerText.includes('Pago exitoso'))item.wrong=true;
-   if(stage.innerText.includes('Pago exitoso')&&stage.innerText.includes('Energía del Valle')&&stage.innerText.includes('128.40')&&!stage.querySelector('.sim-dialog:not([hidden])'))stop(true)
+   const text=stage.querySelector('article.phone')?.innerText||'';
+   const match=['Pago exitoso','Energía del Valle','128.40','Diciembre pagado','4821','00873717'].every(token=>text.includes(token));
+   const action=i===0?confirmedBill:i===1?true:checkedOriginal;
+   if(match&&action&&!stage.querySelector('.sim-dialog:not([hidden])')){
+    item.evidence=['confirmacion','constancia','verificacion'][i];stop(true)
+   }
   }
   doc.addEventListener('click',e=>{
-   if(finished)return;
+   if(finished||current!==i)return;
    let b=e.target.closest('button'),label=b?.getAttribute('aria-label')||b?.querySelector('b')?.textContent||'Fuera de un botón';
+   if(i===0&&label==='Pagar S/ 128.40')confirmedBill=true;
+   if(i===2&&label==='Verificar estado'&&b?.closest('.sim-dialog:not([hidden])')?.innerText.includes('4821'))checkedOriginal=true;
    item.clicks++;
    if(!item.first){
     item.first=label.slice(0,80);
@@ -94,10 +102,11 @@ function report(){
   e.target.value='';by('note').textContent=sessions.size+' sesiones únicas · '+rejected+' archivos inválidos en la última carga';by('cols').replaceChildren();
   const all=[...sessions.values()], plus=all.filter(s=>s.arm==='B');
   const unaided=r=>r.success&&!r.help&&!r.wrong&&r.understood!==false;
+  const old=all.some(s=>s.revision!==2||s.results.some((r,i)=>r.success&&r.evidence!==['confirmacion','constancia','verificacion'][i]));
   const fails=all.some(s=>s.results.some(r=>r.wrong));
   const complete=all.length===6&&plus.length===3;
   const meets=complete&&plus.every(s=>unaided(s.results[0]))&&names.every((_,i)=>all.filter(s=>unaided(s.results[i])).length>=5);
-  by('gate').textContent=fails?'Detener y revisar. Se registró un error de pago.':!complete?'Para evaluar la ronda importa tres sesiones de A y tres de B.':!meets?'Revisar el diseño. No se alcanzó el mínimo por tarea o en el pago con B.':'Se alcanzó el mínimo por tarea y en B. Antes de avanzar, confirma con las notas que no hubo errores críticos.';
+  by('gate').textContent=fails?'Detener y revisar. Se registró un error de pago.':old?'Hay sesiones sin evidencia de la acción. Revisa las notas antes de decidir.':!complete?'Para evaluar la ronda, importa tres sesiones de A y tres de B.':!meets?'Revisar el diseño. No se alcanzó el mínimo por tarea o en el pago con B.':'Se alcanzó el mínimo por tarea y en B. Antes de avanzar, confirma con las notas que no hubo errores críticos.';
   for(const k of ['A','B','ambas']){
    const shared=k==='ambas',group=[...sessions.values()].filter(s=>shared||s.arm===k),sec=document.createElement('div');
    if(shared)sec.style.gridColumn='1 / -1';

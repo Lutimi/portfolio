@@ -1,8 +1,20 @@
 {
   "nombre": "Banca móvil · Log de cambios",
-  "version": "3.2",
+  "version": "3.3",
   "actualizado": "2026-12-19",
   "entradas": [
+    {
+      "version": "3.3",
+      "fecha": "2026-12-19",
+      "tipo": "Prueba de uso",
+      "titulo": "Cómo sé que se verificó el pago correcto",
+      "antes": "La empresa y el monto podían coincidir en más de un recibo. Además, el total de tareas logradas podía ocultar un problema del diseño nuevo.",
+      "ahora": "La prueba comprueba diciembre, el suministro y la operación. Para el pago pendiente exige consultar el estado. El panel distingue las tareas comunes y exige que las tres personas de B paguen sin ayuda.",
+      "prueba": "Probé los criterios con sesiones simuladas, incluidos errores, muestras incompletas y un fallo en B. Estos controles no sustituyen la prueba con participantes.",
+      "enlace": "#prueba",
+      "accion": "Ver la prueba",
+      "requiereCodigo": true
+    },
     {
       "version": "3.2",
       "fecha": "2026-12-19",

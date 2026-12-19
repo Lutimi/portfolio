@@ -95,13 +95,13 @@ function report(){
   let rejected=0;
   for(const file of e.target.files){
    try{if(file.size>30000)throw Error();let t=JSON.parse(await file.text());
-    if(t.test!=='luz-28'||!['A','B'].includes(t.arm)||typeof t.id!=='string'||!Array.isArray(t.results)||t.results.length!==3||!t.results.every((r,i)=>r.task===i+1&&typeof r.first==='string'&&typeof r.success==='boolean'&&Number.isFinite(r.seconds)&&r.seconds>=0&&Number.isInteger(r.ease)&&r.ease>=1&&r.ease<=5))throw Error();
+    if(t.test!=='luz-28'||!['A','B'].includes(t.arm)||typeof t.id!=='string'||!Array.isArray(t.results)||t.results.length!==3||!t.results.every((r,i)=>r.task===i+1&&typeof r.first==='string'&&typeof r.success==='boolean'&&typeof r.help==='boolean'&&typeof r.wrong==='boolean'&&(i!==2||typeof r.understood==='boolean')&&Number.isFinite(r.seconds)&&r.seconds>=0&&Number.isInteger(r.ease)&&r.ease>=1&&r.ease<=5))throw Error();
     sessions.set(t.id,t)
    }catch{rejected++}
   }
   e.target.value='';by('note').textContent=sessions.size+' sesiones únicas · '+rejected+' archivos inválidos en la última carga';by('cols').replaceChildren();
   const all=[...sessions.values()], plus=all.filter(s=>s.arm==='B');
-  const unaided=r=>r.success&&!r.help&&!r.wrong&&r.understood!==false;
+  const unaided=r=>r.success&&!r.help&&!r.wrong&&(r.task!==3||r.understood===true);
   const old=all.some(s=>s.revision!==2||s.results.some((r,i)=>r.success&&r.evidence!==['confirmacion','constancia','verificacion'][i]));
   const fails=all.some(s=>s.results.some(r=>r.wrong));
   const complete=all.length===6&&plus.length===3;

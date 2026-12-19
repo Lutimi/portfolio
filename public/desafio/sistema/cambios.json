@@ -1,8 +1,20 @@
 {
   "nombre": "Banca móvil · Log de cambios",
-  "version": "3.0",
+  "version": "3.1",
   "actualizado": "2026-12-19",
   "entradas": [
+    {
+      "version": "3.1",
+      "fecha": "2026-12-19",
+      "tipo": "Video y presentación",
+      "titulo": "Una pregunta para abrir el caso",
+      "antes": "Al unificar la narración, la pregunta de apertura perdió a la presentadora que la hacía a cámara.",
+      "ahora": "La presentadora pregunta por el código de la luz. A continuación explico mi propuesta con el ejemplo de Carlos. En el resumen, ella vuelve al final para invitar a probar la app.",
+      "prueba": "Revisé el cambio entre las dos voces, los subtítulos y el paso a las pantallas de pago. Falta observar con participantes si se entiende la diferencia entre consultar y pagar.",
+      "enlace": "#video",
+      "accion": "Ver el video de 20 segundos",
+      "requiereCodigo": true
+    },
     {
       "version": "3.0",
       "fecha": "2026-12-19",

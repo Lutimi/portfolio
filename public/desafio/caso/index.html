@@ -194,15 +194,18 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
 <section aria-labelledby="c1">
  <span class="caso-n">01</span>
  <h2 id="c1">Empecé por el recibo que vuelve cada mes</h2>
- <div class="caso-body">
-  <p>Quiero que más personas paguen en la app y que cada una la use más veces. Carlos ya decidió pagar la luz, pero al olvidar el código termina en un agente. ¿Qué pasaría si el banco pudiera recuperar ese dato con su permiso?</p>
-  <p>En QR, el 22 % abandona al escanear y la billetera rival tarda ocho segundos menos. En tarjeta, el 23 % paga solo el mínimo y primero investigaría su capacidad de pago. Elegí servicios porque puedo anticipar el próximo recibo y probar si quitar una barrera mensual hace que más personas vuelvan.</p>
+ <div class="caso-body why-light">
+  <div>
+   <p>Carlos quiere pagar la luz, pero termina en un agente porque olvidó el código. Si ya pagó en la app, ¿puedo ahorrarle esa búsqueda con su permiso?</p>
+   <p>Elegí la luz porque el recibo vuelve cada mes. Así puedo medir si más personas regresan a la app para pagar el siguiente.</p>
+  </div>
+  <div class="why-stat"><strong>61 %</strong><span>paga servicios fuera de la app. Este grupo puede usar más de un canal.</span></div>
  </div>
- <div class="caso-big">
-  <div><strong>61 %</strong><span>paga servicios fuera de la app y podría combinar canales</span></div>
-  <div><strong>14 s</strong><span>para pagar con QR, frente a 6 s de la alternativa</span></div>
-  <div><strong>64 %</strong><span>ya paga su tarjeta desde la app</span></div>
- </div>
+ <details class="why-compare">
+  <summary>¿Por qué no empecé por el QR o la tarjeta?</summary>
+  <p><b>QR.</b> El pago tarda 14 segundos frente a 6 en la otra billetera. El 22 % abandona al escanear. Ahí investigaría qué retrasa el pago.</p>
+  <p><b>Tarjeta.</b> El 64 % ya paga su tarjeta en la app y el 23 % paga solo el mínimo. Antes de cambiar el flujo, investigaría qué monto puede pagar cada persona.</p>
+ </details>
 </section>
 
 <section aria-labelledby="c2">
@@ -1105,6 +1108,27 @@ html.reading-now{scroll-padding-bottom:168px}
  .caso .caso-open .story-actions a.guided-start,.caso #resources-launch{padding-inline:9px;gap:4px}
  .read-bar button{padding:0 4px;font-size:12px}
 }
+.caso .why-light{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(180px,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.caso .why-stat{border-left:2px solid #dbe4fc;padding-left:clamp(20px,2.4vw,32px);display:grid;gap:9px}
+.caso .why-stat strong{font-size:clamp(44px,5vw,64px);line-height:1;color:var(--blue);letter-spacing:-.045em}
+.caso .why-stat span{font-size:15px;color:#465672;line-height:1.5;max-width:27ch}
+.caso details.why-compare{border:0;padding:0;margin-top:18px}
+.caso .why-compare summary{font-size:16px;padding:8px 0}
+@media(max-width:760px){
+ .caso .why-light{display:block}
+ .caso .why-stat{display:flex;gap:18px;align-items:center;border:0;padding:0;margin:20px 0 0}
+ .caso .why-stat strong{font-size:38px;white-space:nowrap}
+ .caso .why-stat span{font-size:14px}
+ .caso .why-compare summary{font-size:15px}
+ .read-row{position:relative}
+ .read-bar .read-close{right:-5px;top:-1px}
+}
+@media(max-width:430px){
+ .caso .tour-index svg{display:none}
+ .caso .tour-start{font-size:14px;gap:7px}
+ .caso .wave{width:34px;height:34px}
+}
+@media(max-width:360px){.caso .tour-start .wave{display:none}}
 </style><script>// El mismo reproductor se conserva entre capítulos. Solo avanza al finalizar la pista.
 function crearLectorLocal(onUpdate,onFinish,onFailure){
  const sound=new Audio();

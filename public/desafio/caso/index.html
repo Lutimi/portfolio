@@ -99,9 +99,12 @@ body.demo .mast>div{justify-content:flex-start}.demo .mast strong{display:none}
   <h1>Ya pagaste la luz. <span>¿Por qué volver a buscar el código?</span></h1>
   <blockquote><p>“Nunca me acuerdo del código de la luz. Termino pagando en el agente.”</p><cite>Carlos, 34 · entrevista ficticia del caso</cite></blockquote>
   <p class="caso-by">Luis Ticona · Product Designer</p>
-  <div class="story-actions"><a class="play-story" href="#presentacion"><svg aria-hidden="true" viewBox="0 0 22 22" width="22" height="22"><path d="M6 4.8Q6 3 7.6 4L18 10Q19.5 11 18 12L7.6 18Q6 19 6 17Z" fill="currentColor"/></svg>Ver presentación</a><a href="#metodo">Cómo lo validaría</a></div>
+  <div class="story-actions"><a class="play-story" href="#presentacion"><svg aria-hidden="true" viewBox="0 0 22 22" width="22" height="22"><path d="M6 4.8Q6 3 7.6 4L18 10Q19.5 11 18 12L7.6 18Q6 19 6 17Z" fill="currentColor"/></svg>Ver presentación</a><a href="#metodo">Por qué elegí estos métodos</a></div>
  </div>
  <figure><img src="/desafio/pantallas/home.png" width="390" height="844" alt="Inicio de la app: saldo de la Cuenta Sueldo y el recibo de luz que vence mañana con el botón Revisar y pagar."><figcaption>Inicio con el próximo recibo a la vista.</figcaption></figure>
+ <nav class="case-index" aria-label="Explorar el caso">
+  <a href="#persona">Proto-persona</a><a href="#arquitectura">Arquitectura</a><a href="#flujo">User flow</a><a href="#sistema">Design System</a><a href="#historial">Historial</a><a href="#metricas">Métricas y Growth</a>
+ </nav>
 </header>
 
 <section aria-labelledby="c1">
@@ -128,16 +131,18 @@ body.demo .mast>div{justify-content:flex-start}.demo .mast strong{display:none}
   <li><span>Ven su deuda</span><span class="caso-bar"><i style="--w:51%"></i></span><b>51</b></li>
   <li><span>Confirman</span><span class="caso-bar"><i style="--w:44%"></i></span><b>44</b></li>
  </ol>
- <p class="caso-note"><strong>28 de las 56 personas que abandonan se van en ese paso.</strong> Es la mitad. La historia de Carlos da una pista, pero también podría haber códigos rechazados. Antes de construirlo, separaría los primeros pagos de los recurrentes y revisaría cuántas personas intentaron ingresar el código sin éxito.</p>
+ <p class="caso-note"><strong>28 de las 56 salidas se concentran en este paso.</strong> De los 86 que encontraron la empresa, el 32,6 % se quedó ahí. Antes de atribuirlo al olvido del código, separaría primeros pagos, clientes que ya pagaron y errores de consulta.</p>
 </section>
 
 <section aria-labelledby="metodo">
  <span class="eyebrow">Método de trabajo</span>
- <h2 id="metodo">¿Qué me haría cambiar de idea?</h2>
+ <h2 id="metodo">¿Cómo decidí qué probar?</h2>
  <div class="caso-body">
-  <p>Organicé el caso con <strong>Design Thinking</strong>. Partí del relato de Carlos y del embudo del reto, definí el problema de quien vuelve a pagar, comparé cuatro ideas con ICE y prototipé una. Me falta contrastarla con clientes reales.</p>
-  <p>Mi hipótesis es que, si la app recupera el suministro con permiso, más clientes pagarán la próxima factura aquí. Primero comprobaría cuántos de los 28 que se van ya habían pagado ese servicio.</p>
+  <p>El embudo me dice dónde se corta el pago. Carlos me da una explicación posible. Mi hipótesis es que, si recuperamos el suministro con permiso, más personas pagarán la próxima factura en la app.</p>
+  <p>Elegí cada método según la decisión que necesitaba tomar. El diagnóstico y el prototipo están hechos. Las pruebas con clientes y el piloto son los siguientes pasos.</p>
  </div>
+ <div id="metodos"></div>
+ <details class="plan-week"><summary>Cómo trabajaría la primera semana y el siguiente ciclo</summary>
  <div class="steps">
   <div><b>Días 1 y 2</b><div><h3>¿Por qué dejaron la app?</h3><p>Con Datos separaría primeros pagos, pagos recurrentes y errores de consulta. A quienes cambiaron de canal les preguntaría cómo resolvieron su último pago. Si la mayoría se traba la primera vez, probaría el escaneo. Si falla el proveedor, empezaría por la integración.</p></div></div>
   <div><b>Día 3</b><div><h3>¿Podemos recuperar el recibo correcto?</h3><p>Con Ingeniería y una empresa de luz comprobaría si podemos consultar la deuda con autorización, identificar cada factura y detectar si ya se pagó por otro canal.</p></div></div>
@@ -145,7 +150,8 @@ body.demo .mast>div{justify-content:flex-start}.demo .mast strong{display:none}
   <div><b>Otra ronda</b><div><h3>¿Dónde se traban sin un moderador?</h3><p>Probaría el prototipo con otro grupo en <strong>Maze</strong>. Compararía el éxito por tarea, el tiempo y los abandonos. Los mapas de calor de clics me indicarían dónde tocaron. Les preguntaría qué esperaban encontrar ahí.</p></div></div>
   <div><b>Mes siguiente</b><div><h3>¿Volvieron a pagar?</h3><p>Después de corregir y volver a probar, haría un experimento A/B durante un ciclo de facturación. Mediría cuántos pagan la nueva factura del mismo suministro y si suben los pagos totales por cliente. Revisaría si la mejora se sostiene otro mes.</p></div></div>
  </div>
- <details><summary>Qué les pediría a los seis participantes</summary>
+ </details>
+ <details id="tareas"><summary>Qué les pediría a los seis participantes</summary>
  <p><strong>Antes de confirmar.</strong> «Mañana vence la luz de tu casa y no tienes el recibo a mano. Muéstrame cómo la pagarías». Les pediría que expliquen qué suministro eligieron, cuánto saldrá y de qué cuenta. Alternaría el orden de la ruta manual y la propuesta, con casos ficticios distintos.</p>
  <p><strong>De vuelta en Inicio.</strong> «En casa te preguntan si pagaste la luz ayer. ¿Cómo se lo mostrarías?». Registraría si llegan a la constancia correcta sin ayuda, cuánto tardan y qué tan fácil les resultó, del 1 al 5.</p>
  <p><strong>Con un pago en proceso.</strong> «¿Qué pasó con tu dinero? ¿Qué harías ahora?». Si alguien intenta volver a pagar o confirma el suministro equivocado, corregiría el flujo y repetiría la prueba.</p>
@@ -164,10 +170,79 @@ body.demo .mast>div{justify-content:flex-start}.demo .mast strong{display:none}
    <p>En la demo, María tiene S/ 182.60 pendientes. La luz vence mañana. Si paga los S/ 128.40 de luz, vuelve al inicio y ve solo los S/ 54.20 de agua.</p>
    <p>Cuando la consulta falla, María puede reintentar. Si la conexión se pierde después de confirmar, primero necesita saber si ya pagó.</p>
    <p class="caso-try"><a href="/desafio">Probar el pago de María</a><a href="/desafio#codigo">Comparar con el pago manual</a><a href="/desafio#corregir">Corregir un código</a></p>
-   <details><summary>¿Por qué elegí esta idea entre cuatro?</summary><p>Puntué impacto, confianza y facilidad del 1 al 5 y multipliqué los tres valores. Es mi estimación inicial con el método ICE.</p><table><thead><tr><th>Idea</th><th>Cálculo</th><th>ICE</th></tr></thead><tbody><tr><td>Mis servicios</td><td>5 × 4 × 4</td><td>80</td></tr><tr><td>Escanear el recibo</td><td>4 × 3 × 3</td><td>36</td></tr><tr><td>Avisar el vencimiento</td><td>3 × 3 × 3</td><td>27</td></tr><tr><td>Cobro automático</td><td>4 × 2 × 2</td><td>16</td></tr></tbody></table><p>Un aviso deja pendiente buscar el código. El cobro automático exige permiso para debitar y límites claros. Si consultar el recibo exige una integración compleja, la facilidad de mi propuesta baja de 4 a 1. Con 20 puntos, probaría primero el escaneo.</p></details>
+   <details id="prioridad"><summary>¿Por qué elegí esta idea entre cuatro?</summary><p>Puntué impacto, confianza y facilidad del 1 al 5 y multipliqué los tres valores. Usé esta variante de ICE para hacer visibles mis supuestos. Asigné 5 al impacto por la caída en el embudo, 4 a la confianza por la coincidencia con el relato de Carlos y 4 a la facilidad si ya hay una consulta disponible. La confianza es optimista hasta separar nuevos de recurrentes.</p><table><thead><tr><th>Idea</th><th>Cálculo</th><th>ICE</th></tr></thead><tbody><tr><td>Mis servicios</td><td>5 × 4 × 4</td><td>80</td></tr><tr><td>Escanear el recibo</td><td>4 × 3 × 3</td><td>36</td></tr><tr><td>Avisar el vencimiento</td><td>3 × 3 × 3</td><td>27</td></tr><tr><td>Cobro automático</td><td>4 × 2 × 2</td><td>16</td></tr></tbody></table><p>Un aviso deja pendiente buscar el código. El cobro automático exige permiso para debitar y límites claros. Si consultar el recibo exige una integración compleja, la facilidad de mi propuesta baja de 4 a 1. Con 20 puntos, probaría primero el escaneo.</p></details>
   </div>
   <figure><img src="/desafio/pantallas/list.png" width="390" height="844" alt="Mis servicios: luz y agua pendientes con sus montos y vencimientos; internet y celular pagados."><figcaption>Pendientes arriba, pagados abajo.</figcaption></figure>
  </div>
+</section>
+
+<section class="workbook" id="diseno" aria-labelledby="work-title">
+ <span class="eyebrow">Del problema a la interfaz</span>
+ <h2 id="work-title">Cómo diseñé el recorrido</h2>
+ <nav class="work-nav" aria-label="Decisiones de producto">
+  <a href="#persona">Proto-persona</a><a href="#arquitectura">Arquitectura</a><a href="#flujo">User flow</a><a href="#sistema">Design System</a><a href="#historial">Historial</a>
+ </nav>
+ <article id="persona" hidden>
+  <div class="work-cols">
+   <div class="persona-copy"><small>Proto-persona · Datos del reto</small>
+    <h3>Carlos, 34 años</h3>
+    <p>«Nunca me acuerdo del código de la luz. Termino pagando en el agente».</p>
+    <p>Quiere resolver una cuenta que vence cada mes. Ya tiene una alternativa cuando se traba.</p>
+   </div>
+   <div class="work-lines">
+    <div><b>Mi supuesto</b>Quizá ya pagó ese suministro en la app y aceptaría que el banco lo consulte. Su frase deja ambas preguntas abiertas.</div>
+    <div><b>La decisión</b>Si hay autorización, mostraría el próximo recibo y dejaría el cobro en sus manos. Quien paga por primera vez conserva el ingreso manual.</div>
+    <div><b>Qué podría cambiarla</b>Preguntaría cómo pagó las últimas dos veces. Si la barrera fue un código rechazado, revisaría la conexión con la empresa.</div>
+   </div>
+  </div>
+  <p class="work-note">Rosa, de 38 años, pide automatizar el pago. Es otra necesidad y requiere permiso para cobrar. María es la titular ficticia de la demo. Su cuenta permite probar la hipótesis sobre Carlos.</p>
+ </article>
+ <article id="arquitectura" hidden>
+  <div class="arch-layout">
+   <div><small>Arquitectura de información · Alcance del reto</small>
+    <h3>Un mismo recibo, dos puertas de entrada</h3>
+    <p>En Inicio importa lo que vence primero. En Servicios importa distinguir qué falta pagar y qué ya se resolvió.</p>
+    <div class="arch-tree" role="group" aria-label="Explorar la estructura">
+     <button data-screen="0">Inicio <span>Próximos pagos</span></button>
+     <ul><li><button data-screen="1">Servicios <span>Mis servicios</span></button>
+      <ul><li><button data-screen="2">Pendientes <span>Revisar y pagar</span></button></li>
+      <li><button data-screen="3">Pagados <span>Constancia</span></button></li>
+      <li><button data-screen="4">Agregar <span>Con código</span></button></li>
+      <li><button data-screen="5">Gestionar <span>Privacidad</span></button></li></ul>
+     </li></ul>
+    </div>
+   </div>
+   <div class="arch-view" aria-live="polite"></div>
+  </div>
+  <p class="work-note">Es una propuesta de navegación. Si en las pruebas la gente busca la constancia en Movimientos, probaría esa ruta antes de ampliar el menú. Usaría card sorting si hay dudas sobre cómo agrupan varias secciones.</p>
+ </article>
+ <article id="flujo">
+  <small>User flow · Recorrido de pago</small>
+  <h3>¿Cuándo se puede volver a intentar?</h3>
+  <p>Elige una situación. El recorrido cambia según lo que el banco sabe del cobro.</p>
+  <div class="route-view"></div>
+ </article>
+ <article id="sistema" hidden>
+  <small>Design System · Mis servicios</small>
+  <h3>Una acción distinta para cada estado</h3>
+  <p>La misma fila sirve para revisar una deuda o recuperar una constancia. La acción cambia con el estado de la factura.</p>
+  <div class="component-view"></div>
+  <div class="foundations">
+   <div><b>Color por función</b><div class="ds-colors"></div></div>
+   <div><b>Tipografía y medidas</b>
+    <p class="type-demo">S/ 128.40</p>
+    <p>Inter · Monto 39 px · Título 18 px · Acción 16 px</p>
+    <p>En una pantalla de 390 px, el botón de pago mide 350 × 55 px, con radio de 17 px y márgenes de 20 px.</p>
+   </div>
+  </div>
+  <p class="work-note">Los ejemplos salen de la interfaz de la demo. El estado se expresa también con texto e iconos. Queda por probar su legibilidad con texto ampliado y lector de pantalla.</p>
+ </article>
+ <article id="historial" hidden>
+  <small>Historial de cambios · Del más reciente al primero</small>
+  <h3>Qué cambié y por qué</h3>
+  <p>Cada versión registra una decisión, cómo la comprobé y qué queda por aprender. Las fechas corresponden a las publicaciones en este sitio.</p>
+  <div class="work-log"></div>
+ </article>
 </section>
 
 <section aria-labelledby="seguridad">
@@ -180,12 +255,23 @@ body.demo .mast>div{justify-content:flex-start}.demo .mast strong{display:none}
  <details><summary>Cómo revisé los mensajes con IA</summary><p>Cada agente recibió solo un texto, sin herramientas ni datos personales. La consigna fue «Lees esta pantalla por primera vez. ¿Qué sabes del cobro, qué harías y qué información te falta? Responde en una oración».</p>
  <p>Ante «No pudimos consultar el recibo. No hicimos ningún cobro. Reintentar», la primera lectura propuso repetir la consulta. Ante «Estamos verificando tu pago. Evita pagar de nuevo hasta que confirmemos el resultado. Verificar estado», la segunda propuso consultar el estado y esperar. También preguntó por el plazo. Solo daría una hora estimada si el proveedor pudiera respaldarla.</p></details>
 </section>
-<section aria-labelledby="c4">
- <span class="caso-n">04</span>
+<section id="metricas" aria-labelledby="c4">
+ <span class="eyebrow">04 · Métricas y Growth</span>
  <h2 id="c4">¿Volvió a pagar o solo cambió de botón?</h2>
  <div class="caso-body">
   <p>Si María ya pagaba la luz en la app y ahora tarda menos, mejoré su experiencia. Para demostrar crecimiento tengo que ver si más personas pagan ahí o si las que ya pagaban lo hacen más veces.</p>
-  <p>Mi métrica principal es <strong>cuántos clientes distintos completan al menos un pago de servicios en la app cada mes</strong>. Para medir frecuencia, divido los pagos válidos entre esos clientes. Excluyo duplicados y reversiones.</p>
+  <p>Mi <strong>North Star</strong> es el número de clientes distintos que pagan al menos un servicio en la app cada mes. Cada persona resolvió una obligación y usó el banco para hacerlo. Un cliente con muchos recibos cuenta una sola vez.</p>
+  <p>La leo junto a la frecuencia. <strong>Pagadores únicos × pagos por pagador = pagos válidos del mes.</strong> Cuento cada factura liquidada una vez y excluyo las reversiones.</p>
+ </div>
+ <div class="net-growth"></div>
+ <details class="measurement"><summary>Qué mediría desde el primer día y con qué datos</summary>
+  <p><strong>Alcance.</strong> De quienes pagaron luz el mes anterior, ¿cuántos tienen permiso vigente, una factura que podemos consultar y ningún débito automático? Los 2,1 millones de clientes activos del reto incluyen personas que nunca pagaron servicios.</p>
+  <p><strong>Conversión.</strong> Seguiría la consulta, la revisión, la confirmación y el pago liquidado por factura. El acceso directo salta el ingreso del código. Compararía ambas rutas desde la asignación, porque exigir que todos pasen por el campo de código dejaría fuera a quienes usan el atajo.</p>
+  <p><strong>Retención.</strong> En cada grupo dividiría clientes que pagan en la app la siguiente factura del mismo suministro entre clientes asignados antes del mes. No excluiría a quienes nunca vieron la propuesta.</p>
+  <p><strong>Impacto total.</strong> Compararía el porcentaje que paga cualquier servicio y los pagos válidos de todos los servicios por cliente asignado, incluidos los ceros. Miraría también los pagos totales de la app para detectar si solo se desplazó otra forma de pago. Los 3,2 pagos por usuario activo incluyen otras experiencias.</p>
+  <p><strong>Fuentes y controles.</strong> Cruzaría asignación, eventos de la app y liquidaciones por identificadores internos de cliente, factura y operación. Evitaría enviar códigos de suministro a analítica. Revisaría rechazos, reclamos y demoras por mil intentos. Un cobro duplicado confirmado detiene el piloto.</p>
+ </details>
+ <div class="caso-body">
   <p>El 52 % vuelve a pagar al mes siguiente según el caso. ¿Cuántos vuelven por el mismo suministro? Calcularía esa línea de base antes de fijar la muestra.</p>
  </div>
  <div class="caso-hypo" role="group" aria-labelledby="hypo-t">
@@ -207,10 +293,10 @@ body.demo .mast>div{justify-content:flex-start}.demo .mast strong{display:none}
   <p>Elegiría clientes que pagaron un solo suministro de luz el mes pasado, autorizaron la consulta y no tienen cobro automático. Antes de que empiece el mes, los repartiría al azar en dos grupos iguales.</p>
   <div class="rutas"><p><b>Grupo A</b> Busca la empresa y escribe el código.</p><p><b>Grupo B</b> Encuentra su recibo en Inicio o en Mis servicios.</p></div>
   <p>En cada grupo dividiría el número de clientes que pagaron la nueva factura del mismo suministro en la app entre todos los asignados, incluso quienes nunca abrieron la app. Contaría cualquier ruta de pago dentro de ella.</p>
-  <details><summary>¿De dónde salen los 4,400 clientes por grupo?</summary><p>Si en A pagan 50 de cada 100 y en B pagan 53, la diferencia es de 3 puntos porcentuales. Es el cambio mínimo que propongo detectar, sujeto al costo de consultar cada recibo.</p><p>Para comparar dos proporciones usé el escenario de mayor variabilidad, 80 % de potencia y una prueba bilateral al 5 %. El cálculo da 4,361 personas por grupo. Redondeé a 4,400. Antes de lanzar comprobaría la tasa histórica y el volumen disponible.</p></details>
+  <details><summary>¿De dónde salen los 4,400 clientes por grupo?</summary><p>Si en A pagan 50 de cada 100 y en B pagan 53, la diferencia es de 3 puntos porcentuales. Es el cambio mínimo que propongo detectar, sujeto al costo de consultar cada recibo.</p><p>Para comparar dos proporciones usé el escenario de mayor variabilidad, 80 % de potencia y una prueba bilateral al 5 %. El cálculo da 4,361 personas por grupo para detectar una diferencia frente a cero. El umbral de negocio de 3 puntos observados es una regla adicional. Redondeé a 4,400. Antes de lanzar comprobaría la tasa histórica y el volumen disponible.</p></details>
  </div>
  <ul class="caso-rules">
-  <li><b>Ampliaría el piloto</b> si B gana por al menos 3 puntos, el intervalo de confianza del 95 % queda por encima de cero y no aparecen problemas de cobro. Al segundo mes revisaría si la mejora se mantiene.</li>
+  <li><b>Ampliaría por etapas</b> si B gana al menos 3 puntos observados en repetición, el intervalo del 95 % queda por encima de cero, suben los pagos de servicios por cliente asignado y se mantienen los controles de seguridad. Si el efecto neto es incierto, lo confirmaría antes de escalar.</li>
   <li><b>Lo pausaría</b> ante un cobro duplicado o un pago al suministro equivocado.</li>
   <li><b>Cambiaría de enfoque</b> si pocos recibos se pueden consultar. Probaría el escaneo para ayudar también a quien paga por primera vez.</li>
  </ul>
@@ -234,7 +320,7 @@ body.demo .mast>div{justify-content:flex-start}.demo .mast strong{display:none}
  </div>
  <div class="story-actions"><a class="play-story" href="#presentacion">Ver presentación</a><a href="/desafio">Probar la demo</a></div>
  <details class="sources"><summary>Fuentes y alcance del trabajo</summary><p>Los datos del embudo, los porcentajes de uso y la frase de Carlos vienen del reto ficticio. Las puntuaciones, los criterios de avance y los escenarios son supuestos de diseño. Quedan pendientes el trabajo de campo y la prueba en producción.</p>
- <p>Para estructurar el caso consulté la guía de <a href="https://dschool.stanford.edu/tools/design-thinking-bootleg" target="_blank" rel="noopener noreferrer">Design Thinking de Stanford</a>. Para diseñar las pruebas revisé cómo leer <a href="https://help.maze.co/articles/6580904349-prototype-test-understanding-your-prototype-test-results" target="_blank" rel="noopener noreferrer">los resultados de un prototipo</a> y <a href="https://help.maze.co/articles/9190398044-a-guide-to-click-heatmaps-in-maze" target="_blank" rel="noopener noreferrer">los mapas de calor en Maze</a>, y el trabajo de <a href="https://www.microsoft.com/en-us/research/publication/online-experimentation-at-microsoft/" target="_blank" rel="noopener noreferrer">Microsoft Research sobre experimentos aleatorios</a>.</p></details>
+ <p>Para estructurar el caso consulté la guía de <a href="https://dschool.stanford.edu/tools/design-thinking-bootleg" target="_blank" rel="noopener noreferrer">Design Thinking de Stanford</a>. Para diseñar las pruebas revisé cómo leer <a href="https://help.maze.co/articles/6580904349-prototype-test-understanding-your-prototype-test-results" target="_blank" rel="noopener noreferrer">los resultados de un prototipo</a> y <a href="https://help.maze.co/articles/9190398044-a-guide-to-click-heatmaps-in-maze" target="_blank" rel="noopener noreferrer">los mapas de calor en Maze</a>, y el trabajo de <a href="https://www.microsoft.com/en-us/research/publication/online-experimentation-at-microsoft/" target="_blank" rel="noopener noreferrer">Microsoft Research sobre experimentos aleatorios</a>.</p><p>Para el perfil provisional y el recorrido tomé como referencia las guías de Nielsen Norman Group sobre <a href="https://www.nngroup.com/videos/proto-personas/">proto-personas</a> y <a href="https://www.nngroup.com/articles/user-journeys-vs-user-flows/">flujos de usuario</a>. La relación entre objetivo, señal y métrica sigue el enfoque de <a href="https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/">Google Research</a>. Para los controles del experimento revisé las <a href="https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-post-experiment-stage/">recomendaciones de Microsoft</a>.</p></details>
  <p class="caso-foot">Usé IA para apoyar el análisis, el prototipo y el código. Contrasté los cálculos con los datos del caso y probé los recorridos técnicos. Falta validarlo con clientes reales. Todos los datos son ficticios.</p>
 </section>
 </div>
@@ -358,6 +444,131 @@ math.textContent=el.toLocaleString('en-US')+' personas × 3 de cada 100';out.tex
 }
 @media(max-width:400px){.theatre .topline b span{display:none}.caso .switcher{display:grid;grid-template-columns:1fr 1fr}.caso #prueba .switcher button:last-child{grid-column:1/-1}.theatre .story-nav button,.theatre .story-nav button.next{padding-inline:12px}}
 @media(max-height:530px) and (min-width:791px){.theatre .story-phone,.theatre .walk .story-phone{max-height:420px}}
+
+.case-index,.work-nav{display:flex;justify-content:space-between;align-items:stretch;gap:4px;flex-wrap:wrap}
+.caso .case-index{grid-column:1/-1;border-block:1px solid #d4def0;margin-top:-10px}
+.caso .case-index a,.caso .work-nav a{display:grid;place-items:center;padding:14px 10px;font-size:15px;line-height:1.25;text-decoration:none;font-weight:600;letter-spacing:-.025em;text-align:center;color:#33456c;min-height:46px}
+.caso .case-index a:hover,.caso .work-nav a:hover{color:#2041bd;background:#edf2ff}
+.caso #metodos,.caso .net-growth{margin-top:26px;max-width:910px}
+.caso .workbook{scroll-margin-top:78px}
+.caso .workbook h2{max-width:none}
+.workbook [hidden]{display:none}
+.caso .work-nav{margin-top:24px;background:#e9eef9;padding:5px;border-radius:17px}
+.caso .work-nav a{flex:1 1 auto;border-radius:13px}
+.caso .work-nav a[aria-current]{background:#172b58;color:white}
+.caso .workbook article,.caso .why{margin-top:14px;border:1px solid #d9e1f1;background:white;padding:clamp(20px,3.1vw,37px);border-radius:23px}
+.workbook article,.why,.caso .net-growth{font-size:16px;line-height:1.5;letter-spacing:-.01em}
+.caso .workbook p,.caso .why p,.caso .net-growth p{font-size:16px;line-height:1.55}
+.caso .workbook h3{font-size:clamp(24px,2.4vw,32px);max-width:32ch}
+.caso .workbook small,.caso .why small{display:block;font-size:13px;letter-spacing:.025em;line-height:1.35;font-weight:650;color:var(--blue);margin-bottom:10px}
+.work-cols,.arch-layout,.why,.route-out,.foundations,.specimen{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,52px);align-items:center}
+.why,.foundations,.route-out{align-items:start}
+.caso .why{background:#edf2ff;border:0}
+.caso .why b,.route-out b,.work-lines b,.foundations b{display:block;margin-bottom:7px}
+.why a,.workbook article a{display:inline-block;margin-top:13px;padding-block:4px}
+.caso .plan-week .steps{margin-top:24px}
+.caso .plan-week .steps p{margin-top:0}
+.caso details[id]{scroll-margin-top:84px}
+.caso .persona-copy{background:#172b58;color:white;border-radius:20px;padding:clamp(22px,3vw,36px)}
+.caso .persona-copy small{color:#bcccff}
+.caso .persona-copy p{color:#e3ebff}
+.caso .persona-copy p:first-of-type{font-size:clamp(21px,2.3vw,27px);letter-spacing:-.035em;color:white;line-height:1.34;margin-top:22px}
+.work-lines>div+div{border-top:1px solid #dbe3f1;padding-top:14px;margin-top:14px}
+.caso .work-note{border-top:1px solid #dae2ef;padding-top:18px;margin-top:24px;max-width:none;color:#445775;font-size:15px}
+.arch-layout{grid-template-columns:1.15fr .85fr}
+.arch-tree{margin-top:22px}
+.arch-tree ul{padding-left:24px;list-style:none;position:relative}
+.arch-tree li{padding-top:7px;position:relative}
+.arch-tree li:before{content:"";position:absolute;top:0;bottom:0;width:1px;background:#bccbed;left:-14px}
+.arch-tree li:last-child:before{height:30px}
+.arch-tree li:after{content:"";position:absolute;width:14px;height:1px;top:30px;left:-14px;background:#bccbed}
+.arch-tree button{display:flex;text-align:left;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:46px;border:1px solid #dbe4f4;background:#f7f9ff;border-radius:11px;color:#172b58;font:inherit;font-size:15px;font-weight:650;cursor:pointer;padding:9px 14px}
+.arch-tree button span{font-size:14px;font-weight:450;text-align:right}
+.arch-tree button:hover{border-color:#2e50cf}
+.arch-tree [aria-pressed=true]{background:#2e50cf;color:white;border-color:#2e50cf}
+.arch-view{display:grid;align-content:center;justify-items:center;gap:18px;text-align:center;border-radius:18px;padding:20px;background:linear-gradient(125deg,#edf2ff,#dae5ff);min-height:434px}
+.arch-view img{display:block;width:min(178px,100%);height:auto;border-radius:20px;box-shadow:0 12px 31px -10px #182d6544}
+.caso .arch-view p{font-size:15px;max-width:35ch}
+.caso .route-view,.caso .component-view{margin-top:24px}
+.route-map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:25px;list-style:none;padding:24px 0 30px}
+.route-map li{border:1px solid #cad7ee;position:relative;padding:14px 13px 17px;border-radius:15px;line-height:1.25;font-size:16px;letter-spacing:-.025em;font-weight:640;background:#f5f8ff;overflow-wrap:anywhere}
+.route-map li:after{content:"→";position:absolute;color:#526a9c;font-size:18px;font-weight:500;left:calc(100% + 5px);top:calc(50% - 11px)}
+.route-map li:last-child:after{display:none}
+.route-map li span{display:block;font-size:13px;margin-bottom:18px;color:#50618a;font-variant-numeric:tabular-nums}
+.route-map .pivot{background:#2e50cf;border-color:#2e50cf;color:white}
+.route-map .pivot span{color:#e6edff}
+.route-map li:last-child{background:#e6f8f1;color:#006548;border-color:#b6e6d6}
+.route-out,.foundations{padding-top:22px;border-top:1px solid #d4dff3}
+.specimen{background:#f5f7fb;padding:24px;border-radius:18px}
+.specimen h4{font-size:21px;letter-spacing:-.04em;margin-bottom:6px}
+.crop{overflow:hidden;width:100%;max-width:390px;margin-inline:auto}
+.crop img{display:block;width:100%;height:auto}
+.caso .foundations{margin-top:27px}
+.ds-colors{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}
+.ds-colors div{display:flex;align-items:center;gap:11px;font-size:15px}
+.ds-colors i{width:38px;height:38px;border-radius:12px}
+.ds-colors code{font-size:14px;color:#526581}
+.caso .type-demo{font-size:39px!important;font-weight:725;color:#111f3c;letter-spacing:-1.6px;line-height:1.2;margin:9px 0}
+.caso .type-demo+p,.caso .type-demo+p+p{font-size:14px;margin-top:6px}
+.caso .work-log details{max-width:none;margin-top:10px;border:0;border-bottom:1px solid #d4def0}
+.caso .work-log summary{font-size:19px;color:#172b58;line-height:1.35}
+.caso .work-log small{display:inline;margin-right:16px;font-weight:550}
+.work-log .work-lines{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:18px}
+.work-log .work-lines>div+div{margin:0;padding:0;border:0}
+.caso .measurement p{font-size:16px}
+.growth-box{padding:clamp(19px,2.4vw,29px);border-radius:21px;background:#172b58;color:white;letter-spacing:-.015em;font-size:16px;line-height:1.4}
+.growth-box small{display:block;color:#c7d5ff;font-weight:550;line-height:1.4;margin-bottom:12px;font-size:14px}
+.growth-box .grow-row{display:grid;grid-template-columns:1fr 18% 18%;gap:5px;align-items:center;border-bottom:1px solid #ffffff2d;padding:9px 0}
+.growth-box .grow-row b{text-align:right;font-variant-numeric:tabular-nums}
+.growth-box .grow-row:first-of-type{font-size:13px;color:#c7d5ff}
+.growth-box .grow-row:last-of-type{color:#8ef2d1}
+.theatre .liveNet .switcher button{flex:auto}
+.theatre .liveNet .growth-box{padding:20px 24px}
+@media(max-height:760px) and (min-width:791px){.theatre .liveNet .grow-row{padding:6px 0}.theatre .liveNet .growth-box{padding:16px;font-size:15px}.theatre .liveNet .growth-box p{font-size:15px}}
+@media(max-width:455px){.theatre .liveNet .switcher,.caso .net-growth .switcher{display:grid!important;grid-template-columns:.9fr 1.1fr}.theatre .liveNet .switcher button,.caso .net-growth .switcher button{padding:7px 6px;font-size:13px}.theatre .liveNet .growth-box{padding:16px}}
+.growth-box strong{display:block;margin-top:18px;font-size:clamp(19px,1.65vw,25px);letter-spacing:-.035em;line-height:1.24}
+.caso .growth-box p,.theatre .growth-box p{color:#ebf0ff;margin:9px 0 0;font-size:16px;line-height:1.4;max-width:64ch}
+@media(prefers-reduced-motion:no-preference){
+ .workbook article:not([hidden]),.route-map li{animation:appear .36s ease-out both;animation-delay:calc(var(--step,0)*55ms)}
+}
+@media(max-width:900px){
+ .case-index{display:grid;grid-template-columns:repeat(3,1fr)}
+ .case-index a{padding-inline:3px!important}
+ .route-map{grid-template-columns:1fr;gap:21px;padding:10px 0 24px}
+ .route-map li{display:flex;gap:12px;align-items:center;padding:12px}
+ .route-map li span{margin:0}
+ .route-map li:after{content:"↓";left:18px;top:100%}
+ .work-log .work-lines{grid-template-columns:1fr;gap:12px}
+ .work-log summary small{display:block!important;margin-top:0}
+ .arch-tree button{flex-wrap:wrap}
+}
+@media(max-width:740px){
+ .work-cols,.arch-layout,.why,.route-out,.foundations,.specimen{grid-template-columns:1fr;gap:20px}
+ .caso .case-index,.caso .work-nav{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+ .caso .work-nav a:last-child{grid-column:1/-1}
+ .caso .work-nav a,.caso .case-index a{font-size:14px;padding:10px 3px}
+ .caso .workbook article,.caso .why{padding:17px}
+ .caso .workbook .switcher,.caso #metodos .switcher{display:grid;grid-template-columns:1fr 1fr}
+ .caso .workbook .switcher button,.caso #metodos .switcher button{padding:9px 5px;font-size:13px}
+ .arch-view{min-height:0;padding:16px}
+ .arch-view img{width:151px}
+ .arch-tree ul{padding-left:16px}
+ .arch-tree li:before,.arch-tree li:after{left:-10px}
+ .arch-tree li:after{width:10px}
+ .arch-tree button{padding:8px 9px;font-size:14px;gap:3px}
+ .arch-tree button span{font-size:13px}
+ .specimen{padding:14px}
+ .caso .work-log summary small{display:inline!important}
+ .growth-box{font-size:14px}
+ .growth-box small{font-size:13px}
+ .caso .growth-box p,.theatre .growth-box p{font-size:15px}
+ .caso .net-growth .switcher{display:flex}
+}
+@media(max-width:370px){
+ .ds-colors{grid-template-columns:1fr}
+ .caso .workbook .switcher button,.caso #metodos .switcher button{font-size:12px}
+ .caso .workbook article{padding:14px}
+}
 </style><script>(()=>{
 'use strict';
 const $=(s,r=document)=>r.querySelector(s),allOf=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -397,22 +608,30 @@ function trial(i){
 }
 const mountTrial=el=>selector(el,variants.map(v=>v[0]),trial,'Resultados hipotéticos');
 mountTrial($('#prueba'));
+function net(i){
+ const people=i?60:62,total=i?90:98;
+ const fmt=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const row=(title,a,b)=>`<div class="grow-row"><span>${title}</span><b>${a}</b><b>${b}</b></div>`;
+ return `<div class="growth-box"><small>Ejemplo ficticio · Por cada 100 asignados en cada grupo</small>${row('Durante el mes','A','B')}${row('Repiten la luz',50,55)}${row('Pagan algún servicio',60,people)}${row('Pagos por pagador',fmt(90/60),fmt(total/people))}${row('Pagos de servicios',90,total)}${row('Pagos por asignado',fmt(90/100),fmt(total/100))}<strong>${i?'Cinco pagos de luz más, cero pagos extra en total.':'Dos pagadores y ocho pagos más.'}</strong><p>${i?'Los demás servicios bajan de 40 a 35 pagos. Antes de ampliar, investigaría qué dejaron de pagar en la app.':'Crecen la base y la frecuencia. Revisaría la incertidumbre y los errores de cobro antes de ampliar.'}</p></div>`;
+}
+const mountNet=el=>selector(el,['Crecimiento neto','Solo cambia el servicio'],net,'Comparar pagos de todos los servicios');
+mountNet($('.net-growth'));
 
 const shot=(name,alt)=>'<img class="story-phone" src="/desafio/pantallas/'+name+'.png" alt="'+alt+'" width="390" height="844">';
 const bar=(name,score,max,idx,tag='')=>'<div style="--lag:'+idx*95+'ms"><div><span>'+name+'</span><b>'+score+tag+'</b></div><div class="track"><i style="width:'+score*100/max+'%"></i></div></div>';
 const line=(a,b)=>'<div class="point"><b>'+a+'</b><span>'+b+'</span></div>';
 const frames=[
  ['El reto','¿Volverías a buscar el código cada mes?','“Nunca me acuerdo del código de la luz. Termino pagando en el agente.”','Carlos, 34 · Testimonio ficticio del reto',shot('home','Pantalla de inicio con la luz por vencer.'),'cover'],
- ['La oportunidad','El recibo de luz vuelve cada mes.','El 61 % paga servicios fuera de la app y puede combinar canales. Empecé por quienes ya pagaron aquí una vez. El banco podría ahorrarles una búsqueda.','La primera apuesta es que vuelvan. Después miraría cuántos servicios paga cada persona.', '<div class="numbers">'+line('61 %','Paga servicios fuera de la app')+line('14 s','Pago con QR frente a 6 s en la alternativa')+line('64 %','Ya paga la tarjeta en la app')+'</div>'],
- ['El embudo','¿Dónde se van?','De cada 100 que empiezan, 44 confirman. El salto más grande ocurre entre encontrar la empresa y escribir el código.','28 de los 56 abandonos ocurren ahí. Aún falta conocer el motivo.', '<div class="bars">'+['Entran','Encuentran la empresa','Ingresan el código','Ven su deuda','Confirman'].map((s,i)=>bar(s,[100,86,58,51,44][i],100,i)).join('')+'</div>'],
- ['Design Thinking · Definir el problema','¿Y si era su primer pago?','Carlos me dio una pista. Para saber a cuántas personas les pasa lo mismo, separaría las 28 salidas por historial y tipo de error. Preguntaría cómo resolvieron su último pago.','Mi hipótesis es que recuperar el suministro hará que más personas vuelvan a pagar en la app.', '<div class="points">'+line('Ya pagó y perdió el código','Recuperar el suministro con permiso.')+line('Es su primer pago','Probar el escaneo del recibo.')+line('El código es correcto y falla','Corregir la consulta con la empresa.')+'</div>'],
+ ['La oportunidad','El recibo de luz vuelve cada mes.','Quiero que más clientes paguen servicios en la app cada mes. Empezaría por quienes ya la usaron y ahora tienen que volver a buscar el mismo código.','Ejemplo hipotético. De 10,000 pagadores previos, si el 30 % es elegible y la repetición sube 3 puntos, 90 más pagarían ese suministro.', '<div class="numbers">'+line('61 %','Paga servicios fuera de la app y podría combinar canales')+line('14 s','Pago con QR frente a 6 s en la alternativa')+line('64 %','Ya paga la tarjeta en la app')+'</div>'],
+ ['El embudo','¿Dónde se van?','De cada 100 que empiezan, 44 confirman. El salto más grande ocurre entre encontrar la empresa y escribir el código.','Se van 28 de los 86 que llegan a ese punto. Es el 32,6 % de ese grupo y la mitad de las 56 salidas del flujo.', '<div class="bars">'+['Entran','Encuentran la empresa','Ingresan el código','Ven su deuda','Confirman'].map((s,i)=>bar(s,[100,86,58,51,44][i],100,i)).join('')+'</div>'],
+ ['Design Thinking · Proto-persona','¿Y si era su primer pago?','Carlos olvida el código. Que ya haya pagado aquí es mi supuesto. Separaría las salidas por historial y le preguntaría cómo resolvió sus dos últimos pagos.','Mi hipótesis es que recuperar el suministro hará que más personas vuelvan a pagar en la app.', '<div class="points">'+line('Ya pagó y perdió el código','Recuperar el suministro con permiso.')+line('Es su primer pago','Probar el escaneo del recibo.')+line('El código es correcto y falla','Corregir la consulta con la empresa.')+'</div>'],
  ['Prioridad · ICE','Empezaría con una empresa de luz.','Estimé impacto, confianza y facilidad del 1 al 5. Recuperar el suministro gana si podemos consultar la factura con permiso y detectar pagos previos.','Cambia la dificultad de la integración y mira qué idea probaría primero.', '<div class="ice"></div>'],
  ['La propuesta','María ya pagó la luz en noviembre.','En diciembre la app le muestra qué vence primero. Puede revisar la empresa, el suministro y el monto antes de confirmar. La autorización para consultar no permite cobrar.','Recorre el pago de S/ 128.40. Después queda el agua por S/ 54.20.', '<div class="walk"></div>','walkthrough'],
- ['Confianza · Revisión con IA','Hay dos momentos muy distintos.','Dos agentes configurados con Haiku revisaron los mensajes por separado. Ambos pidieron identificar el servicio y el monto. Añadí el contexto disponible en cada etapa.','Es una revisión de texto. La comprensión real queda por probar.', '<div class="points">'+line('Antes de pagar','Luz · •••• 4821. Monto sin confirmar. No hubo cobro. Puede volver a consultar.')+line('Después de confirmar','Luz · S/ 128.40. Falta conocer el resultado. Puede verificar sin enviar un segundo pago.')+'</div>'],
+ ['User flow · Seguridad','¿Reintento o verifico?','Antes de confirmar, reintentar solo consulta la deuda. Después de confirmar, bloqueo otro envío y dejo verificar la operación original.','Dos agentes con Haiku revisaron los textos. Añadí el servicio y el monto cuando se conoce. Falta probar la comprensión con clientes.', '<div class="points">'+line('Antes de pagar','Luz · •••• 4821. Monto sin confirmar. No hubo cobro. Puede volver a consultar.')+line('Después de confirmar','Luz · S/ 128.40. Falta conocer el resultado. Puede verificar sin enviar un segundo pago.')+'</div>'],
  ['Design Thinking · Prueba propuesta','¿Cómo demuestras que ya pagaste?','Probaría el pago y la búsqueda de la constancia por separado. Invitaría a seis personas. Tres suelen pagar en la app y tres alternan con un agente.','Después probaría los cambios en Maze con otras personas. La repetición mensual se mediría en el banco.', '<div class="research"></div>'],
- ['Growth · Medición','¿Pagó más o solo llegó más rápido?','Mi métrica norte cuenta clientes únicos que completan un pago válido de servicios al mes. Para medir frecuencia miro los pagos por pagador.','Si los pagos de luz reemplazan a los de agua, el total puede quedar igual.', '<div class="points">'+line('Retención','¿Cuántos pagan la nueva factura del mismo suministro al mes siguiente?')+line('Crecimiento neto','¿Suben los pagos válidos de todos los servicios por cliente asignado?')+line('Seguridad','Vigilar duplicados, errores y reclamos. Excluir reversiones.')+'</div>'],
+ ['Growth · North Star y frecuencia','¿Crecimos o solo cambió el recibo?','Mi métrica norte cuenta clientes únicos que pagan servicios al mes. La multiplico por los pagos por pagador para ver el volumen total.','En ambos ejemplos, más personas vuelven a pagar la luz. Compara qué pasa al incluir los demás servicios.', '<div class="liveNet"></div>','growth-frame'],
  ['Prueba A/B · Un ciclo','Mediría a todos los asignados.','Dividiría al azar a quienes pagaron un suministro de luz el mes anterior, autorizaron la consulta y no usan débito automático. Cada grupo tendría unos 4,400 clientes.','El 52 % del caso podría incluir otros servicios. Mediría la base del mismo suministro antes de lanzar.', '<div class="points">'+line('Grupo A · 50 %','Busca la empresa e ingresa el código.')+line('Grupo B · 50 %','Encuentra el recibo en Inicio y Mis servicios. Conserva la ruta manual.')+line('Repetición mensual','Clientes que pagaron la nueva factura por cualquier ruta de la app, entre todos los asignados. Incluyo a quienes nunca abrieron la app.')+'</div>'],
- ['Decisión · Datos simulados','¿Lo lanzarías?','Propongo exigir una ganancia observada de al menos 3 puntos, con el intervalo del 95 % por encima de cero y sin daños. Verificaría que la mejora se mantenga otro mes.','Prueba los tres resultados. Son ejemplos para discutir la decisión.', '<div class="liveTrial"></div>','decision-frame'],
+ ['Decisión · Datos simulados','¿Lo lanzarías?','Pediría al menos 3 puntos más de repetición, con el intervalo del 95 % por encima de cero, más pagos por asignado y ningún cobro indebido.','Revisaría reclamos, demoras y si la mejora se sostiene otro mes.', '<div class="liveTrial"></div>','decision-frame'],
  ['El siguiente mes','A Carlos le falta un número.','Con su permiso, podemos devolvérselo cuando más le sirve. La prueba será que más personas vuelvan a pagar y que aumente el total de pagos en la app.','Luis Ticona · Product Designer',shot('success','Constancia simulada de pago de luz.'),'cover finish']
 ];
 const modal=document.createElement('dialog');modal.className='theatre';modal.setAttribute('aria-label','Presentación del caso Mis servicios');
@@ -436,6 +655,7 @@ function render(next){
   line('Si la fila parece solo un estado','Probaría añadir «Ver constancia» y mediría si más personas la encuentran sin ayuda.')+line('Si alguien intenta pagar dos veces','Frenaría el piloto, corregiría el mensaje y repetiría la prueba.')+line('Para avanzar','Al menos 5 de 6 por tarea sin ayuda y cero errores críticos en la ronda moderada.')
  ][i],'Plan de validación del prototipo');
  if($('.liveTrial',scene))mountTrial($('.liveTrial',scene));
+ if($('.liveNet',scene))mountNet($('.liveNet',scene));
  $('.count',modal).textContent=(pos+1)+' / '+frames.length;
  $('.rail div',modal).style.width=(100*(pos+1)/frames.length)+'%';
  $('.prev',modal).hidden=!pos;$('.next',modal).textContent=pos===frames.length-1?'Terminar':'Siguiente';
@@ -475,5 +695,94 @@ if(!reduce.matches&&'IntersectionObserver' in window){
  allOf('.caso h2,.caso .caso-split figure,.caso-big div,.steps>div,.caso-funnel,.caso-open figure').forEach(el=>obs.observe(el));
  allOf('[data-c]').forEach(b=>b.addEventListener('click',()=>$('#caso-out').animate([{transform:'translateY(4px)',opacity:.45},{transform:'none',opacity:1}],{duration:260})))
 }
+})();
+
+;(function(){
+'use strict';
+const q=(s,el=document)=>el.querySelector(s);
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+function show(el,html){
+ el.innerHTML=html;
+ if(!motion.matches)el.animate([{opacity:.45,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});
+}
+function options(el,rows,title,draw){
+ el.innerHTML=`<div class="switcher" role="group" aria-label="${title}">${rows.map(r=>`<button type="button">${r[0]}</button>`).join('')}</div><div class="work-swap" aria-live="polite"></div>`;
+ const controls=[...el.querySelectorAll('button')];
+ function select(i){
+  controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+  show(q('.work-swap',el),draw(rows[i],i));
+ }
+ controls.forEach((b,i)=>b.onclick=()=>select(i));select(0);
+}
+const methods=[
+ ['Design Thinking','¿A quién le pasa y en qué momento?','Me sirvió para separar la necesidad de Carlos de una solución concreta. Él quiere resolver el pago. Guardar el suministro es una de varias formas de ayudarlo.','Usé la cita y el embudo para definir un perfil provisional. Si nunca pagó por la app, esta idea no resuelve su primer pago.','Ver la proto-persona','#persona'],
+ ['ICE','¿Qué idea merece el primer prototipo?','El reto no indica cuántos de los que abandonan son recurrentes. Elegí ICE para comparar impacto, confianza y facilidad sin inventar el alcance de cada idea.','Multipliqué tres estimaciones de 1 a 5. Si bajo la confianza de 4 a 2, el resultado baja de 80 a 40. El escaneo queda cerca con 36. Si la integración es difícil, cambia el orden.','Ver las cuatro ideas','#prioridad'],
+ ['Pruebas de uso','¿Qué interpreta antes de tocar?','Una sesión moderada permite escuchar qué cree que ocurrió con el dinero. Haría seis para descubrir errores y corregirlos antes de ampliar la prueba.','En Maze compararía dos versiones con otras personas. Mediría éxito, tiempo y abandono por tarea. El mapa de clics ayuda a localizar una duda y la conversación ayuda a entenderla.','Ver las tareas','#tareas'],
+ ['Prueba A/B','¿El cambio hace que regresen?','El uso de la app puede variar por las fechas de vencimiento. Una comparación simultánea y aleatoria por cliente permite estimar el efecto de ofrecer el nuevo acceso en el mismo ciclo.','Mediría a todos los asignados, incluso si no abren la app. Si solo comparara a quienes tocan el acceso, seleccionaría personas con mayor intención de pagar.','Ver el experimento','#c5']
+];
+options(q('#metodos'),methods,'Motivo de cada método',([,title,why,decision,cta,url],i)=>
+ `<div class="why"><div><small>${i<2?'Aplicado al caso':'Próxima validación'}</small><h3>${title}</h3><p>${why}</p></div><div><b>${i<2?'Cómo influyó en la propuesta':'Qué observaría'}</b><p>${decision}</p><a href="${url}">${cta} ↗</a></div></div>`);
+const book=q('.workbook'),nav=[...book.querySelectorAll('.work-nav a')];
+function route(initial=false){
+ const hash=location.hash,panel=nav.find(a=>a.hash===hash);
+ const expand=['#prioridad','#tareas'].includes(hash);
+ if(expand)q(hash).open=true;
+ if(panel||initial){
+  const selected=panel||nav[2];
+  nav.forEach(a=>{
+   if(a===selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+   q(a.hash).hidden=a!==selected;
+  });
+ }
+ const target=expand?q(hash):panel?book:null;
+ if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+}
+const arch=[
+ ['home','Inicio','El próximo vencimiento se puede revisar desde Inicio. El acceso a Servicios abre la lista completa.'],
+ ['list','Mis servicios','Las deudas se ordenan por vencimiento. Los recibos pagados siguen disponibles más abajo.'],
+ ['pay','Revisa tu pago','La persona comprueba empresa, suministro, monto y cuenta antes de autorizar el débito.'],
+ ['success','Constancia','La fila de un servicio pagado lleva al comprobante. Se puede guardar sin volver a pagar.'],
+ ['manual','Con código','La ruta manual cubre otra vivienda o un suministro que el cliente aún no guardó.'],
+ ['hide','Gestionar servicios','Puede ocultar los recibos y seguir usando el código. El historial se conserva.']
+];
+const archButtons=[...book.querySelectorAll('[data-screen]')];
+function screen(i){
+ archButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ {
+  const [img,title,desc]=arch[i];
+  show(q('.arch-view'),`<img src="/desafio/pantallas/${img}.png" width="390" height="844" alt="${title}, pantalla de la demo"><p>${desc}</p>`);
+ }
+}
+archButtons.forEach((b,i)=>b.onclick=()=>screen(i));screen(1);
+
+const paths=[
+ ['Directo','','Abrir el pago directo','Inicio','Recibo disponible','Revisar el monto','Confirmar el pago','Ver constancia','La consulta está autorizada. El pago requiere una confirmación nueva.','Mediría el pago liquidado del suministro correcto.'],
+ ['Con código','codigo','Probar el código','Servicios','Elegir empresa','Ingresar código','Revisar y pagar','Ver constancia','Si no hay un suministro disponible, la persona puede buscarlo. Un código incorrecto se corrige antes de pagar.','Separaría errores de código y fallas del proveedor.'],
+ ['Consulta fallida','error','Reintentar la consulta','Mis servicios','Consulta fallida','Reintentar','Revisar la deuda','Decidir si pagar','Todavía no hubo una orden de pago. Reintentar solo vuelve a consultar la deuda.','Seguiría cuántas consultas se recuperan y acaban en un pago válido.'],
+ ['En proceso','pendiente','Verificar un pago','Revisar el monto','Confirmar el pago','Sin respuesta','Verificar estado','Ver constancia','La orden ya salió. Conservo la operación original y bloqueo otro envío hasta resolverla. La demo simula una respuesta exitosa.','Pausaría el piloto ante un débito duplicado confirmado.'],
+ ['Sin saldo','saldo','Simular un abono','Revisar el monto','Saldo insuficiente','Simular abono','Confirmar de nuevo','Ver constancia','El recibo sigue pendiente. Aumentar el saldo no autoriza un cobro.','Mediría cuántos retoman ese mismo recibo antes del vencimiento.'],
+ ['Ya pagado','constancia','Buscar una constancia','Mis servicios','Pagados','Elegir el recibo','Ver constancia','Guardar copia','El servicio ya está pagado. La tarea ahora es demostrarlo sin crear otra orden.','Observaría si recuperan el comprobante correcto sin ayuda.']
+];
+options(q('.route-view'),paths,'Situación del recorrido',(row,i)=>{
+ const highlight=[1,2,1,2,1,1][i];
+ return `<ol class="route-map" aria-label="Pasos de ${row[0]}">${row.slice(3,8).map((s,k)=>`<li class="${k===highlight?'pivot':''}" style="--step:${k}"><span>0${k+1}</span>${s}</li>`).join('')}</ol><div class="route-out"><div><b>${['Con permiso','Sin suministro guardado','Antes de enviar dinero','Después de confirmar','Faltan S/ 45.80','Sin un nuevo cobro'][i]}</b><p>${row[8]}</p></div><div><p>${row[9]}</p><a href="../${row[1]?'#'+row[1]:''}">${row[2]} ↗</a></div></div>`;
+});
+const ds=[
+ ['Pendiente','list',270,464,'Servicio por pagar','Pendientes · Luz y agua','El nombre y el monto permiten reconocer la deuda. El vencimiento usa texto y color. Tocar la fila abre la revisión.','','Abrir la demo'],
+ ['Confirmar','pay',641,818,'Botón de pago','Total y botón Pagar S/ 128.40','Repito el importe en la acción que autoriza el débito. El total y la comisión aparecen justo antes de confirmar.','','Revisar el pago'],
+ ['Pagado','list',486,663,'Recibo pagado','Pagados · Internet y celular','El visto y la palabra «Pagado» reemplazan el vencimiento. Probaría si se entiende que se puede abrir la constancia.','constancia','Recuperar la constancia'],
+ ['Identificación','pay',314,470,'Detalle del recibo','Servicio, suministro y vencimiento','Dos casas pueden tener el mismo proveedor. Antes de pagar, muestro el alias y los últimos cuatro dígitos para distinguir el suministro.','corregir','Corregir el código']
+];
+options(q('.component-view'),ds,'Ejemplos del sistema de diseño',([,name,top,bottom,title,alt,desc,hash,cta])=>
+ `<div class="specimen"><div class="crop" style="aspect-ratio:390/${bottom-top}"><img width="390" height="844" src="/desafio/pantallas/${name}.png" alt="${alt}" style="margin-top:${-100*top/390}%"></div><div><h4>${title}</h4><p>${desc}</p><a href="../${hash?'#'+hash:''}">${cta} ↗</a></div></div>`);
+q('.ds-colors').innerHTML=[['Texto','#111F3C'],['Acción','#2E50CF'],['Pagado','#007956'],['Urgente','#B64223']].map(([label,hex])=>`<div><i style="background:${hex}"></i><span>${label}<br><code>${hex}</code></span></div>`).join('');
+const changes=[{"version":"1.2","fecha":"2026-12-19","tipo":"Growth y diseño","titulo":"¿Aumentaron los pagos totales?","antes":"La repetición de la luz podía subir aunque se perdieran pagos de otros servicios.","ahora":"Comparo pagadores, frecuencia y volumen por cliente asignado. El flujo muestra cómo cambia la acción si el banco aún no confirma el pago.","prueba":"Comparar los escenarios con y sin crecimiento neto. Falta medirlos con facturas liquidadas y clientes reales.","enlace":"#metricas","accion":"Comparar las métricas"},{"version":"1.1","fecha":"2026-12-19","tipo":"Validación","titulo":"Separé pagar de encontrar la constancia","antes":"La prueba se concentraba en completar el pago y en evitar un segundo cobro.","ahora":"Incluí una tarea independiente para recuperar la constancia al volver a Inicio. Definí qué observaría con clientes y en Maze.","prueba":"Las tareas y los criterios están definidos. Falta observar las sesiones y contrastar el texto de la fila.","enlace":"#metodo","accion":"Ver el plan de validación"},{"version":"1.0","fecha":"2026-12-19","tipo":"Prototipo","titulo":"Un recibo conocido desde Inicio","antes":"En la ruta de referencia hay que buscar la empresa y digitar el código.","ahora":"Con autorización, el recibo aparece al volver. El cliente conserva el control del pago y la opción de ingresar el código.","prueba":"Probé los recorridos de la demo con datos ficticios. Queda por confirmar la cobertura de la consulta con una empresa de luz.","enlace":"../#codigo","accion":"Probar el control con código"}];
+q('.work-log').innerHTML=changes.map((c,i)=>`<details${i?'':' open'}><summary><small>v${c.version} · ${new Date(c.fecha+'T12:00:00Z').toLocaleDateString('es-PE',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})} · ${c.tipo}</small>${c.titulo}</summary><div class="work-lines"><div><b>Antes</b>${c.antes}</div><div><b>Ahora</b>${c.ahora}</div><div><b>Comprobación</b>${c.prueba}</div></div><a href="${c.enlace}">${c.accion} ↗</a></details>`).join('');
+window.addEventListener('hashchange',()=>route());
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.case-index a,.work-nav a,#metodos a');
+ if(a&&a.hash===location.hash&&['#tareas','#prioridad',...nav.map(b=>b.hash)].includes(a.hash)){e.preventDefault();route()}
+});
+route(true);
 })();
 </script></body></html>

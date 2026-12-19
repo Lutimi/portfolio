@@ -1,8 +1,20 @@
 {
   "nombre": "Banca móvil · Log de cambios",
-  "version": "3.1",
+  "version": "3.2",
   "actualizado": "2026-12-19",
   "entradas": [
+    {
+      "version": "3.2",
+      "fecha": "2026-12-19",
+      "tipo": "Diagnóstico y experimento",
+      "titulo": "Qué comparo y a quién cuento",
+      "antes": "La comparación entre canales quedaba plegada y el panel separaba por versión incluso las tareas que todos veían igual.",
+      "ahora": "Comparé las alternativas, separé los supuestos de alcance y repetición y expliqué qué probaría para aislar el efecto del código. En la prueba de uso, solo comparo el pago entre versiones. El acceso al prototipo abre el flujo de Figma.",
+      "prueba": "Comprobé el pago ficticio hasta la constancia en Figma sin iniciar sesión. Las cifras de alcance ilustran supuestos. Queda medirlas con el banco y probar la usabilidad con participantes.",
+      "enlace": "#c5",
+      "accion": "Ver el experimento",
+      "requiereCodigo": true
+    },
     {
       "version": "3.1",
       "fecha": "2026-12-19",

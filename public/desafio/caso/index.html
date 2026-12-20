@@ -169,7 +169,7 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
   <blockquote><p>“Nunca me acuerdo del código de la luz. Termino pagando en el agente.”</p><cite>Carlos, 34 · entrevista ficticia del caso</cite></blockquote>
   <p class="caso-by">Luis Ticona · Product Designer</p>
   <div class="story-actions">
-   <a class="guided-start" href="#guia"><svg aria-hidden="true" viewBox="0 0 22 22" width="19" height="19"><path d="M6 4.8Q6 3 7.6 4L18 10Q19.5 11 18 12L7.6 18Q6 19 6 17Z" fill="currentColor"/></svg>Ver resumen guiado <span class="short-runtime">· 2 min 18 s</span></a>
+   <a class="guided-start" href="#guia"><svg aria-hidden="true" viewBox="0 0 22 22" width="19" height="19"><path d="M6 4.8Q6 3 7.6 4L18 10Q19.5 11 18 12L7.6 18Q6 19 6 17Z" fill="currentColor"/></svg>Ver resumen guiado <span class="short-runtime">· 2 min 42 s</span></a>
    <button type="button" id="resources-launch" aria-haspopup="dialog" aria-controls="resources-case">Recursos <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <dialog id="resources-case" class="case-sheet" aria-labelledby="resource-heading">
@@ -183,7 +183,7 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
    </div>
   </dialog>
  </div>
- <figure><img src="/desafio/pantallas/home.png" width="390" height="844" alt="Inicio de la app con el recibo de luz que vence mañana y el botón Revisar y pagar."><figcaption><a class="film-link" href="#video"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 7.8v8.4l6-4.2z" fill="currentColor"/></svg>Ver video · 20 s</a></figcaption></figure>
+ <figure><img src="/desafio/pantallas/home.png" width="390" height="844" alt="Inicio de la app con el recibo de luz que vence mañana y el botón Revisar y pagar."><figcaption><a class="film-link" href="#video"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 7.8v8.4l6-4.2z" fill="currentColor"/></svg>Ver introducción · 20 s</a></figcaption></figure>
  <div class="audio-intro" id="recorrido">
   <button type="button" class="tour-start"><span class="wave" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23"><path d="M3 10v4m4-8v12m5-16v20m5-15v10m4-8v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Escuchar el caso completo<small class="tour-duration">19 capítulos · 4 min 40 s</small></span></button>
   <button type="button" class="tour-index" aria-haspopup="dialog" aria-controls="contents-case"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Índice</button>
@@ -1010,6 +1010,7 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
 #guion{max-height:19dvh;overflow:auto;max-width:84ch;margin:8px auto 5px;font-size:16px;line-height:1.45;color:#172a51}
 .film-open{overflow:hidden}
 .case-film{border:0;padding:0 0 12px;width:min(1060px,95vw);max-height:94dvh;overflow:auto;border-radius:18px;background:white;color:#111f3c;margin:auto}
+.case-film .film-switch{display:block;margin:12px 16px 0;font-size:14px}
 .case-film::backdrop{background:#071635ba}
 .case-film>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 20px;font-size:16px}
 .case-film video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(92dvh - 132px);background:#101b35}
@@ -1258,7 +1259,7 @@ const frames=[
  ['Growth · North Star y frecuencia','¿Crecimos o solo cambió el recibo?','Mi métrica norte cuenta clientes únicos que pagan servicios al mes. La multiplico por los pagos por pagador para ver el volumen total.','En ambos ejemplos, más personas vuelven a pagar la luz. Compara qué pasa al incluir los demás servicios.', '<div class="liveNet"></div>','growth-frame'],
  ['Prueba A/B · Un ciclo','Mediría a todos los asignados.','Dividiría al azar a quienes pagaron un suministro de luz el mes anterior, autorizaron la consulta y no usan débito automático. Cada grupo tendría unos 4,400 clientes.','El 52 % puede incluir otros servicios. Primero mediría la base del mismo suministro. Con solo 3,000 elegibles faltan 5,800 para esta prueba.', '<div class="points">'+line('Grupo A · 50 %','Busca la empresa e ingresa el código.')+line('Grupo B · 50 %','Encuentra el recibo en Inicio y Mis servicios. Conserva la ruta manual.')+line('Repetición mensual','Cuento a quienes pagan la siguiente factura en la app antes de que se emita otra. Divido entre todos los asignados.')+'</div>'],
  ['Decisión · Datos simulados','¿Lo lanzarías?','Pediría al menos 3 puntos más de repetición, con el intervalo del 95 % por encima de cero, más pagos por asignado y margen positivo. Exigiría más pagadores, sin caída de la frecuencia ni cobros indebidos.','Si hay dudas sobre los pagadores, haría otra prueba. Para detectar un cambio del 60 % al 62 % usaría 9,400 por grupo.', '<div class="liveTrial"></div>','decision-frame'],
- ['El siguiente mes','¿Y cuando llegue el próximo recibo?','Si el nuevo acceso ayuda a pagar la luz pero desplaza el pago del agua, todavía no crecimos. Escalaría si más clientes vuelven, crecen los pagos totales, el margen es positivo y el cobro es seguro.','Luis Ticona · Product Designer',shot('success','Constancia simulada de pago de luz.'),'cover finish']
+ ['El siguiente mes','¿Y cuando llegue el próximo recibo?','Carlos revisa el monto y confirma cada pago. Solo ampliaría la propuesta si más personas vuelven a pagar, crece el total de pagos sin desplazar otros servicios y el margen cubre los costos.','Luis Ticona · Product Designer',shot('success','Constancia simulada de pago de luz.'),'cover finish']
 ];
 const modal=document.createElement('dialog');modal.className='theatre';modal.setAttribute('aria-label','Desafío de banca móvil de Luis Ticona');
 modal.innerHTML='<div class="topline"><strong class="firma"><i class="sigla" aria-hidden="true">LT</i><i>lutimi<em>.</em></i><span class="byline">Luis Ticona · Desafío de banca móvil</span></strong><button class="close-story">Cerrar</button></div><div class="frame-scroll"><div class="scene"></div></div><div class="story-nav"><span class="count"></span><div class="rail"><div></div></div><button class="prev">Anterior</button><button class="next">Siguiente</button></div>';
@@ -1287,7 +1288,7 @@ indexOpen.onclick=()=>{
 chapters.oncancel=e=>{e.stopPropagation()};
 // Un solo reproductor sigue la escena seleccionada. Ningún audio se inicia al entrar por URL.
 const transcript=[
-  "¿Por qué buscar el código de la luz todos los meses?",
+  "¿Por qué buscar el código de la luz todos los meses? Te cuento cómo Luis diseñó una forma de pagar sin volver a escribirlo. La aplicación recuerda el código. Tú decides cuándo pagar. Ahora puedes probar el recorrido y ver qué pasa cuando llega el siguiente recibo.",
   "Elegí empezar por la luz porque el monto cambia cada mes, pero el número que identifica la vivienda suele ser el mismo. Propuse reutilizar ese número con permiso de la persona.",
   "De cada cien intentos de pago, en ochenta y seis se encuentra la empresa y en cincuenta y ocho se ingresa el código. Son veintiocho intentos menos en un solo paso. Solo cuarenta y cuatro llegan a la confirmación.",
   "Carlos olvida el código. Rosa quiere que la aplicación pague sola. Usé estos dos perfiles ficticios para distinguir lo que necesita cada uno. Mi propuesta ayuda a Carlos si ya pagó aquí antes.",
@@ -1298,10 +1299,10 @@ const transcript=[
   "Si ganamos cinco pagos de luz y perdemos cinco de agua, el total de pagos queda igual. ¿Y si ahora pagan más personas? Para entender el cambio, contaría tanto los pagos como los clientes distintos que pagan servicios.",
   "Propuse formar dos grupos al azar. Solo el segundo ve el recibo de luz listo para revisar. Al mes siguiente, mediría cuántos pagaron la nueva factura de esa misma vivienda. También contaría a quienes no abrieron la aplicación.",
   "Imagina que el banco gasta cinco soles en consultar cien recibos y gana un sol por cada pago adicional. Si consigue tres pagos nuevos, recupera tres soles. Pierde dos. Con ese resultado, no ampliaría la propuesta.",
-  "Tú decides cuándo pagar. Ahora puedes probar el recorrido y ver qué pasa cuando llega el siguiente recibo."
+  "Volvamos a Carlos. Si el mes que viene puede reconocer su recibo, revisar el monto y pagar una sola vez, habré resuelto una dificultad concreta. La siguiente pregunta es si eso le da una razón para volver a usar la aplicación."
 ]
 ;
-const presenterClips={"1":"entrada","12":"despedida"};
+const presenterClips={"1":"presentacion"};
 const narration=document.createElement('video');
 narration.className='guide-host';narration.playsInline=true;narration.hidden=true;
 narration.setAttribute('aria-label','Presentadora del resumen');
@@ -1353,7 +1354,7 @@ function listen(){
 function setGuide(){
  ended=false;$('small',player).textContent='';
  caption.textContent=transcript[pos];caption.scrollTop=0;
- if(pos===0)$('.prose',scene).insertAdjacentHTML('beforeend','<a class="film-link" href="#video">Ver video de la propuesta · 20 s</a>');
+ if(pos===0)$('.prose',scene).insertAdjacentHTML('beforeend','<a class="film-link" href="#demo-animada">Ver demo animada · 20 s</a>');
  const clip=presenterClips[pos+1];
  narration.hidden=!clip;
  if(clip){
@@ -1364,7 +1365,7 @@ function setGuide(){
   narration.removeAttribute('poster');
   if(narration.parentNode!==player)player.append(narration)
  }
- localReader.setSource(vozCaso+(clip?clip+'.mp4':'resumen-'+String(pos+1).padStart(2,'0')+'.mp3'));
+ localReader.setSource(vozCaso+(clip?clip+'.mp4':pos===11?'capitulo-19.mp3':'resumen-'+String(pos+1).padStart(2,'0')+'.mp3'));
  if(follow)listen()
 }
 function finishGuide(){
@@ -1380,13 +1381,33 @@ scene.addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('.switcher b
 indexOpen.addEventListener('click',stopGuide);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopGuide();filmVideo.pause()}});
 const film=document.createElement('dialog');film.className='case-film';film.setAttribute('aria-label','Video de la propuesta');
-film.innerHTML='<div><strong>El pago de la luz · 20 s</strong><button type="button">Cerrar</button></div><video playsinline controls preload="none" poster="'+vozCaso+'portada.jpg?v=31" src="'+vozCaso+'pago-de-luz.mp4?v=31" aria-label="Video de la propuesta de pago"><track kind="captions" srclang="es" label="Español" src="'+vozCaso+'pago-de-luz.vtt?v=31" default></video><details><summary>Descripción y transcripción del video</summary><p>La presentadora pregunta por qué hay que buscar el código de la luz cada mes. Carlos reconoce el suministro terminado en 4821 en su pago anterior. Autoriza al banco a consultar el recibo y revisa el monto de S/ 128.40 y su Cuenta Sueldo. El botón de pago queda sin pulsar. Al cierre, planteo si más clientes volverían a pagar la luz el próximo mes.</p><p><strong>Narración</strong> <span></span></p></details>';
-$('details span',film).textContent="¿Por qué buscar el código de la luz todos los meses? Si Carlos ya pagó desde la aplicación, propuse que el banco use el número de suministro anterior, con su permiso, para consultar cuánto debe. En este ejemplo, son ciento veintiocho soles con cuarenta céntimos. Carlos revisa el monto, elige la cuenta y decide cuándo pagar.";
+film.innerHTML='<div><strong></strong><button type="button">Cerrar</button></div><video playsinline controls preload="metadata"><track kind="captions" srclang="es" label="Español" default></video><details><summary>Descripción y transcripción del video</summary><p></p><p><strong>Narración</strong> <span></span></p></details><button type="button" class="film-switch"></button>';
 document.body.append(film);
-const filmVideo=$('video',film);
-function openFilm(auto=false){
+const filmVideo=$('video',film), switchFilm=$('.film-switch',film);
+const films=[
+ {title:'Introducción',file:'presentacion',poster:'presentacion.jpg',text:transcript[0],description:'La presentadora explica cómo pagar la luz sin volver a escribir el código. El banco consulta el recibo con tu permiso y tú confirmas cada pago.'},
+ {title:'Demo animada',file:'pago-de-luz',poster:'portada.jpg?v=31',text:"¿Por qué buscar el código de la luz todos los meses? Si Carlos ya pagó desde la aplicación, propuse que el banco use el número de suministro anterior, con su permiso, para consultar cuánto debe. En este ejemplo, son ciento veintiocho soles con cuarenta céntimos. Carlos revisa el monto, elige la cuenta y decide cuándo pagar.",description:'La presentadora pregunta por qué hay que buscar el código de la luz cada mes. Carlos reconoce el suministro terminado en 4821 en su pago anterior. Autoriza al banco a consultar el recibo y revisa el monto de S/ 128.40 y su Cuenta Sueldo. El botón de pago queda sin pulsar. Al cierre, planteo si más clientes volverían a pagar la luz el próximo mes.'}
+];
+function openFilm(auto=false,demo=false){
  document.dispatchEvent(new Event('pause-reading'));
- stopGuide();if(!film.open)film.showModal();
+ stopGuide();
+ const item=films[Number(demo)];
+ filmVideo.pause();
+ $('strong',film).textContent=item.title+' · 20 s';
+ filmVideo.setAttribute('aria-label',item.title+' del pago de luz');
+ filmVideo.poster=vozCaso+item.poster;
+ const track=document.createElement('track');
+ track.kind='captions';track.srclang='es';track.label='Español';track.default=true;
+ track.src=vozCaso+item.file+'.vtt'+(demo?'?v=31':'');
+ filmVideo.replaceChildren(track);
+ filmVideo.src=vozCaso+item.file+'.mp4'+(demo?'?v=31':'');
+ $('details',film).open=false;
+ $('details p',film).textContent=item.description;
+ $('details span',film).textContent=item.text;
+ switchFilm.textContent=demo?'Ver introducción · 20 s':'Ver demo animada · 20 s';
+ switchFilm.onclick=()=>{openFilm(true,!demo);filmVideo.focus()};
+ if(!film.open)film.showModal();
+ film.scrollTop=0;
  document.documentElement.classList.add('film-open');
  if(auto)filmVideo.play().catch(()=>{})
 }
@@ -1394,16 +1415,16 @@ $('button',film).onclick=()=>film.close();
 film.onclose=()=>{
  filmVideo.pause();filmVideo.currentTime=0;
  document.documentElement.classList.remove('film-open');
- if(location.hash==='#video')history.replaceState(null,'',location.pathname+location.search)
+ if(['#video','#demo-animada'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)
 };
 document.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
  const a=e.target.closest('a');if(!a)return;
- if(a.matches('.film-link')){e.preventDefault();openFilm(true)}
+ if(a.matches('.film-link')){e.preventDefault();openFilm(true,a.hash==='#demo-animada')}
  if(a.matches('.guided-start')){e.preventDefault();follow=true;play(0)}
 });
 function routeStory(){
- if(location.hash==='#video'){openFilm();return}
+ if(['#video','#demo-animada'].includes(location.hash)){openFilm(false,location.hash==='#demo-animada');return}
  if(film.open)film.close();
  if(['#presentacion','#guia'].includes(location.hash)){stopGuide();play(0);return}
  if(modal.open)end();
@@ -1414,7 +1435,7 @@ function render(next){
  pos=Math.max(0,Math.min(next,frames.length-1));
  const [topic,title,body,foot,visual,extra='']=frames[pos];
  scene.className='scene '+extra;
- scene.innerHTML='<div class="prose"><span class="eyebrow">'+topic+'</span><h2 aria-live="polite">'+title+'</h2><p>'+body+'</p><p>'+foot+'</p>'+(extra.includes('finish')?'<a href="/desafio">Probar la app</a>':'')+'</div><div class="visual">'+visual+'</div>';
+ scene.innerHTML='<div class="prose"><span class="eyebrow">'+topic+'</span><h2 aria-live="polite">'+title+'</h2><p>'+body+'</p><p>'+foot+'</p>'+(extra.includes('finish')?'<a href="/desafio">Probar el recorrido</a>':'')+'</div><div class="visual">'+visual+'</div>';
  if($('.ice',scene))selector($('.ice',scene),['Consulta disponible','Integración difícil','Pocos recurrentes'],i=>{
   const ideas=[['Mis servicios',i===1?10:i===2?20:40],['Leer el número con la cámara',36],['Avisar el vencimiento',27],['Cobro automático',16]].sort((a,b)=>b[1]-a[1]);
   return '<div class="bars">'+ideas.map(([s,n],j)=>bar(s,n,40,j)).join('')+'</div><small>Mis servicios · '+(i===2?'5 × 1 × 4 = 20':i?'5 × 2 × 1 = 10':'5 × 2 × 4 = 40')+' puntos estimados</small>'

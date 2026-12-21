@@ -184,7 +184,7 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
    </div>
   </dialog>
  </div>
- <figure class="film-cover"><a class="film-link film-tile" href="#video" aria-haspopup="dialog" aria-label="Ver video del caso · 2:37"><img src="/desafio/media/voz-v30/presentacion.jpg" width="1280" height="720" alt="" fetchpriority="high"><span class="start-video"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.8Q5 2 6.8 3L21 11Q22.6 12 21 13L6.8 21Q5 22 5 20.2Z"/></svg>Ver video del caso</span><time datetime="PT157S">2:37</time></a><figcaption>Te cuento qué encontré en los datos, qué diseñé y cómo sabría si funciona.</figcaption></figure>
+ <figure class="film-cover"><a class="film-link film-tile" href="#video" aria-haspopup="dialog" aria-label="Ver video del caso · 2:37"><img src="/desafio/media/voz-v30/presentacion.jpg" width="1280" height="720" alt="" fetchpriority="high"><span class="start-video"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.8Q5 2 6.8 3L21 11Q22.6 12 21 13L6.8 21Q5 22 5 20.2Z"/></svg>Ver video del caso</span><time datetime="PT157S">2:37</time></a><figcaption>Cómo elegí qué diseñar y qué probaría con clientes.</figcaption></figure>
  <div class="audio-intro" id="recorrido">
   <button type="button" class="tour-start"><span class="wave" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23"><path d="M3 10v4m4-8v12m5-16v20m5-15v10m4-8v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Escuchar el caso completo<small class="tour-duration">20 capítulos · 5 min 35 s</small></span></button>
   <button type="button" class="tour-index" aria-haspopup="dialog" aria-controls="contents-case"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Índice</button>
@@ -1228,7 +1228,9 @@ html.reading-now{scroll-padding-bottom:168px}
 .caso .bill-cycle a{color:#163dbe;text-underline-offset:3px}
 .caso #prioridad{max-width:800px}
 @media(max-width:930px){.caso #reto .story-actions a.try-bill{min-height:46px;font-size:14px;padding:11px 13px;gap:5px}}
-@media(max-width:420px){.caso #reto .story-actions{flex-wrap:wrap}.caso #reto .story-actions a.try-bill{font-size:13px;padding-inline:12px}.caso #reto .story-actions a.try-bill span{display:none}}
+@media(max-width:420px){.caso #reto .story-actions{display:grid;grid-template-columns:1.05fr 1fr;gap:7px}.caso #reto .story-actions #resources-launch{padding:9px 4px;gap:3px;font-size:13px}.caso #reto .story-actions a.try-bill[href]{padding-inline:4px;text-align:center}.caso #reto .story-actions a.try-bill{font-size:13px;padding-inline:12px}.caso #reto .story-actions a.try-bill span{display:none}}
+@media(max-width:350px){.caso #reto .story-actions{grid-template-columns:1fr}.caso #reto .story-actions #resources-launch,.caso #reto .story-actions a.try-bill[href]{width:100%}}
+@media(max-width:600px){.case-film .more-films{display:grid;grid-template-columns:1fr 1.25fr .9fr;gap:4px}.case-film .more-films button{min-height:44px;padding:5px 3px;font-size:12px;line-height:1.3;white-space:normal}}
 </style><script>// El mismo reproductor se conserva entre capítulos. Solo avanza al finalizar la pista.
 const vozCaso='/desafio/media/voz-v30/';
 function crearLectorLocal(sound,onUpdate,onFinish,onFailure){
@@ -1440,9 +1442,16 @@ document.body.append(film);
 const filmVideo=$('video',film), filmChoices=Array.from(film.querySelectorAll('.more-films button'));
 const films=[
  {title:'La idea en 20 segundos',file:'presentacion',poster:'presentacion.jpg',text:"¿Por qué buscar el código de la luz todos los meses? Te cuento cómo Luis diseñó una forma de pagar sin volver a escribirlo. La aplicación recuerda el código. Tú decides cuándo pagar. Ahora puedes probar el recorrido y ver qué pasa cuando llega el siguiente recibo.",description:'La presentadora explica cómo pagar la luz sin volver a escribir el código. El banco consulta el recibo con tu permiso y tú confirmas cada pago.'},
- {title:'Demo animada',file:'pago-de-luz',poster:'portada.jpg?v=31',text:"¿Por qué buscar el código de la luz todos los meses? Si Carlos ya pagó desde la aplicación, propuse que el banco use el número de suministro anterior, con su permiso, para consultar cuánto debe. En este ejemplo, son ciento veintiocho soles con cuarenta céntimos. Carlos revisa el monto, elige la cuenta y decide cuándo pagar.",description:'La presentadora pregunta por qué hay que buscar el código de la luz cada mes. Carlos reconoce el suministro terminado en 4821 en su pago anterior. Autoriza al banco a consultar el recibo y revisa el monto de S/ 128.40 y su Cuenta Sueldo. El botón de pago queda sin pulsar. Al cierre, planteo si más clientes volverían a pagar la luz el próximo mes.'}
+ {title:'Demo animada',file:'pago-de-luz',poster:'portada.jpg?v=31',text:"¿Por qué buscar el código de la luz todos los meses? Si Carlos ya pagó desde la aplicación, propuse que el banco use el número de suministro anterior, con su permiso, para consultar cuánto debe. En este ejemplo, son ciento veintiocho soles con cuarenta céntimos. Carlos revisa el monto, elige la cuenta y decide cuándo pagar.",description:'La presentadora pregunta por qué hay que buscar el código de la luz cada mes. En este ejemplo hipotético, Carlos reconoce el suministro terminado en 4821 en su pago anterior. Autoriza al banco a consultar el recibo y revisa el monto de S/ 128.40 y su Cuenta Sueldo. El botón de pago queda sin pulsar. Al cierre, planteo si más clientes volverían a pagar la luz el próximo mes.'}
 ];
 films.unshift({"title":"Del reto al prototipo","file":"/desafio/media/voz-v30/historia.mp4","sub":"/desafio/media/voz-v30/historia.vtt","poster":"/desafio/media/voz-v30/presentacion.jpg","description":"Comparo tres opciones de pago y muestro dónde se detienen más personas. La presentadora resume la idea. Con el ejemplo de María, explico qué autoriza el permiso, cómo se confirma el pago y qué mediría al mes siguiente.","text":"Hola, soy Luis Ticona. En este desafío de diseño me dieron los datos de un banco ficticio. Sus clientes ya usaban la aplicación, pero muchos seguían pagando por otros medios. La pregunta era, ¿cómo lograr que más personas paguen desde la aplicación y que vuelvan a hacerlo? Carlos cuenta que olvida el código de la luz y termina pagando en un agente. Ese código es el número que identifica su vivienda en el recibo. Comparé tres opciones. Con el código QR, otra billetera era más rápida. Con la tarjeta, primero tendría que entender por qué algunos clientes pagaban solo el mínimo. Elegí los servicios porque los recibos vuelven cada mes y, de cada cien intentos de pago, solo cuarenta y cuatro llegaban al final. ¿Dónde se quedaba el resto? En ochenta y seis se encontró la empresa, pero solo en cincuenta y ocho se ingresó el código. Ahí se perdieron veintiocho intentos. Era la mayor caída. Si alguien ya pagó aquí, ¿por qué pedirle el mismo número cada mes? Comparé cuatro ideas por su impacto, mi confianza en ellas y lo fácil que sería implementarlas. Elegí reutilizar el número del último pago para consultar el recibo con permiso del cliente. La aplicación recuerda el código. Tú decides cuándo pagar. María, la titular de esta cuenta de ejemplo, ya autorizó la consulta. El permiso sirve para consultar el recibo. María puede retirarlo y seguir pagando con el código. En Inicio reconoce su recibo de luz. Revisa el monto y la cuenta. El dinero solo sale cuando ella confirma. Entonces recibe su constancia. Para comprobar si la propuesta funciona, dividiría al azar a quienes dieron permiso y pagaron la luz el mes anterior. Un grupo seguiría escribiendo su código. El otro vería el recibo en Inicio. Al mes siguiente, compararía qué porcentaje de cada grupo volvió a pagar la luz de esa vivienda. ¿Qué resultado me convencería? Que por cada cien clientes vuelvan a pagar al menos tres más que en el otro grupo. También pediría que el intervalo de confianza del noventa y cinco por ciento quede por encima de cero. Antes de ampliar el piloto, revisaría que haya más pagadores y más pagos, que los ingresos cubran los costos y que nadie reciba un cobro duplicado. ¿Qué pasará el próximo mes? María ya pagó la luz en la aplicación. Podría volver a hacerlo sin buscar el código. De Carlos, en cambio, no sabemos si ya pagó aquí. Si fuera su primera vez, probaría la cámara. Para saber si más personas vuelven a pagar, el siguiente paso es probarlo con clientes."});
+const filmIntro=film.querySelector('.film-brief');
+filmVideo.addEventListener('timeupdate',()=>{
+ if(filmChoices[0].getAttribute('aria-pressed')!=='true')return;
+ const t=filmVideo.currentTime;
+ const line=t>=114.4 && t<135.76?'También comprobaría que los pagos por pagador no disminuyan.':'¿Cómo lograr que más clientes paguen más veces desde la app del banco?';
+ if(filmIntro.textContent!==line)filmIntro.textContent=line;
+});
 const sceneLinks=film.querySelector(".clip-index");
 sceneLinks.querySelectorAll("button").forEach(b=>b.onclick=()=>{filmVideo.currentTime=Number(b.dataset.time);filmVideo.play().catch(()=>{});filmVideo.focus({preventScroll:true})});
 const filmRoutes=['#video','#presentadora','#demo-animada'];
@@ -1453,7 +1462,7 @@ function openFilm(auto=false,index=0){
  sceneLinks.hidden=index!==0;
  filmVideo.pause();
  $('strong',film).textContent=item.title+(demo?' · 20 s':'');
- $('.film-brief',film).textContent=['¿Cómo lograr que más clientes paguen más veces desde la app del banco?','Cómo pagar la luz sin buscar el código todos los meses.','Cómo revisar el recibo y decidir si pagas.'][index];
+ $('.film-brief',film).textContent=['¿Cómo lograr que más clientes paguen más veces desde la app del banco?','Cómo pagar la luz sin buscar el código todos los meses.','¿Y si Carlos ya hubiera pagado aquí? En esta demo imagino ese escenario.'][index];
  filmVideo.setAttribute('aria-label',item.title+' del pago de luz');
  filmVideo.poster=index?vozCaso+item.poster:item.poster;
  const track=document.createElement('track');
@@ -1536,7 +1545,7 @@ $('.prev',modal).onclick=()=>render(pos-1);
 const advance=()=>pos===frames.length-1?end():render(pos+1);
 $('.next',modal).onclick=advance;
 modal.onkeydown=e=>{
- if(chapters.open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(chapters.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('.switcher,input,select,textarea,[contenteditable="true"],[role="slider"]'))return;
  if(['ArrowRight','PageDown','ArrowLeft','PageUp','Home','End'].includes(e.key)){
   e.preventDefault();if(e.key==='Home')render(0);else if(e.key==='End')render(frames.length-1);else if(['ArrowRight','PageDown'].includes(e.key))advance();else render(pos-1)
  }

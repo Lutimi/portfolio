@@ -1,8 +1,20 @@
 {
   "nombre": "Banca móvil · Log de cambios",
-  "version": "3.7",
+  "version": "3.8",
   "actualizado": "2026-12-20",
   "entradas": [
+    {
+      "version": "3.8",
+      "fecha": "2026-12-20",
+      "tipo": "Investigación",
+      "titulo": "Cómo distinguir el primer pago del siguiente",
+      "antes": "El piloto de repetición dejaba abierta una pregunta. ¿Cómo sabría si llegan nuevos pagadores?",
+      "ahora": "Separé el primer pago en 30 días de la repetición en el siguiente ciclo. Dejé una medida principal para el piloto y pasé los cálculos al anexo. Actualicé los dos PDF y los recorridos de la demo.",
+      "prueba": "Las cifras de alcance son ejemplos. Para medir el impacto aún falta probar la invitación con clientes que nunca pagaron aquí.",
+      "enlace": "#apoyo37",
+      "accion": "Ver el anexo",
+      "requiereCodigo": false
+    },
     {
       "version": "3.7",
       "fecha": "2026-12-20",

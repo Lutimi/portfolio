@@ -890,6 +890,7 @@ modelFor=function(k){
    const label=m.layers.find(v=>v.y===484);if(label){label.t='En proceso';label.c=blue}
   }
  }
+ if(k==='home'&&privateBalance)for(const layer of m.layers)if(layer.k==='t'&&/S\/\s*[\d,]/.test(layer.t))layer.t=String(layer.t).replace(/S\/\s*[\d,.]+/g,'S/ ••••');
  for(const a of m.actions){
   if(a.to==='other')a.to=a.name==='QR'?'qr':a.name==='Transferir'?'transfer':'recharge';
   if(k==='home'&&a.y===616)a.to='history';
@@ -942,6 +943,7 @@ go=function(k){
 const cases=[
  ['home','Pago directo','Paga la luz y revisa qué queda.', 'pay',''],
  ['manual','Pago con código','Consulta el recibo de ejemplo.','card','codigo'],
+ ['first','Primer pago de luz','Simula la lectura del código.','pay','primer-pago'],
  ['problem','Error de consulta','Vuelve a consultar sin cobrar.','retry','error'],
  ['low','Saldo insuficiente','Recupera un pago sin fondos.','card','saldo'],
  ['hold','Pago en proceso','Confirma el estado antes de repetir.','history','pendiente'],
@@ -966,6 +968,7 @@ function pickCase(key,update=true){
  else if(key==='private'){go('list');go('hide')}
  menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)));
  document.getElementById('scenario').textContent=comparison()?'Pagar la luz desde Inicio':rec[1]
+ if(key==='first'){document.getElementById('scenario').textContent=rec[1];enterBill(0)}
 }
 for(const [key,title,desc,ic] of cases){
  const b=control('button','',''),copy=control('div',title,'');
@@ -979,11 +982,7 @@ reset.onclick=()=>['#primer-pago','#constancia-inicio','#comprobante','#revisar'
 const text=panel.querySelector('h1 + p');text.textContent='Prueba el pago, vuelve el mes siguiente o elige qué hacer cuando algo falla. Datos ficticios.';
 panel.querySelector('.foot').textContent='Simulación de banca móvil. No se mueve dinero real.';
 const fromHash=()=>{
- if(firstBill()){
-  pickCase('home',false);
-  document.getElementById('scenario').textContent='Primer pago de luz';
-  enterBill(0);return
- }
+ if(firstBill()){pickCase('first',false);return}
  if(location.hash==='#estado-pendiente'){pickCase('hold',false);go('success');return}
  if(location.hash==='#revisar'){pickCase('home',false);go('pay');return}
  if(location.hash==='#comprobante'){pickCase('ticket',false);go('success');return}

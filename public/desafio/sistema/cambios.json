@@ -1,8 +1,20 @@
 {
   "nombre": "Banca móvil · Log de cambios",
-  "version": "3.4",
+  "version": "3.5",
   "actualizado": "2026-12-20",
   "entradas": [
+    {
+      "version": "3.5",
+      "fecha": "2026-12-20",
+      "tipo": "Presentación",
+      "titulo": "El reto y el método en video",
+      "antes": "El enlace debajo del teléfono no decía que era un video y el relato empezaba con la solución.",
+      "ahora": "Desde la portada y la primera lámina se puede ver el reto, cómo elegí servicios y cómo probaría el diseño. Conservé la presentación breve y la demo de pago.",
+      "prueba": "Contrasté el guion con el objetivo del reto y el embudo. Queda comprobar con nuevos lectores si pueden explicar por qué elegí esta propuesta.",
+      "enlace": "#video",
+      "accion": "Ver el video del caso",
+      "requiereCodigo": false
+    },
     {
       "version": "3.4",
       "fecha": "2026-12-20",

@@ -166,7 +166,7 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
  <div>
   <p class="caso-kicker">Desafío de banca móvil · Caso ficticio</p>
   <h1>¿Cómo lograr que más clientes <span>paguen más veces desde la app?</span></h1>
-  <p class="brief-lead">De cada 100 intentos de pagar servicios, 28 se detienen antes de ingresar el código. María ya lo escribió en diciembre. Si la empresa de luz puede enviar el nuevo recibo al banco, ¿por qué pedirle otra vez el código? Con su permiso, le mostraría el recibo de enero. Ella decide si paga.</p>
+  <p class="brief-lead">María pagó la luz en diciembre. En enero cambia el monto, pero el código es el mismo. ¿Por qué pedírselo otra vez? Diseñé una forma de consultar el nuevo recibo con su permiso. Ella decide cuándo pagar.</p>
   <p class="caso-by">Luis Ticona · Product Designer</p>
   <div class="story-actions">
    <a class="try-bill" href="/desafio#ciclo">Probar con María <span aria-hidden="true">→</span></a>
@@ -198,10 +198,11 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
  <div class="caso-body why-light">
   <div>
    <p>El banco del reto tiene 2,1 millones de clientes activos al mes. Hacen 3,2 pagos en promedio. Me pidieron elegir una experiencia que pudiera atraer a más pagadores y aumentar la frecuencia de pago.</p>
-   <p>Elegí servicios. Puedo observar dónde se interrumpe el pago y, cuando llegue la siguiente factura, comprobar si la persona vuelve. Empecé por la luz porque el mismo código identifica la vivienda cada mes.</p>
+   <p>Elegí servicios porque cada recibo me da otra oportunidad de comprobar si el cliente vuelve. En 28 de cada 100 intentos, el recorrido se corta justo antes de ingresar el código.</p>
   </div>
   <div class="why-stat"><strong>61 %</strong><span>paga servicios fuera de la app. Alguien puede pagar la luz en un agente y el agua en la app.</span></div>
  </div>
+ <div class="caso-body"><p><strong>¿Qué contaría como crecimiento?</strong> Si María ya pagó el agua este mes y añade la luz, la app gana un pago. Si Carlos deja el agente y paga por primera vez aquí, gana también un pagador. Por eso mediría cuántas personas pagan servicios cada mes y cuántos recibos paga cada una.</p></div>
  <div class="choice-grid" aria-label="Comparación de oportunidades">
   <div><b>Servicios · Recuperar pagos</b><p>Solo 44 de 100 intentos se confirman. Puedo comparar el pago del mismo suministro entre dos meses.</p></div>
   <div><b>QR · Ganar rapidez</b><p>Pagar toma 14 segundos frente a 6 en otra billetera. El 22 % abandona al escanear. Si hay muchas más compras, QR podría tener mayor impacto.</p></div>
@@ -230,9 +231,9 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
  </ol>
  <p class="caso-note"><strong>28 de las 56 salidas ocurren justo antes de ingresar el código.</strong> Es la mayor caída de todo el recorrido de servicios. No sabemos cuántas corresponden a luz ni cuántas a clientes que ya pagaron antes.</p>
  <div class="caso-body"><p>“Nunca me acuerdo del código de la luz. Termino pagando en el agente.” El testimonio ficticio de Carlos me dio una pista. Para comprobarla, preguntaría por su último pago y observaría en qué momento tuvo que buscar el recibo.</p></div>
- <details><summary>Cómo estimaría a cuántos les serviría</summary>
- <p>Primero separaría los intentos por empresa. Imaginemos que, de las 28 salidas de todos los servicios, 12 corresponden a la empresa de luz elegida. De esas 12, nueve tienen un pago previo del mismo suministro. Si siete cuentan además con permiso y una factura disponible, la propuesta podría ayudar en 7 de los 100 intentos iniciales.</p>
- <p>Es un ejemplo para explicar el cálculo. Los 12, 9 y 7 son supuestos. Repetiría el análisis con datos de cada empresa y comprobaría cuántas consultas terminan en pagos. No atribuiría las 28 salidas a la luz.</p></details>
+ <details><summary>Cómo estimaría la cobertura antes de pedir permiso</summary>
+ <p><strong>Ejemplo hipotético.</strong> De las 28 salidas, imaginemos que 12 son de la eléctrica elegida. En nueve hay un pago previo de esa misma luz y en siete la empresa podría devolver una factura válida. Lo comprobaría con información agregada y datos de prueba.</p>
+ <p>Esos siete casos indican cobertura técnica. Después mediría por separado cuántas personas dan permiso y cuántas pagan. Solo la diferencia frente al grupo de comparación permitiría estimar los pagos adicionales. Sin permiso no consultaría ninguna factura personal.</p></details>
 </section>
 
 <section aria-labelledby="metodo">
@@ -243,8 +244,8 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
   <div><b>María ya pagó en la app</b><p>Si la app consulta el nuevo recibo con su permiso, María podrá volver a pagar sin buscar el papel. Mediría si repite el pago de la misma luz al mes siguiente.</p><a href="/desafio#ciclo">Probar el segundo mes →</a></div>
   <div><b>¿Y si es el primer pago de Carlos?</b><p>Si invito a quienes nunca pagaron en la app a leer el número del recibo, espero que más personas hagan su primer pago en 30 días. Simulé la lectura, la corrección y la entrada manual.</p><a href="/desafio#primer-pago">Probar la lectura simulada →</a></div>
  </div>
- <p class="caso-note"><strong>¿Qué probaría primero?</strong> Antes de invertir, pediría a la empresa de luz que devuelva una factura de prueba y su estado de pago. Solo probaría la consulta mensual si funciona y al menos 7 de las 28 salidas cumplen las condiciones del ejemplo. Ese mínimo provisional mide alcance. Aún falta comprobar quién acepta y cuántos pagos se suman.</p>
- <details><summary>¿Qué ruta podría sumar más pagadores?</summary><p>Compararía ambas rutas en una misma población y durante el mismo mes. Por ejemplo, por cada 1 000 clientes activos, supongamos que 300 pueden recibir la oferta de María y 120 la de Carlos. Los grupos son distintos y los tamaños son hipotéticos.</p><p>Si con la oferta de María la proporción que paga algún servicio pasa del 60 % al 62 %, habría seis pagadores más. Si la de Carlos eleva el primer pago del 10 % al 15 %, también suma seis. En ambos ejemplos cuento a todos los asignados, incluidos quienes no aceptan.</p><p>Si Carlos superara esos cinco puntos de mejora al mismo costo, priorizaría el primer pago. Para decidir de verdad necesito el historial por cliente, el alcance de la invitación y los costos de cada ruta. El 61 % que usa otros canales puede seguir usando la app.</p></details>
+ <p class="caso-note"><strong>¿Qué probaría primero?</strong> Guardaría el código con permiso para que María no tenga que escribirlo. Para mostrar la deuda también necesito que la empresa devuelva la factura correcta. Probaría esa conexión primero. Si funciona y al menos 7 de las 28 salidas tienen cobertura técnica, probaría la consulta mensual. Si no, empezaría con Carlos.</p>
+ <details><summary>Escenario hipotético · ¿Qué ruta podría sumar más pagadores?</summary><p>Compararía ambas rutas en una misma población y durante el mismo mes. Por ejemplo, por cada 1 000 clientes activos, supongamos que 300 pueden recibir la oferta de María y 120 la de Carlos. Los grupos son distintos y los tamaños son hipotéticos.</p><p>Si con la oferta de María la proporción que paga algún servicio pasa del 60 % al 62 %, habría seis pagadores más. Si la de Carlos eleva el primer pago del 10 % al 15 %, también suma seis. En ambos ejemplos cuento a todos los asignados, incluidos quienes no aceptan.</p><p>Si Carlos superara esos cinco puntos de mejora al mismo costo, priorizaría el primer pago. Para decidir de verdad necesito el historial por cliente, el alcance de la invitación y los costos de cada ruta. El 61 % que usa otros canales puede seguir usando la app.</p></details>
  <details class="process37"><summary>Qué hice y qué falta investigar</summary><div id="metodos"></div></details>
  <details id="prioridad"><summary>Cómo comparé cuatro ideas con ICE · 40 frente a 36</summary><p>Mis puntuaciones son estimaciones. Puntué impacto, confianza y facilidad del 1 al 5 y multipliqué los tres valores. El máximo es 125 puntos (5 × 5 × 5). Usé esta variante de ICE para hacer visibles mis supuestos. Asigno 5 al impacto potencial porque elimina una tarea mensual completa, 2 a la confianza porque desconozco cuántos ya pagaron aquí y 4 a la facilidad si la consulta está disponible. Si puedo recuperar el recibo en menos de 7 de los 28 intentos que se pierden antes de ingresar el código, bajaría la confianza a 1. Con 20 puntos, probaría primero la lectura con la cámara.</p><table><thead><tr><th>Idea</th><th>Cálculo</th><th>ICE</th></tr></thead><tbody><tr><td>Mis servicios</td><td>5 × 2 × 4</td><td>40</td></tr><tr><td>Leer el número con la cámara</td><td>4 × 3 × 3</td><td>36</td></tr><tr><td>Avisar el vencimiento</td><td>3 × 3 × 3</td><td>27</td></tr><tr><td>Cobro automático</td><td>4 × 2 × 2</td><td>16</td></tr></tbody></table><p>Un aviso deja pendiente buscar el código. El cobro automático exige permiso para debitar y límites claros. Para dar 4 a la facilidad, comprobaría que la empresa ya devuelve la factura correcta y su estado de pago. Con facilidad 3, la propuesta baja a 30 y gana la lectura con la cámara del celular. Si hay que construir la integración desde cero, la facilidad baja a 1 y el puntaje a 10.</p></details>
  
@@ -425,14 +426,14 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
  <span class="eyebrow">04 · Métricas y Growth</span>
  <h2 id="c4">¿Volvió a pagar o solo cambió de botón?</h2>
  <div class="caso-body">
-  <p>Si en enero María ya pagó el agua en la app y añade la luz, gano un pago y sigo teniendo una pagadora. Si Carlos deja el agente y hace su primer pago en la app, gano también un pagador.</p>
+  <p>Carlos me ayuda a medir el primer pago. Con María mediría si la app conserva un pago que podría perder el mes siguiente. Una misma persona puede hacer varios pagos y seguir contando una sola vez.</p>
   <p>Mi <strong>métrica principal</strong> es el número de clientes distintos que pagan al menos un servicio en la app cada mes. Cuento a María una vez, aunque pague dos recibos.</p>
   <p>Para medir frecuencia, divido las facturas pagadas entre los pagadores. Una persona nueva con un solo recibo puede bajar el promedio. Por eso compararía nuevos y habituales por separado. Para saber si creció el uso total, mediría también pagos por cliente asignado, incluidos quienes no pagaron.</p>
  </div>
  <div class="net-growth"></div>
  
  <div class="caso-body">
-  <p>Que María repita es una señal intermedia. Si nadie más se suma y ella ya pagaba el agua, el número de pagadores no cambia. En ese caso, no ampliaría la propuesta.</p>
+  <p>Si en enero María no iba a pagar ningún otro servicio, conservar su pago de luz suma una pagadora frente a lo que habría ocurrido sin la propuesta. Para distinguir ese efecto de un simple cambio de botón, necesito un grupo de comparación.</p>
  </div>
 </section>
 
@@ -446,7 +447,8 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
   <p><strong>Alternativa si la consulta no es viable.</strong> Entre clientes activos que nunca pagaron servicios en la app, sortearía quién recibe una invitación para leer el código del recibo. El resto seguiría con la experiencia habitual. Contaría el primer pago válido en 30 días entre todos los asignados, incluso si nunca abren la invitación.</p>
   <p>Solo avanzaría si esa diferencia favorece a la invitación con un intervalo del 95 % por encima de cero y el margen cubre los costos. Al mes siguiente comprobaría si Carlos vuelve.</p>
  </div>
- <p class="caso-note"><strong>¿Qué demostraría el piloto?</strong> Si hoy repite la mitad, estimaría 4 400 clientes por grupo para detectar tres puntos de mejora. Detectar una diferencia y alcanzar la meta son dos cosas distintas. Para confirmar que los pagadores suben del 60 % al 62 %, necesitaría otra prueba con unos 9 400 por grupo. El primer pago requiere su propia muestra.</p>
+ <p class="caso-note"><strong>¿Qué demostraría el piloto?</strong> La repetición es una señal intermedia. Aunque más personas vuelvan a pagar la luz, no ampliaría la propuesta sin comprobar que también aumentan los pagadores de servicios y los pagos por cliente.</p>
+ <details><summary>Supuestos de muestra · Repetición y pagadores</summary><p>Si hoy repite la mitad, estimaría 4 400 clientes por grupo para detectar tres puntos de mejora. Detectar una diferencia y alcanzar la meta son dos cosas distintas. Para confirmar que los pagadores suben del 60 % al 62 %, necesitaría otra prueba con unos 9 400 por grupo. El primer pago requiere su propia muestra.</p></details>
  <details><summary>¿Qué pasa con quienes no dan permiso?</summary><p>El primer experimento mide el efecto combinado del acceso en Inicio y el código guardado solo entre quienes aceptaron. Para estimar el efecto de ofrecerlo, sortearía la invitación después del pago de diciembre, antes de pedir permiso. Compararía a todos los invitados, incluidos quienes la rechacen, con quienes siguen el flujo habitual.</p></details>
  <div class="caso-body"><p><a href="#apoyo37">Ver muestra, costos y decisiones en el anexo ↓</a></p></div>
 </section>
@@ -454,9 +456,9 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
  <span class="caso-n">06</span>
  <h2 id="c6">¿Qué haría primero?</h2>
  <div class="caso-body">
-  <p>Hoy empezaría con la empresa de luz. Si puede consultar el recibo correcto y hay suficientes clientes con historial, probaría si María vuelve en enero. Si falta alguna condición, probaría la invitación de Carlos. Haría un piloto a la vez.</p>
+  <p>Empezaría por María porque puedo seguir el mismo suministro de diciembre a enero. Si la empresa no puede entregar el recibo correcto o muy pocos clientes tienen historial, probaría primero cómo ayudar a Carlos a pagar sin copiar el código.</p>
   <p>Solo ampliaría si suben los pagadores y los pagos por cliente sin perder frecuencia entre habituales. Revisaría que un pago ganado en la app no sea solo un traslado de otro canal del banco. Un cobro duplicado o al suministro equivocado detendría la prueba.</p>
-  <p><strong>¿Y si crecen los pagos pero el banco pierde dinero?</strong> En mi ejemplo, tras pagar las consultas quedan apenas S/ 0.60 por cada 100 clientes. Si el soporte y la integración cuestan más, no ampliaría. <a href="#valor">Probar otros costos</a></p>
+  <p><strong>¿Y si crecen los pagos pero el banco pierde dinero?</strong> Antes de ampliar, el margen adicional y el ahorro tendrían que cubrir las consultas, la integración y el soporte. <a href="#valor">Probar otros costos</a></p>
  </div>
  <div class="story-actions"><a class="play-story" href="#presentacion">Ver las 12 láminas</a><a href="/desafio#ciclo">Probar con María</a></div>
  <details class="sources"><summary>Fuentes y alcance del trabajo</summary><p>Los datos del embudo, los porcentajes de uso y la frase de Carlos vienen del reto ficticio. Las puntuaciones, los criterios de avance y los escenarios son supuestos de diseño. Quedan pendientes el trabajo de campo y la prueba en producción.</p>

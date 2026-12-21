@@ -1,0 +1,234 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:04.240
+¿Por qué buscar el código
+de la luz todos los meses?
+
+2
+00:00:04.860 --> 00:00:07.070
+Te cuento cómo Luis diseñó
+
+3
+00:00:07.120 --> 00:00:09.350
+una forma de pagar sin
+volver a escribirlo.
+
+4
+00:00:10.950 --> 00:00:12.850
+La aplicación recuerda el código.
+
+5
+00:00:13.200 --> 00:00:14.800
+Tú decides cuándo pagar.
+
+6
+00:00:14.950 --> 00:00:16.810
+Ahora puedes probar el recorrido
+
+7
+00:00:16.860 --> 00:00:19.250
+y ver qué pasa cuando
+llega el siguiente recibo.
+
+8
+00:00:20.850 --> 00:00:22.460
+Hola, soy Luis Ticona.
+
+9
+00:00:22.710 --> 00:00:26.290
+En este desafío de diseño me dieron
+los datos de un banco ficticio.
+
+10
+00:00:26.520 --> 00:00:28.580
+Sus clientes ya usaban la aplicación,
+
+11
+00:00:28.690 --> 00:00:31.060
+pero muchos seguían
+pagando por otros medios.
+
+12
+00:00:31.280 --> 00:00:32.320
+La pregunta era,
+
+13
+00:00:32.520 --> 00:00:36.610
+¿cómo lograr que más personas paguen desde
+la aplicación y que vuelvan a hacerlo?
+
+14
+00:00:37.000 --> 00:00:40.090
+Para responderla, tuve que
+elegir entre tres tipos de pago.
+
+15
+00:00:41.395 --> 00:00:43.015
+Comparé tres opciones.
+
+16
+00:00:43.155 --> 00:00:46.485
+Con el código QR, otra
+billetera era más rápida.
+
+17
+00:00:46.645 --> 00:00:51.625
+Con la tarjeta, primero tendría que entender
+por qué algunos clientes pagaban solo el mínimo.
+
+18
+00:00:51.905 --> 00:00:55.148
+Elegí los servicios porque los
+recibos vuelven cada mes y,
+
+19
+00:00:55.198 --> 00:00:59.535
+de cada cien intentos de pago, solo
+cuarenta y cuatro llegaban al final.
+
+20
+00:00:59.835 --> 00:01:01.235
+¿Dónde se quedaba el resto?
+
+21
+00:01:02.660 --> 00:01:05.400
+Seguí esos cien intentos, paso a paso.
+
+22
+00:01:05.690 --> 00:01:07.980
+En ochenta y seis se encontró la empresa,
+
+23
+00:01:08.130 --> 00:01:10.670
+pero solo en cincuenta y
+ocho se ingresó el código.
+
+24
+00:01:10.940 --> 00:01:13.440
+Ahí se perdieron veintiocho intentos.
+
+25
+00:01:13.580 --> 00:01:15.030
+Era la mayor caída.
+
+26
+00:01:15.310 --> 00:01:17.120
+Los números me decían dónde mirar.
+
+27
+00:01:17.430 --> 00:01:20.510
+Para entender por qué, volví
+a los testimonios del desafío.
+
+28
+00:01:21.807 --> 00:01:25.997
+Carlos cuenta que olvida el código de
+la luz y termina pagando en un agente.
+
+29
+00:01:26.207 --> 00:01:29.907
+Ese código es el número que
+identifica su vivienda en el recibo.
+
+30
+00:01:30.077 --> 00:01:32.327
+Rosa quiere que la aplicación pague sola.
+
+31
+00:01:32.567 --> 00:01:34.367
+Yo me pregunté algo distinto.
+
+32
+00:01:34.507 --> 00:01:38.567
+Si alguien ya pagó aquí, ¿por qué
+pedirle el mismo número cada mes?
+
+33
+00:01:39.946 --> 00:01:41.960
+Comparé cuatro ideas por su impacto,
+
+34
+00:01:42.010 --> 00:01:45.586
+mi confianza en ellas y lo
+fácil que sería implementarlas.
+
+35
+00:01:45.776 --> 00:01:47.978
+Elegí reutilizar el número del último pago
+
+36
+00:01:48.028 --> 00:01:50.906
+para consultar el recibo
+con permiso del cliente.
+
+37
+00:01:51.146 --> 00:01:53.746
+¿Recuerdas los veintiocho
+intentos que perdimos?
+
+38
+00:01:53.876 --> 00:01:55.574
+Si esto ayudara en menos de siete,
+
+39
+00:01:55.624 --> 00:01:58.856
+probaría primero leer el número
+con la cámara del celular.
+
+40
+00:02:00.256 --> 00:02:02.416
+Te muestro cómo se vería en el prototipo.
+
+41
+00:02:02.706 --> 00:02:06.686
+María, la titular de esta cuenta de
+ejemplo, ya autorizó la consulta.
+
+42
+00:02:07.036 --> 00:02:09.356
+En Inicio reconoce su recibo de luz.
+
+43
+00:02:09.516 --> 00:02:11.296
+Revisa el monto y la cuenta.
+
+44
+00:02:11.526 --> 00:02:13.936
+El dinero solo sale cuando ella confirma.
+
+45
+00:02:14.116 --> 00:02:16.116
+Entonces recibe su constancia.
+
+46
+00:02:17.456 --> 00:02:19.406
+Para comprobar si la propuesta funciona,
+
+47
+00:02:19.456 --> 00:02:23.506
+dividiría al azar a quienes dieron
+permiso y pagaron la luz el mes anterior.
+
+48
+00:02:23.886 --> 00:02:26.036
+Un grupo seguiría escribiendo su código.
+
+49
+00:02:26.256 --> 00:02:28.326
+El otro vería el recibo en Inicio.
+
+50
+00:02:28.646 --> 00:02:31.614
+Al mes siguiente, compararía
+qué porcentaje de cada grupo
+
+51
+00:02:31.664 --> 00:02:33.926
+volvió a pagar la luz de esa vivienda.
+
+52
+00:02:34.196 --> 00:02:36.916
+Contaría incluso a quienes
+no abrieron la aplicación.
+

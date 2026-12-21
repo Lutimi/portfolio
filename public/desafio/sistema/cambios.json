@@ -1,8 +1,20 @@
 {
   "nombre": "Banca móvil · Log de cambios",
-  "version": "3.3",
-  "actualizado": "2026-12-19",
+  "version": "3.4",
+  "actualizado": "2026-12-20",
   "entradas": [
+    {
+      "version": "3.4",
+      "fecha": "2026-12-20",
+      "tipo": "Presentación",
+      "titulo": "El desafío antes de la solución",
+      "antes": "La guía empezaba con el código de la luz. Quedaba por explicar qué quería conseguir el banco y por qué elegí servicios.",
+      "ahora": "Abro con el objetivo del banco, comparo tres formas de pago y sigo los intentos que se detienen. El testimonio de Carlos explica la dificultad. María muestra cómo sería repetir un pago. Si la propuesta ayuda en menos de 7 de los 28 intentos perdidos, probaría primero la cámara.",
+      "prueba": "Contrasté el guion con el enunciado y revisé la correspondencia entre la voz y las pantallas. Queda comprobar con personas que no conocen el caso si pueden explicar el objetivo y la decisión.",
+      "enlace": "#presentacion",
+      "accion": "Ver el resumen",
+      "requiereCodigo": false
+    },
     {
       "version": "3.3",
       "fecha": "2026-12-19",

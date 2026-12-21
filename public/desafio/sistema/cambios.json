@@ -1,8 +1,20 @@
 {
   "nombre": "Banca móvil · Log de cambios",
-  "version": "3.5",
+  "version": "3.6",
   "actualizado": "2026-12-20",
   "entradas": [
+    {
+      "version": "3.6",
+      "fecha": "2026-12-20",
+      "tipo": "Presentación",
+      "titulo": "Del olvido de Carlos al siguiente recibo de María",
+      "antes": "La historia saltaba de un código olvidado a una propuesta que requiere un pago anterior. La introducción se repetía en el video.",
+      "ahora": "Distinguí el primer pago del recurrente, expliqué por qué prioricé uno y separé lo que puedo probar en la demo de lo que mediría al mes siguiente.",
+      "prueba": "En tres rondas de revisión del relato detecté que podía confundirse el alcance estimado con un resultado. Falta comprobar con clientes si entienden qué autoriza el permiso y si vuelven a pagar.",
+      "enlace": "#video",
+      "accion": "Ver el caso",
+      "requiereCodigo": false
+    },
     {
       "version": "3.5",
       "fecha": "2026-12-20",

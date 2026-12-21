@@ -1,8 +1,20 @@
 {
   "nombre": "Banca móvil · Log de cambios",
-  "version": "3.8",
+  "version": "3.9",
   "actualizado": "2026-12-20",
   "entradas": [
+    {
+      "version": "3.9",
+      "fecha": "2026-12-20",
+      "tipo": "Prototipo",
+      "titulo": "Dos maneras de crecer y tres recorridos a la vista",
+      "antes": "La repetición se podía confundir con ganar un pagador. Las excepciones competían con el recorrido principal y el error de lectura parecía una acción bancaria.",
+      "ahora": "Separé la prueba de María del primer pago de Carlos. Identifiqué las capturas de diciembre, añadí una tarea de comprensión del permiso y agrupé los estados de error fuera del teléfono.",
+      "prueba": "Contrasté el relato y las pantallas en revisiones independientes. Queda observar si los clientes distinguen la consulta del débito y pueden retirar el permiso.",
+      "enlace": "#c5",
+      "accion": "Ver las dos pruebas",
+      "requiereCodigo": false
+    },
     {
       "version": "3.8",
       "fecha": "2026-12-20",

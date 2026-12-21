@@ -163,7 +163,18 @@ body.demo #panel .foot{font-size:13px}
 @media(min-width:881px){#panel .dismiss{display:none}}
 
 /* El recorrido de enero comparte las dimensiones y los controles del teléfono. */
-body.demo #panel nav:has([data-key="ciclo"]) button:first-child{grid-column:auto}
+body.demo #panel nav>button[data-key="ciclo"]{grid-column:1/-1;min-height:74px;align-items:center;font-size:17px}
+body.demo #panel nav>button[data-key="ciclo"] small{display:block;font-size:13px}
+body.demo #panel nav>button[data-key="ciclo"] svg{width:24px;height:24px}
+body.demo #panel .extra-routes{grid-column:1/-1;margin-top:6px;border-top:1px solid #d8e1f2}
+body.demo #panel .extra-routes summary{cursor:pointer;font-weight:620;line-height:1.35;font-size:15px;color:#2847ac;padding:15px 3px;min-height:47px}
+body.demo #panel .other-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body.demo #panel .other-routes button:first-child{grid-column:auto;min-height:0}
+body.demo #panel .extra-routes #tema-banco{margin:12px 0 0;padding:8px 0;background:transparent;align-items:center;justify-content:start;border:0;box-shadow:none;min-height:44px;font-size:14px;color:#455675}
+body.demo #panel .extra-routes #tema-banco .tiny{display:none}
+body.demo #panel .extra-routes #tema-banco .broad{display:inline}
+body.demo #panel :is(summary,button):focus-visible{outline:3px solid #1852cc;outline-offset:2px}
+@media(max-width:370px){body.demo #panel .other-routes{grid-template-columns:1fr}}
 body.demo #panel nav button[data-key="ciclo"] svg{flex-shrink:0}
 body.demo #panel nav button[data-key="ciclo"][aria-pressed="true"]{background:var(--ciclo-primary,#2e50cf);border-color:var(--ciclo-primary,#2e50cf)}
 .phone .cy-launch,.phone.ciclo{--cy-primary:var(--ciclo-primary,#2e50cf);--cy-tint:var(--ciclo-tint,#edf2ff)}
@@ -559,7 +570,7 @@ const options=document.getElementById('options');
 function showOptions(open){
  document.body.classList.toggle('open',open);
  options.setAttribute('aria-expanded',String(open));host.inert=open;
- if(open)panel.querySelector('button[aria-pressed=true]').focus();
+ if(open)(panel.querySelector('details:not([open]) button[aria-pressed=true]')?.closest('details').querySelector('summary')||panel.querySelector('button[aria-pressed=true]'))?.focus();
  else if(compact())options.focus();
 }
 options.onclick=()=>showOptions(true);
@@ -780,7 +791,7 @@ function insufficient(j){
  cmd('Simular un abono de S/ 100.00',()=>{shortage-=10000;const k=active;close();baseGo(k);toast('Saldo actualizado. Revisa y confirma tu pago.')},'El recibo seguirá pendiente hasta que confirmes.',true),cmd('Volver a mis servicios',()=>navigate('list'))])
 }
 // La demostración asistida (#codigo) queda separada de la comparación desde Inicio.
-const firstBill=()=>location.hash==='#primer-pago';
+const firstBill=()=>['#primer-pago','#lectura-incorrecta'].includes(location.hash);
 const comparison=()=>['#control','#propuesta','#primer-pago'].includes(location.hash);
 const manualArm=()=>(firstBill()||location.hash==='#control')&&!settled.includes(0);
 function provider(){
@@ -789,7 +800,7 @@ function provider(){
   cmd('Aguas de la Costa',()=>enterBill(1),'Agua')
  ])
 }
-function enterBill(index){
+function enterBill(index,misread=false){
  const sample=index?'13002087':'14004821';
  const sampleButton=cmd('Ver código de ejemplo',()=>{
   const text=sheet.querySelector('.sim-text');
@@ -797,14 +808,14 @@ function enterBill(index){
   text.setAttribute('role','status');field.focus();
  });
  const first=firstBill()&&!index;
- openPanel(bills[index][1],first?'Primer pago de luz · Lee el código del recibo de ejemplo o escríbelo. Esta simulación no usa la cámara del celular.':'Ingresa los 8 dígitos del recibo ficticio.',[cmd('Consultar recibo',submit,'',true),first?cmd('Simular una lectura con error',()=>scan(true),'Prueba qué ocurre si cambia el último dígito.'):sampleButton,cmd('Cambiar empresa',provider)]);
+ openPanel(bills[index][1],first?'Lee el código del recibo o escribe los 8 dígitos. La cámara está simulada.':'Ingresa los 8 dígitos del recibo ficticio.',[cmd('Consultar recibo',submit,'',true),first?null:sampleButton,cmd('Cambiar empresa',provider)]);
  const field=control('input','','sim-input');field.inputMode='numeric';field.maxLength=8;field.autocomplete='off';field.placeholder='Código de suministro';field.setAttribute('aria-label',field.placeholder);
  sheet.querySelector('.sim-primary').before(field);
  let note;
  if(first){
   let stub=control('div','','bill-stub');
   stub.append(control('span','LUZ DE CASA  ·  DICIEMBRE',''),control('b','Código de suministro',''),control('strong','14004821',''));
-  const read=control('button','Leer código de ejemplo','scan-stub');
+  const read=control('button','Leer código del recibo','scan-stub');
   read.type='button';read.onclick=()=>scan(false);
   const label=control('label','Código de suministro','bill-label');field.id='first-number';label.htmlFor=field.id;
   field.before(stub,read,label);note=control('p','Compara los 8 dígitos antes de consultar.','bill-hint');
@@ -818,7 +829,7 @@ function enterBill(index){
  }
  field.oninput=()=>{field.value=field.value.replace(/\D/g,'');field.setCustomValidity('');field.removeAttribute('aria-invalid');if(first)note.textContent='Compara los 8 dígitos antes de consultar.'};
  field.onkeydown=e=>{if(e.key==='Enter')submit()};
- if(!first)field.focus({preventScroll:true});
+ if(first&&misread)scan(true);else if(!first)field.focus({preventScroll:true});
  function submit(){
   if(first&&field.value!==sample){note.textContent='El código no coincide con el recibo de ejemplo. Revísalo o vuelve a leerlo. No hubo cobro.';field.setAttribute('aria-invalid','true');field.focus();return}
   if(field.value!==sample){field.setCustomValidity('Revisa el código. No se hizo ningún cobro.');field.reportValidity();return}
@@ -947,6 +958,7 @@ const cases=[
  ['problem','Error de consulta','Vuelve a consultar sin cobrar.','retry','error'],
  ['low','Saldo insuficiente','Recupera un pago sin fondos.','card','saldo'],
  ['hold','Pago en proceso','Confirma el estado antes de repetir.','history','pendiente'],
+ ['misread','Error de lectura','Corrige el último dígito del recibo.','retry','lectura-incorrecta'],
  ['wrong','Código incorrecto','Corrige el suministro.','pay','corregir'],
  ['ticket','Pago ya realizado','Consulta la constancia sin pagar otra vez.','tick','constancia'],
  ['allpaid','Mes al día','Revisa los cuatro recibos pagados.','calendar','aldia'],
@@ -966,23 +978,35 @@ function pickCase(key,update=true){
   settled=key==='ticket'?[0]:[0,1];go('list')
  }else if(key==='wrong'){go('manual');badCode()}
  else if(key==='private'){go('list');go('hide')}
- menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)));
+ menu.querySelectorAll('button[data-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)));
  document.getElementById('scenario').textContent=comparison()?'Pagar la luz desde Inicio':rec[1]
- if(key==='first'){document.getElementById('scenario').textContent=rec[1];enterBill(0)}
+ if(key==='first'||key==='misread'){document.getElementById('scenario').textContent=rec[1];enterBill(0,key==='misread')}
+ revealChosen();
 }
 for(const [key,title,desc,ic] of cases){
  const b=control('button','',''),copy=control('div',title,'');
  copy.append(control('small',desc,''));b.dataset.key=key;b.setAttribute('aria-label',key==='home'?'Propuesta':title);
  b.innerHTML=ico(ic,'currentColor',1.9);b.append(copy);b.onclick=()=>pickCase(key);menu.append(b)
 }
+const more=control('details','','extra-routes');
+const moreTitle=control('summary','Más recorridos y errores','');
+const otherRoutes=control('div','','other-routes');
+more.append(moreTitle,otherRoutes);
+for(const item of Array.from(menu.children))if(!['home','first'].includes(item.dataset.key))otherRoutes.append(item);
+menu.append(more);
+function revealChosen(){
+ const selected=otherRoutes.querySelector('[aria-pressed="true"]');
+ more.open=!!selected;
+}
+menu.querySelector('[data-key=home]').setAttribute('aria-label','Pago directo');
 const summary=control('div','','summary-demo'),tag=control('span','Recorrido actual','');
 summary.append(tag);const lbl=control('b','','');lbl.id='scenario';summary.append(lbl);
 const reset=document.querySelector('#reset');summary.append(reset);menu.before(summary);
-reset.onclick=()=>['#primer-pago','#constancia-inicio','#comprobante','#revisar','#estado-pendiente'].includes(location.hash)?fromHash():pickCase(modeKey,!comparison());
-const text=panel.querySelector('h1 + p');text.textContent='Prueba el pago, vuelve el mes siguiente o elige qué hacer cuando algo falla. Datos ficticios.';
+reset.onclick=()=>['#lectura-incorrecta','#primer-pago','#constancia-inicio','#comprobante','#revisar','#estado-pendiente'].includes(location.hash)?fromHash():pickCase(modeKey,!comparison());
+const text=panel.querySelector('h1 + p');text.textContent='Empieza por el recibo de enero o explora cómo pagar por primera vez.';
 panel.querySelector('.foot').textContent='Simulación de banca móvil. No se mueve dinero real.';
 const fromHash=()=>{
- if(firstBill()){pickCase('first',false);return}
+ if(firstBill()){pickCase(location.hash==='#lectura-incorrecta'?'misread':'first',false);return}
  if(location.hash==='#estado-pendiente'){pickCase('hold',false);go('success');return}
  if(location.hash==='#revisar'){pickCase('home',false);go('pay');return}
  if(location.hash==='#comprobante'){pickCase('ticket',false);go('success');return}
@@ -1003,7 +1027,9 @@ const entry=document.createElement('button');
 entry.type='button'; entry.dataset.key='ciclo'; entry.setAttribute('aria-pressed','false');
 entry.setAttribute('aria-label','Volver el próximo mes');
 entry.innerHTML=ico('calendar','currentColor',1.9)+'<div>Volver el próximo mes<small>Prueba con y sin permiso.</small></div>';
-menu.firstElementChild.after(entry);
+menu.prepend(entry);
+const moreCases=menu.querySelector('.extra-routes');
+entry.querySelector('small').textContent='Decide qué autorizar y revisa el recibo de enero.';
 const sample='14004821', bill='S/ 134.70', dec='S/ 128.40';
 const name='Energía del Valle', supply='•••• 4821';
 const glyph=(n)=>'<span class="cy-ico" aria-hidden="true">'+ico(n,'currentColor',1.9)+'</span>';
@@ -1017,7 +1043,7 @@ phone.className='phone ciclo'; phone.setAttribute('aria-label','Volver el próxi
 const status=document.getElementById('status');
 const navs=()=>menu.querySelectorAll('button[data-key]');
 const open=()=>phone.isConnected;
-const selectEntry=e=>navs().forEach(b=>b.setAttribute('aria-pressed',String(b===e)));
+const selectEntry=e=>{navs().forEach(b=>b.setAttribute('aria-pressed',String(b===e)));moreCases.open=!!e&&moreCases.contains(e);if(e===entry)panel.scrollTop=0};
 const link=hash=>{
  if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search+hash)
 };
@@ -1177,6 +1203,7 @@ if(location.hash==='#ciclo')launch()
 'use strict';
 // Solo se modifica la capa visual. El recorrido, los permisos y los importes viven en el simulador.
 const btn=document.querySelector('#tema-banco');
+panel.querySelector('.extra-routes').append(btn);
 const vista=()=>new URL(location.href).searchParams.get('vista')==='scotia';
 const neutral=modelFor;
 const colors={'#111F3C':'#202124','#586881':'#54565A','#2E50CF':'#1557A6','#EDF2FF':'#EDF4FF','#E3E9FF':'#FDE7E9','#F5F7FB':'#F6F7F8','#E3E8F1':'#E1E3E5','#DCE3F0':'#E1E3E5','#DFE6F4':'#E7E9EB','#22367D':'#FFFFFF','#E46942':'#D11331'};

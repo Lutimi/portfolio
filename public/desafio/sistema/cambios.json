@@ -1,8 +1,20 @@
 {
   "nombre": "Banca móvil · Log de cambios",
-  "version": "3.6",
+  "version": "3.7",
   "actualizado": "2026-12-20",
   "entradas": [
+    {
+      "version": "3.7",
+      "fecha": "2026-12-20",
+      "tipo": "Prototipo",
+      "titulo": "El segundo recibo de María y el primer pago de Carlos",
+      "antes": "El relato comenzaba con un código olvidado y dejaba sin explicar qué hacer sin un pago anterior. Mezclaba la prueba del pago con las dos tareas comunes.",
+      "ahora": "Separé la consulta con permiso de la lectura simulada. Oculté los importes de Inicio y distinguí repetición, pagadores y frecuencia. Los cálculos quedan en el anexo.",
+      "prueba": "Tres lecturas independientes identificaron la misma duda sobre el historial de Carlos. Separé los criterios de éxito de cada tarea. Falta validar el flujo con clientes.",
+      "enlace": "#c3",
+      "accion": "Ver el recorrido",
+      "requiereCodigo": false
+    },
     {
       "version": "3.6",
       "fecha": "2026-12-20",

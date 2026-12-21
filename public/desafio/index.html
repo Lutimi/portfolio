@@ -122,6 +122,12 @@ body.scotia #reset,body.scotia #panel .summary-demo #reset svg{color:#1756a3}
 #panel{scrollbar-width:thin}
 .sim-input{padding:15px;border:1.5px solid #7585b2;border-radius:14px;font:inherit;font-size:17px;color:#111f3c;width:100%;background:white}
 .sim-input:focus{outline:2px solid #2e50cf}
+.sim-body .bill-stub{display:grid;gap:4px;margin:12px 0 8px;border:1px dashed #8194bc;border-radius:15px;background:#f5f8ff;padding:12px 16px}
+.bill-stub span{font-size:12px;letter-spacing:.06em;color:#354970}.bill-stub b{font-size:15px}.bill-stub strong{font-size:24px;letter-spacing:.12em}
+.sim-body .scan-stub{padding:12px;background:#e6edff;color:#153a9d;border-radius:12px;font:inherit;font-weight:650;width:100%;min-height:46px}.sim-body .bill-label{display:block;margin:14px 0 4px;font-size:15px;font-weight:650}
+.sim-body .bill-hint{font-size:14px;line-height:1.4;color:#344866;margin:6px 0 9px}
+#first-number[aria-invalid=true]{border-color:#a62228}#first-number[aria-invalid=true]+p{color:#9e1c24}
+.phone button[data-visibility]:focus-visible{outline:3px solid #fba531;outline-offset:-3px;border-radius:50%}
 #msg{z-index:3}
 body.demo .sim-body{color:#111f3c}
 #panel nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 16px}
@@ -453,7 +459,12 @@ function modelFor(key){
    act.find(a=>a.y===616).to='waterok'
   }
   let v=stack.find(t=>t.y===161);v.t=privateBalance?'••••••••':balanceText();
-  if(privateBalance)stack.find(t=>t.name==='eye').source=ico('off',white,1.9);
+  const eye=act.find(a=>a.to==='privacy');
+  if(eye)eye.name=privateBalance?'Mostrar saldo e importes':'Ocultar saldo e importes';
+  if(privateBalance){
+   stack.find(t=>t.name==='eye').source=ico('off',white,1.9);
+   stack.forEach(l=>{if(l.k==='t'&&String(l.t).includes('S/'))l.t='S/ ••••'});
+  }
   return cur
  }
  if(key==='list'||key==='done'){
@@ -484,7 +495,7 @@ function modelFor(key){
  return model
 }
 function demo(k){
- active='home';settled=[];obscured=false;privateBalance=false;sourceScreen=origin='home';controlMode=k==='manual';go(k);
+ active='home';settled=[];obscured=false;privateBalance=true;sourceScreen=origin='home';controlMode=k==='manual';go(k);
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===k)))
 }
 function toast(s){
@@ -497,7 +508,8 @@ function saveTicket(){
 }
 function go(k){
  if(k==='save'){saveTicket();return}
- if(k==='privacy'){privateBalance=!privateBalance;k='home'}
+ const changedVisibility=k==='privacy';
+ if(changedVisibility){privateBalance=!privateBalance;k='home'}
  if(k==='hidden')obscured=true;
  if(k==='show'){obscured=false;k='list'}
  if(k==='paid')k='history';
@@ -513,17 +525,18 @@ function go(k){
  }
  const notices={other:'En esta demo puedes pagar un recibo desde Servicios.',profile:'María · Perfil de demostración',account:'Cuenta Sueldo •••• 0458 · Única cuenta de la demo',actions:'Para probar el pago, ingresa a Servicios.',notices:'No tienes avisos nuevos.'};
  if(notices[k]){toast(notices[k]);return}
- active=k;host.replaceChildren();draw(k);fit();showStep(k)
+ active=k;host.replaceChildren();draw(k);fit();showStep(k);
+ if(changedVisibility)host.querySelector('button[data-visibility]')?.focus({preventScroll:true})
 }
 
-const host=document.querySelector('#stage'),query=new URLSearchParams(location.search);let active='home',privateBalance=false;
+const host=document.querySelector('#stage'),query=new URLSearchParams(location.search);let active='home',privateBalance=true;
 function draw(key,cl='phone'){
  let model=modelFor(key),el=document.createElement('article');el.className=cl;el.style.background=model.bg;el.setAttribute('aria-label',model.name);
  for(const v of model.layers){let n=document.createElement('div');n.style.cssText='left:'+v.x+'px;top:'+v.y+'px;';
  if(v.k==='t'){n.textContent=v.t;Object.assign(n.style,{fontSize:v.size+'px',fontWeight:v.weight,color:v.c,letterSpacing:v.track+'px',transform:v.a==='center'?'translateX(-50%)':v.a==='right'?'translateX(-100%)':'none'})}
  else {Object.assign(n.style,{width:v.w+'px',height:v.h+'px'});if(v.k==='r'){Object.assign(n.style,{borderRadius:v.r+'px',background:v.c,border:v.stroke?'1px solid '+v.stroke:''})}else{n.innerHTML=v.source;if(v.name==='Paisaje andino'){n.style.borderRadius='23px';n.style.overflow='hidden'}}}
  el.append(n)}
- for(const a of model.actions){let b=document.createElement('button');b.setAttribute('aria-label',a.name);b.style.cssText='left:'+a.x+'px;top:'+a.y+'px;width:'+a.w+'px;height:'+a.h+'px';b.onclick=()=>go(a.to);el.append(b)}
+ for(const a of model.actions){let b=document.createElement('button');b.setAttribute('aria-label',a.name);if(a.to==='privacy'){b.dataset.visibility='true';b.setAttribute('aria-pressed',String(!privateBalance))}b.style.cssText='left:'+a.x+'px;top:'+a.y+'px;width:'+a.w+'px;height:'+a.h+'px';b.onclick=()=>go(a.to);el.append(b)}
  host.append(el);return el
 }
 
@@ -767,8 +780,9 @@ function insufficient(j){
  cmd('Simular un abono de S/ 100.00',()=>{shortage-=10000;const k=active;close();baseGo(k);toast('Saldo actualizado. Revisa y confirma tu pago.')},'El recibo seguirá pendiente hasta que confirmes.',true),cmd('Volver a mis servicios',()=>navigate('list'))])
 }
 // La demostración asistida (#codigo) queda separada de la comparación desde Inicio.
-const comparison=()=>['#control','#propuesta'].includes(location.hash);
-const manualArm=()=>location.hash==='#control'&&!settled.includes(0);
+const firstBill=()=>location.hash==='#primer-pago';
+const comparison=()=>['#control','#propuesta','#primer-pago'].includes(location.hash);
+const manualArm=()=>(firstBill()||location.hash==='#control')&&!settled.includes(0);
 function provider(){
  openPanel('Elige la empresa','Selecciona el servicio que quieres consultar.',[
   cmd('Energía del Valle',()=>enterBill(0),'Luz'),
@@ -782,13 +796,31 @@ function enterBill(index){
   text.textContent='Ayuda de la demo · Código de ejemplo '+sample;
   text.setAttribute('role','status');field.focus();
  });
- openPanel(bills[index][1],'Ingresa los 8 dígitos del recibo ficticio.',[cmd('Consultar recibo',submit,'',true),sampleButton,cmd('Cambiar empresa',provider)]);
+ const first=firstBill()&&!index;
+ openPanel(bills[index][1],first?'Primer pago de luz · Lee el código del recibo de ejemplo o escríbelo. Esta simulación no usa la cámara del celular.':'Ingresa los 8 dígitos del recibo ficticio.',[cmd('Consultar recibo',submit,'',true),first?cmd('Simular una lectura con error',()=>scan(true),'Prueba qué ocurre si cambia el último dígito.'):sampleButton,cmd('Cambiar empresa',provider)]);
  const field=control('input','','sim-input');field.inputMode='numeric';field.maxLength=8;field.autocomplete='off';field.placeholder='Código de suministro';field.setAttribute('aria-label',field.placeholder);
  sheet.querySelector('.sim-primary').before(field);
- field.oninput=()=>{field.value=field.value.replace(/\D/g,'');field.setCustomValidity('')};
+ let note;
+ if(first){
+  let stub=control('div','','bill-stub');
+  stub.append(control('span','LUZ DE CASA  ·  DICIEMBRE',''),control('b','Código de suministro',''),control('strong','14004821',''));
+  const read=control('button','Leer código de ejemplo','scan-stub');
+  read.type='button';read.onclick=()=>scan(false);
+  const label=control('label','Código de suministro','bill-label');field.id='first-number';label.htmlFor=field.id;
+  field.before(stub,read,label);note=control('p','Compara los 8 dígitos antes de consultar.','bill-hint');
+  note.id='first-hint';note.setAttribute('role','status');field.setAttribute('aria-describedby',note.id);field.after(note);
+ }
+ function scan(wrong){
+  field.value=wrong?'14004820':sample;
+  field.dispatchEvent(new Event('input'));field.focus();
+  note.textContent='Lectura simulada. Verifica el número con el recibo y corrige lo que haga falta.';
+  field.select()
+ }
+ field.oninput=()=>{field.value=field.value.replace(/\D/g,'');field.setCustomValidity('');field.removeAttribute('aria-invalid');if(first)note.textContent='Compara los 8 dígitos antes de consultar.'};
  field.onkeydown=e=>{if(e.key==='Enter')submit()};
- field.focus({preventScroll:true});
+ if(!first)field.focus({preventScroll:true});
  function submit(){
+  if(first&&field.value!==sample){note.textContent='El código no coincide con el recibo de ejemplo. Revísalo o vuelve a leerlo. No hubo cobro.';field.setAttribute('aria-invalid','true');field.focus();return}
   if(field.value!==sample){field.setCustomValidity('Revisa el código. No se hizo ningún cobro.');field.reportValidity();return}
   navigate(index?'water':'pay')
  }
@@ -943,10 +975,15 @@ for(const [key,title,desc,ic] of cases){
 const summary=control('div','','summary-demo'),tag=control('span','Recorrido actual','');
 summary.append(tag);const lbl=control('b','','');lbl.id='scenario';summary.append(lbl);
 const reset=document.querySelector('#reset');summary.append(reset);menu.before(summary);
-reset.onclick=()=>['#constancia-inicio','#comprobante','#revisar','#estado-pendiente'].includes(location.hash)?fromHash():pickCase(modeKey,!comparison());
+reset.onclick=()=>['#primer-pago','#constancia-inicio','#comprobante','#revisar','#estado-pendiente'].includes(location.hash)?fromHash():pickCase(modeKey,!comparison());
 const text=panel.querySelector('h1 + p');text.textContent='Prueba el pago, vuelve el mes siguiente o elige qué hacer cuando algo falla. Datos ficticios.';
 panel.querySelector('.foot').textContent='Simulación de banca móvil. No se mueve dinero real.';
 const fromHash=()=>{
+ if(firstBill()){
+  pickCase('home',false);
+  document.getElementById('scenario').textContent='Primer pago de luz';
+  enterBill(0);return
+ }
  if(location.hash==='#estado-pendiente'){pickCase('hold',false);go('success');return}
  if(location.hash==='#revisar'){pickCase('home',false);go('pay');return}
  if(location.hash==='#comprobante'){pickCase('ticket',false);go('success');return}
@@ -1026,10 +1063,10 @@ function render(next){
  switch(stage){
  case 'consent':
   title='¿Te mostramos tu próximo recibo de luz?';
-  subtitle='Ya pagaste diciembre. Con tu permiso, pediremos tu recibo a Energía del Valle cada mes.';
+  subtitle='Ya pagaste diciembre. ¿Podemos usar el número de suministro de este pago para consultar tu deuda cada mes con Energía del Valle?';
   body=card(userBill+row('Diciembre · Pagado',dec))+
-   fact('calendar','Monto y vencimiento','Los verás en Inicio cuando llegue el nuevo recibo.')+
-   fact('shield','Tú decides cuándo pagar','Dar permiso no autoriza cobros. Puedes retirarlo cuando quieras.');
+   fact('calendar','Qué verás en Inicio','Te avisaremos del vencimiento. Tú decides cuándo mostrar el monto.')+
+   fact('shield','Sin cobros automáticos','Solo consultas. Retira el permiso desde el recibo cuando quieras y podrás seguir pagando con código.');
   actions=button('Permitir la consulta','allow','cy-primary')+button('Prefiero usar mi código','refuse','cy-secondary');
   break;
  case 'ready':

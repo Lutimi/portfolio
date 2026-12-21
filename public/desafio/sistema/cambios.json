@@ -1,8 +1,20 @@
 {
   "nombre": "Banca móvil · Log de cambios",
-  "version": "4.0",
+  "version": "4.1",
   "actualizado": "2026-12-21",
   "entradas": [
+    {
+      "version": "4.1",
+      "fecha": "2026-12-21",
+      "tipo": "Prototipo",
+      "titulo": "De la constancia de diciembre al recibo de enero",
+      "antes": "Había que salir de Figma para probar qué ocurría después de pagar la luz.",
+      "ahora": "Conecté el pago con el permiso de consulta y con la nueva factura. Actualicé los enlaces y el ejemplo de reclutamiento del piloto.",
+      "prueba": "Recorrí diciembre y enero en Figma y en la web. Comprobé que cada pago tiene su propia confirmación. Falta probarlo con clientes.",
+      "enlace": "https://www.figma.com/proto/CnTZQalChbHDMaoC63Tv1q/Banca-m%C3%B3vil-%C2%B7-Pago-de-servicios-%C2%B7-Luis-Ticona?node-id=22-207&starting-point-node-id=22%3A207",
+      "accion": "Probar el ciclo en Figma",
+      "requiereCodigo": false
+    },
     {
       "version": "4.0",
       "fecha": "2026-12-21",

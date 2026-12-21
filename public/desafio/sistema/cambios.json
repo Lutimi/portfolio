@@ -1,8 +1,20 @@
 {
   "nombre": "Banca móvil · Log de cambios",
-  "version": "3.9",
-  "actualizado": "2026-12-20",
+  "version": "4.0",
+  "actualizado": "2026-12-21",
   "entradas": [
+    {
+      "version": "4.0",
+      "fecha": "2026-12-21",
+      "tipo": "Presentación",
+      "titulo": "Qué demuestra el piloto y cuándo ampliaría la propuesta",
+      "antes": "La presentación y el informe usaban criterios distintos para ampliar el piloto. Faltaba explicar por qué elegí servicios frente al QR y la tarjeta.",
+      "ahora": "Revisé la presentación de 12 láminas y el informe de 12 páginas. Comparé las tres opciones con la misma base y separé la repetición, los pagadores y la rentabilidad.",
+      "prueba": "Usé tres revisiones independientes de IA para detectar dudas y volví al enunciado para comprobarlas. Los resultados son simulados. Falta probar el flujo con clientes y validar la consulta con la empresa de luz.",
+      "enlace": "/desafio/media/Desafio-Luis-Ticona.pdf",
+      "accion": "Abrir la presentación en PDF",
+      "requiereCodigo": false
+    },
     {
       "version": "3.9",
       "fecha": "2026-12-20",
@@ -166,7 +178,7 @@
       "titulo": "¿Qué cambia entre A y B al abrir la app?",
       "antes": "La presentación comparaba pantallas de distintos momentos. La muestra solo estaba calculada para repetición.",
       "ahora": "Comparé el mismo Inicio y separé la prueba de repetición de una posible confirmación de pagadores.",
-      "prueba": "Los dos Inicios llevan al mismo recibo. Con un salto hipotético del 60 % al 62 % en pagadores se necesitan unos 9,400 clientes por grupo.",
+      "prueba": "Los dos Inicios llevan al mismo recibo. Con un salto hipotético del 60 % al 62 % en pagadores se necesitan unos 9 400 clientes por grupo.",
       "enlace": "#c5",
       "accion": "Ver el experimento",
       "requiereCodigo": true
@@ -190,7 +202,7 @@
       "titulo": "¿Qué pasaría si suben los pagos pero caen los pagadores?",
       "antes": "Un aumento de pagos podía concentrarse en pocas personas.",
       "ahora": "Añadí una condición sobre pagadores únicos, un escenario con pérdida y una ruta para buscar la constancia desde Inicio.",
-      "prueba": "Al pasar del 60 % al 62 % con 4,400 clientes por grupo, el intervalo del 95 % aún admite una caída pequeña. Esperaría antes de ampliar.",
+      "prueba": "Al pasar del 60 % al 62 % con 4 400 clientes por grupo, el intervalo del 95 % aún admite una caída pequeña. Esperaría antes de ampliar.",
       "enlace": "#metricas",
       "accion": "Revisar la medición",
       "requiereCodigo": true
@@ -238,7 +250,7 @@
       "titulo": "¿Cuándo conviene ampliar?",
       "antes": "Una mejora de tres puntos podía ocultar una pérdida.",
       "ahora": "Separé el efecto sobre el pago del costo de consultar el recibo. Añadí un resultado favorable que queda bajo la meta.",
-      "prueba": "Con 4,400 clientes por grupo, 2,5 puntos son 110 pagos de diferencia. La rentabilidad depende de los costos reales.",
+      "prueba": "Con 4 400 clientes por grupo, 2,5 puntos son 110 pagos de diferencia. La rentabilidad depende de los costos reales.",
       "enlace": "#valor",
       "accion": "Explorar los costos",
       "requiereCodigo": true
@@ -297,7 +309,7 @@
       "tipo": "Growth",
       "titulo": "¿Hay suficientes personas para el experimento?",
       "antes": "El ejemplo de 90 pagos adicionales podía confundirse con un resultado del piloto.",
-      "ahora": "Separé el efecto de ofrecer la mejora a todos del tamaño del A/B. Con 3,000 elegibles aún faltan 5,800 para la prueba propuesta.",
+      "ahora": "Separé el efecto de ofrecer la mejora a todos del tamaño del A/B. Con 3 000 elegibles aún faltan 5 800 para la prueba propuesta.",
       "prueba": "Probé nueve combinaciones de pagadores y cobertura. Antes del piloto mediría la base del mismo suministro y el volumen real por empresa.",
       "enlace": "#alcance",
       "accion": "Calcular la muestra",

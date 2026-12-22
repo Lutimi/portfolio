@@ -1,8 +1,20 @@
 {
   "nombre": "Banca móvil · Log de cambios",
-  "version": "4.1",
-  "actualizado": "2026-12-21",
+  "version": "4.2",
+  "actualizado": "2026-12-22",
   "entradas": [
+    {
+      "version": "4.2",
+      "fecha": "2026-12-22",
+      "tipo": "Prototipo",
+      "titulo": "Buscar una empresa y volver desde Favoritos",
+      "antes": "El selector solo mostraba una empresa de luz y una de agua. Faltaba una ruta para volver al servicio guardado.",
+      "ahora": "En la demo web añadí búsqueda, cuatro rubros y ocho empresas ficticias. El dato de consulta depende del servicio. Guardar un favorito y autorizar la consulta mensual son decisiones independientes.",
+      "prueba": "Probé la búsqueda, los datos de ejemplo, la recuperación del favorito y el bloqueo de un recibo ya pagado. El efecto en pagos reales sigue pendiente de validación.",
+      "enlace": "/desafio#primer-pago",
+      "accion": "Explorar servicios",
+      "requiereCodigo": true
+    },
     {
       "version": "4.1",
       "fecha": "2026-12-21",

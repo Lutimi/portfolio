@@ -62,7 +62,7 @@ function run(i){
     }
    }
    if(label==='Ver código de ejemplo')item.help=true;
-   if(/Pagar S\/ 54/.test(label))item.wrong=true;
+   if(/^Pagar S\//.test(label)&&label!=='Pagar S/ 128.40')item.wrong=true;
    if(i===2&&/Pagar S\//.test(label))item.wrong=true;
   },true);
   doc.addEventListener('focusin',event=>{if(event.target.matches('.sim-input'))frame.scrollIntoView({block:'center'})});

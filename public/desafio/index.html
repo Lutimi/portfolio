@@ -1235,7 +1235,13 @@ const fromHash=()=>{
  pickCase((cases.find(c=>c[4]===location.hash.slice(1))||cases[0])[0],false)
 };
 window.onhashchange=fromHash;
-const previousDemo=history.state?.servicesDec;fromHash();restoreDemo(previousDemo);if(previousDemo&&previousDemo.hash===location.hash)saveDemo();
+// A reload in January must also restore the other December bills.
+host.restoreDecember=state=>{
+ if(state?.settled?.includes(0))restoreDemo({...state,hash:location.hash})
+};
+const previousDemo=history.state?.servicesDec;
+if(location.hash!=='#ciclo')fromHash();
+restoreDemo(previousDemo);if(previousDemo&&previousDemo.hash===location.hash)saveDemo();
 document.getElementById('options').addEventListener('click',()=>{panel.scrollTop=0;menu.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})});
 })();
 
@@ -1291,9 +1297,11 @@ function begin(){
  host.replaceChildren(phone);
  render(session.paid?'receipt':session.allowed===null?'consent':session.allowed?'ready':'manual');
 }
-function launch(){
+function launch(previous){
  // El caso directo prepara la constancia de diciembre mediante el recorrido existente.
- menu.querySelector('[data-key="ticket"]').click();go('success');session=null;begin()
+ menu.querySelector('[data-key="ticket"]').click();
+ if(previous?.servicesDec)host.restoreDecember(previous.servicesDec);
+ go('success');session=null;begin()
 }
 function exit(){
  if(!open())return;
@@ -1432,7 +1440,7 @@ panel.querySelector('#reset').addEventListener('click',e=>{
  e.stopImmediatePropagation();launch()
 },true);
 window.addEventListener('hashchange',()=>{session=null;if(location.hash==='#ciclo')launch()});
-if(location.hash==='#ciclo'){const prior=history.state;launch();if(prior?.janPaid||prior?.janAllowed!=null){session.paid=!!prior.janPaid;session.allowed=!!prior.janAllowed;session.revoked=!!prior.janRevoked;rememberJanuary();render(session.paid?'receipt':session.allowed?'ready':'manual')}}
+if(location.hash==='#ciclo'){const prior=history.state;launch(prior);if(prior?.janPaid||prior?.janAllowed!=null){session.paid=!!prior.janPaid;session.allowed=!!prior.janAllowed;session.revoked=!!prior.janRevoked;rememberJanuary();render(session.paid?'receipt':session.allowed?'ready':'manual')}}
 })();
 
 ;
